@@ -7,32 +7,8 @@
     autoplayAvaliacoes: 6500
   };
 
-  const PASTA = 'imagens/';
-
-  const CAIXA_PALCO = { x: 540, y: 85, w: 630, h: 775 };
-  const EXPLODIDO = { img: 'celular-explodido', x: 549, y: 96, w: 610, h: 736, brilho: { img: 'brilho-tela-1', x: 21, y: 18, w: 572, h: 282 } };
-  const PECAS = [
-    { img: 'peca-carcaca', x: 611, y: 660, w: 513, h: 189, a: [624, 645, 0.98], c: [611, 660, 1] },
-    { img: 'peca-placa', x: 606, y: 553, w: 498, h: 139, a: [604, 547, 1.02], c: [640, 684, 0.86], some: true },
-    { img: 'peca-bateria', x: 644, y: 455, w: 422, h: 109, a: [680, 449, 0.92], c: [690, 694, 0.8], some: true },
-    { img: 'peca-cameras', x: 735, y: 314, w: 351, h: 117, a: [868, 318, 0.78], c: [905, 676, 0.74], some: true },
-    { img: 'peca-tela', x: 564, y: 93, w: 588, h: 245, a: [556, 108, 1.03, 1.3], c: [612, 652, 0.874, 0.74], brilho: { img: 'brilho-tela-2', x: 28, y: 13, w: 542, h: 217 } }
-  ];
-  const FINAL = {
-    caixa: { x: 551, y: 111, w: 433, h: 467 },
-    corpo: { img: 'celular-corpo', x: 551, y: 111, w: 433, h: 467 },
-    tela: { img: 'celular-tela', x: 551, y: 111, w: 433, h: 467, brilho: { img: 'brilho-tela-6', x: 0, y: 0, w: 433, h: 464 } }
-  };
-
-  const ONDAS = {
-    palco: { placas: [1, 2], y0: 700, mascara: 1 },
-    3: { placas: [3], y0: 740, mascara: 3 },
-    4: { placas: [4], y0: 700, mascara: 4 },
-    5: { placas: [5], y0: 560, mascara: 5 },
-    6: { placas: [6], y0: 600, mascara: 6 },
-    movel: { imagem: 'ondas-movel' }
-  };
-
+  const R = window.RNCWEB || {};
+  const motor = R.motor, ondas = R.ondas, iphone = R.iphone;
   const raiz = document.documentElement;
   const corpo = document.body;
   const reduzido = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -41,12 +17,10 @@
 
   const limitar = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
   const faixa = (v, a, b) => limitar((v - a) / (b - a));
-  const misturar = (a, b, t) => a + (b - a) * t;
-  const suave = t => t * t * (3 - 2 * t);
   const saida = t => 1 - Math.pow(1 - t, 3);
-  const pct = (v, total) => (v / total) * 100 + '%';
   const lerModo = () => (getComputedStyle(raiz).getPropertyValue('--modo').trim() || 'movel');
   const lista = sel => Array.prototype.slice.call(document.querySelectorAll(sel));
+  const um = sel => document.querySelector(sel);
 
   raiz.classList.add('js');
   if (aparelhoFraco) raiz.classList.add('leve');
@@ -55,85 +29,6 @@
   let modo = lerModo();
   let vh = window.innerHeight;
   let tempo = 0;
-
-  function novaCamada(caixa, d, classe) {
-    const el = document.createElement('div');
-    el.className = 'camada' + (classe ? ' ' + classe : '');
-    el.style.left = pct(d.x - caixa.x, caixa.w);
-    el.style.top = pct(d.y - caixa.y, caixa.h);
-    el.style.width = pct(d.w, caixa.w);
-    el.style.height = pct(d.h, caixa.h);
-    const img = new Image();
-    img.alt = '';
-    img.decoding = 'async';
-    img.src = PASTA + d.img + '.webp';
-    el.appendChild(img);
-    if (d.brilho) {
-      const b = document.createElement('span');
-      const m = 'url(' + PASTA + d.brilho.img + '.webp)';
-      b.className = 'brilho-tela';
-      b.style.left = pct(d.brilho.x, d.w);
-      b.style.top = pct(d.brilho.y, d.h);
-      b.style.width = pct(d.brilho.w, d.w);
-      b.style.height = pct(d.brilho.h, d.h);
-      b.style.webkitMaskImage = m;
-      b.style.maskImage = m;
-      b.appendChild(document.createElement('i'));
-      el.appendChild(b);
-    }
-    return el;
-  }
-
-  class Celular {
-    constructor(el, caixa) {
-      this.el = el;
-      this.caixa = caixa;
-      this.camadas = [];
-      this.cache = [];
-      this.k = 1;
-    }
-    adicionar(d, classe) {
-      const c = novaCamada(this.caixa, d, classe);
-      this.el.appendChild(c);
-      this.camadas.push({ el: c, d });
-      this.cache.push('');
-      return this.camadas.length - 1;
-    }
-    medir() {
-      this.k = (this.el.clientWidth || 1) / this.caixa.w;
-      this.cache = this.cache.map(() => '');
-    }
-    pose(i, x, y, sx, sy, o) {
-      const c = this.camadas[i];
-      const t = 'translate3d(' + ((x - c.d.x) * this.k).toFixed(2) + 'px,' + ((y - c.d.y) * this.k).toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
-      const op = o.toFixed(3);
-      if (this.cache[i] === t + op) return;
-      this.cache[i] = t + op;
-      c.el.style.transform = t;
-      c.el.style.opacity = op;
-      c.el.style.visibility = o < 0.004 ? 'hidden' : '';
-    }
-  }
-
-  function poseExplosao(cel, base, ab, bc, opacidade, flutua) {
-    for (let i = 0; i < PECAS.length; i++) {
-      const d = PECAS[i];
-      const A = d.a;
-      const C = d.c;
-      let x = misturar(A[0], d.x, ab);
-      let y = misturar(A[1], d.y, ab);
-      let sx = misturar(A[2], 1, ab);
-      let sy = misturar(A[3] || A[2], 1, ab);
-      x = misturar(x, C[0], bc);
-      y = misturar(y, C[1], bc);
-      sx = misturar(sx, C[2], bc);
-      sy = misturar(sy, C[3] || C[2], bc);
-      y += Math.sin(tempo * 0.0009 + i * 1.3) * 3.2 * flutua * (1 - bc);
-      let o = opacidade;
-      if (d.some) o *= 1 - faixa(bc, 0.72, 0.98);
-      cel.pose(base + i, x, y, sx, sy, o);
-    }
-  }
 
   const estilos = new Map();
   function estilo(el, op, y) {
@@ -148,51 +43,19 @@
   const palco = {
     cena: document.getElementById('cena'),
     s3: document.getElementById('servicos'),
-    cel: null,
-    explodido: 0,
-    pecas: 1,
+    quadro: um('.cena-quadro'),
     p: 0,
-    placa2: document.querySelector('.placa-2'),
     s1: lista('.s1 .painel, .s1 .chamadas, .s1 .explore'),
     s2: lista('.s2 .painel'),
-    s2chamadas: lista('.s2 .chamadas')
+    s2chamadas: lista('.s2 .chamadas'),
+    icones: [lista('.s1 .chamada-icone'), lista('.s2 .chamada-icone')],
+    svg: um('.ligacoes'),
+    vis: 0
   };
-  const moveis = { abertura: null, desmontagem: null };
-  const final = { cel: null, el: document.querySelector('[data-celular="final"]'), e: 0, encaixado: false };
-
-  function montarCelulares() {
-    lista('[data-celular]').forEach(el => { el.textContent = ''; });
-    palco.cel = moveis.abertura = moveis.desmontagem = final.cel = null;
-    if (modo === 'palco') {
-      const el = document.querySelector('[data-celular="palco"]');
-      if (el) {
-        const cel = new Celular(el, CAIXA_PALCO);
-        palco.explodido = cel.adicionar(EXPLODIDO, 'camada-explodida');
-        palco.pecas = cel.camadas.length;
-        PECAS.forEach(d => cel.adicionar(d));
-        palco.cel = cel;
-      }
-    } else {
-      const a = document.querySelector('[data-celular="abertura"]');
-      if (a) {
-        moveis.abertura = new Celular(a, CAIXA_PALCO);
-        moveis.abertura.adicionar(EXPLODIDO, 'camada-explodida');
-      }
-      const d = document.querySelector('[data-celular="desmontagem"]');
-      if (d) {
-        moveis.desmontagem = new Celular(d, CAIXA_PALCO);
-        PECAS.forEach(p => moveis.desmontagem.adicionar(p));
-      }
-    }
-    if (final.el) {
-      final.cel = new Celular(final.el, FINAL.caixa);
-      final.cel.adicionar(FINAL.corpo, 'camada-corpo');
-      final.cel.adicionar(FINAL.tela, 'camada-tela');
-    }
-    celulares().forEach(c => c.medir());
-  }
-
-  const celulares = () => [palco.cel, moveis.abertura, moveis.desmontagem, final.cel].filter(Boolean);
+  palco.linhas = palco.svg ? lista('.ligacoes path') : [];
+  palco.pontos = palco.svg ? lista('.ligacoes circle') : [];
+  const final = { el: um('[data-celular="final"]'), e: 0 };
+  const nucleo = { el: um('[data-nucleo]'), e: 0 };
 
   function progressoPalco() {
     if (!palco.cena) return 0;
@@ -200,70 +63,39 @@
     return limitar(-r.top / Math.max(1, r.height - vh));
   }
 
-  function desenharPalco() {
+  function desenharTextosPalco() {
     const p = palco.p;
-    const cel = palco.cel;
-    if (cel) {
-      const fe = faixa(p, 0.1, 0.22);
-      cel.pose(palco.explodido, EXPLODIDO.x, EXPLODIDO.y + Math.sin(tempo * 0.0008) * 3.5 - fe * 14, 1, 1, 1 - fe);
-      poseExplosao(cel, palco.pecas, suave(faixa(p, 0.12, 0.42)), suave(faixa(p, 0.64, 0.9)), faixa(p, 0.08, 0.2), 1);
-    }
-    if (palco.placa2) palco.placa2.style.opacity = faixa(p, 0.14, 0.36).toFixed(3);
     const sai1 = faixa(p, 0.06, 0.2);
     palco.s1.forEach((el, i) => estilo(el, 1 - faixa(p, 0.06 + i * 0.02, 0.18 + i * 0.02), -sai1 * 40));
     const entra2 = saida(faixa(p, 0.28, 0.44));
     palco.s2.forEach(el => estilo(el, entra2, (1 - entra2) * 46));
     const ch = saida(faixa(p, 0.3, 0.46)) * (1 - faixa(p, 0.62, 0.74));
     palco.s2chamadas.forEach(el => estilo(el, ch, (1 - ch) * 18));
-    ondasPalco.mistura = faixa(p, 0.14, 0.36);
+    palco.vis = Math.max(1 - faixa(p, 0.06, 0.16), ch);
+    palco.grupo = p < 0.24 ? 0 : 1;
   }
 
-  function visivelNaTela(el) {
-    const r = el.getBoundingClientRect();
-    return r.bottom > -60 && r.top < vh + 60 ? r : null;
-  }
-
-  function desenharMoveis() {
-    const d = moveis.desmontagem;
-    const rd = d && visivelNaTela(d.el);
-    if (rd) {
-      const q = suave(faixa((vh - rd.top) / (vh * 0.9), 0.15, 1));
-      poseExplosao(d, 0, q, 0, 1, q);
-    }
-    const a = moveis.abertura;
-    if (a && visivelNaTela(a.el)) a.pose(0, EXPLODIDO.x, EXPLODIDO.y + Math.sin(tempo * 0.0008) * 3.5, 1, 1, 1);
-  }
-
-  function progressoFinal() {
-    if (!final.el) return 0;
-    if (modo === 'palco') {
-      const r = final.el.closest('.secao').getBoundingClientRect();
-      return limitar(1 - r.top / vh);
-    }
-    const r = final.el.getBoundingClientRect();
-    return faixa((vh - r.top) / (vh * 0.85), 0.05, 1);
-  }
-
-  function desenharFinal() {
-    const cel = final.cel;
-    if (!cel) return;
-    const e = final.e;
-    const sa = saida(faixa(e, 0, 0.62));
-    const sb = saida(faixa(e, 0.3, 0.94));
-    const flut = Math.sin(tempo * 0.0007) * 3 * sb;
-    cel.pose(0, FINAL.corpo.x, FINAL.corpo.y + (1 - sa) * 110 + flut, 1, 1, faixa(e, 0, 0.32));
-    const s = 1 + (1 - sb) * 0.07;
-    cel.pose(1, FINAL.tela.x + (1 - sb) * 30, FINAL.tela.y - (1 - sb) * 170 + flut, s, s, faixa(e, 0.18, 0.48));
-    const enc = e > 0.93;
-    if (enc !== final.encaixado) {
-      final.encaixado = enc;
-      final.el.classList.toggle('encaixado', enc);
-    }
+  function desenharLigacoes() {
+    const svg = palco.svg, A = iphone && iphone.ancoras;
+    if (!svg || !A || !A.tela || modo !== 'palco') return;
+    const op = palco.vis;
+    svg.style.opacity = op.toFixed(3);
+    if (op < 0.01) return;
+    const base = palco.quadro.getBoundingClientRect();
+    const icones = palco.icones[palco.grupo];
+    ['tela', 'cameras', 'bateria', 'placa'].forEach((n, i) => {
+      const a = A[n], ic = icones[i];
+      if (!a || !ic) return;
+      const r = ic.getBoundingClientRect();
+      const ax = a[0] - base.left, ay = a[1] - base.top, ix = r.left - base.left - 10, iy = r.top + r.height / 2 - base.top;
+      palco.linhas[i].setAttribute('d', 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + (ix - 34).toFixed(1) + ' ' + iy.toFixed(1) + 'L' + ix.toFixed(1) + ' ' + iy.toFixed(1));
+      palco.pontos[i].setAttribute('cx', ix.toFixed(1)); palco.pontos[i].setAttribute('cy', iy.toFixed(1));
+    });
   }
 
   const revelar = [];
   function prepararRevelar() {
-    const seletor = '.painel>*, .servicos .sobretitulo, .servicos-titulo, .cartoes>li, .numeros>li, .como-cabeca, .como-passos>li, .etapa, .hexagonos>li, .carrossel, .numeros-painel>li, .vantagens>li, .formulario, .infos>li, .encerramento>*, .rodape, .nucleo, .vaga-final';
+    const seletor = '.painel>*, .servicos .sobretitulo, .servicos-titulo, .cartoes>li, .numeros>li, .como-cabeca, .como-passos>li, .etapa, .hexagonos>li, .carrossel, .numeros-painel>li, .vantagens>li, .formulario, .infos>li, .encerramento>*, .rodape, .nucleo-rotulos';
     lista('.secao').forEach(s => revelar.push({
       el: s,
       palco: s.classList.contains('s1') || s.classList.contains('s2'),
@@ -297,8 +129,8 @@
     estilos.clear();
   }
 
-  const trilho = { el: document.querySelector('.trilho'), fases: lista('.trilho-fase'), atual: -1, visivel: null };
-  const cabecalho = { el: document.querySelector('.cabecalho'), compacto: null };
+  const trilho = { el: um('.trilho'), fases: lista('.trilho-fase'), atual: -1, visivel: null };
+  const cabecalho = { el: um('.cabecalho'), compacto: null };
   function marcarTrilho(i) {
     if (trilho.atual === i) return;
     trilho.atual = i;
@@ -315,333 +147,191 @@
     trilho.el.classList.toggle('visivel', v);
   }
 
-  function lerTinta() {
-    const css = getComputedStyle(raiz);
-    const hex = css.getPropertyValue('--onda-cor').trim().replace('#', '');
-    const v = parseInt(hex.length === 3 ? hex.replace(/./g, '$&$&') : hex, 16);
-    return {
-      cor: isNaN(v) ? [0.89, 0.64, 0.38] : [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255],
-      tingir: limitar(parseFloat(css.getPropertyValue('--onda-tingir')) || 0)
-    };
+  const cenas = [];
+  function registrar(el, tipo, extra) { if (el) cenas.push(Object.assign({ el, tipo, visivel: !temObservador, foco: 0 }, extra)); }
+  function montarCenas() {
+    cenas.length = 0;
+    lista('[data-ondas]').forEach(el => registrar(el, 'ondas', { cfg: el.getAttribute('data-ondas') }));
+    lista('[data-celular]').forEach(el => registrar(el, el.getAttribute('data-celular')));
+    registrar(nucleo.el, 'nucleo');
+    lista('[data-cartao]').forEach(el => registrar(el, 'cartao', { i: +el.getAttribute('data-cartao'), alvo: el.closest('.cartao') }));
+    lista('[data-pedestal]').forEach(el => registrar(el, 'pedestal', { i: +el.getAttribute('data-pedestal'), alvo: el.closest('.etapa') }));
+    cenas.forEach(c => { if (c.alvo) { c.alvo.addEventListener('pointerenter', () => { c.mira = 1; agendar(); }); c.alvo.addEventListener('pointerleave', () => { c.mira = 0; agendar(); }); } });
   }
 
-  const VERTICE = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-  const FRAGMENTO = [
-    'precision mediump float;',
-    'varying vec2 v;',
-    'uniform sampler2D ta,tb,tm;',
-    'uniform float mist,t,mas,forca,amp;',
-    'uniform vec4 rec;',
-    'uniform vec2 pon,asp,tam;',
-    'uniform vec3 cor;',
-    'uniform float ting;',
-    'float h(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}',
-    'void main(){',
-    ' float mk=mas>.5?texture2D(tm,v).r:smoothstep(.0,.45,v.y);',
-    ' float x=v.x*asp.x;',
-    ' float d=sin(x*4.1+t*.62)*.5+sin(x*8.3-t*.95+v.y*3.)*.3+sin(x*1.7+t*.36)*.6;',
-    ' vec2 q=(v-pon)*vec2(asp.x,1.);',
-    ' float r=length(q);',
-    ' float an=sin(r*24.-t*5.2)*exp(-r*3.6)*forca;',
-    ' float dz=(d+an*2.2)*amp*mk;',
-    ' vec2 uv=rec.xy+(v+vec2(dz*.22/asp.x,dz))*rec.zw;',
-    ' vec3 c=mix(texture2D(ta,uv).rgb,texture2D(tb,uv).rgb,mist);',
-    ' float l=dot(c,vec3(.299,.587,.114));',
-    ' float sat=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));',
-    ' c=mix(c,cor*l/max(dot(cor,vec3(.299,.587,.114)),.05),ting*mk*smoothstep(.02,.12,sat)*(1.-smoothstep(.72,.9,l)*(1.-smoothstep(.2,.4,sat))));',
-    ' float g=smoothstep(.22,.5,l)*(1.-smoothstep(.62,.84,l));',
-    ' float ci=pow(.5+.5*sin(t*2.3+h(floor(uv*tam/2.2))*6.283),3.);',
-    ' float vr=exp(-pow((v.x-fract(t*.05)*1.8+.4)*3.,2.));',
-    ' c+=c*g*(ci*.7+vr*.35+exp(-r*r*22.)*forca*.9)*mk;',
-    ' gl_FragColor=vec4(c,1.);',
-    '}'
-  ].join('\n');
-
-  const imagens = {};
-  function carregarImagem(url) {
-    if (!imagens[url]) {
-      imagens[url] = new Promise((ok, falha) => {
-        const i = new Image();
-        i.onload = () => ok(i);
-        i.onerror = falha;
-        i.src = url;
-      });
-    }
-    return imagens[url];
+  const gov = { media: 16, cont: 0, escala: aparelhoFraco ? 0.8 : 1, intervalo: aparelhoFraco ? 33 : 0, densidade: aparelhoFraco ? 0.55 : 1 };
+  function governar(dt) {
+    gov.media += (dt - gov.media) * 0.06;
+    if (++gov.cont < 90) return;
+    gov.cont = 0;
+    const alvo = gov.intervalo || 16.7;
+    if (gov.media < alvo * 1.4) return;
+    if (gov.escala > 0.62) gov.escala = Math.max(0.6, gov.escala - 0.14);
+    else if (gov.densidade > 0.42) gov.densidade -= 0.18;
+    else if (!gov.intervalo) gov.intervalo = 33;
   }
 
-  class Ondas {
-    constructor(canvas, chave) {
-      this.canvas = canvas;
-      this.chave = chave;
-      this.visivel = false;
-      this.gl = null;
-      this.falhou = false;
-      this.pronto = false;
-      this.sujo = true;
-      this.fonte = '';
-      this.mistura = 0;
-      this.forca = 0;
-      this.pon = [0.5, 0.5];
-      this.rec = [0, 0, 1, 1];
-      this.tam = [1, 1];
-      this.amp = 0.02;
-      this.asp = 4;
-      this.escala = 1;
+  const ponteiro = { x: -1e4, y: -1e4, forca: 0, fase: 0, nx: 0, ny: 0, ax: 0, ay: 0 };
+  let tres = false, papel = null, papelQuadro = 0;
+
+  function iniciar3d() {
+    const canvas = um('.tela-3d');
+    if (!canvas || !motor || !ondas || !iphone) return;
+    motor.dprMax = aparelhoFraco ? 1 : 1.5;
+    if (!motor.iniciar(canvas, aparelhoFraco) || !ondas.iniciar() || !iphone.iniciar(aparelhoFraco)) {
+      raiz.classList.add('sem-3d');
+      return;
     }
-    config() {
-      if (modo === 'palco') return ONDAS[this.chave] || null;
-      return this.chave === 'palco' ? null : ONDAS.movel;
+    papel = motor.fbo(aparelhoFraco ? 256 : 512, aparelhoFraco ? 512 : 1024);
+    tres = true;
+  }
+
+  const ret = r => ({ x: r.left, y: r.top, w: r.width, h: r.height });
+  const naTela = r => r.width > 2 && r.height > 2 && r.bottom > -40 && r.top < vh + 40 && r.right > 0 && r.left < window.innerWidth;
+
+  function renderizar(t, dt) {
+    if (!tres || motor.falhou) return false;
+    const gl = motor.gl;
+    motor.medir(gov.escala);
+    gl.viewport(0, 0, motor.canvas.width, motor.canvas.height);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const visiveis = [];
+    cenas.forEach(c => {
+      if (!c.visivel) return;
+      const r = c.el.getBoundingClientRect();
+      if (naTela(r)) visiveis.push([c, r]);
+    });
+    if (!visiveis.length) return false;
+    const precisaPapel = visiveis.some(v => v[0].tipo !== 'ondas' && v[0].tipo !== 'cartao' && v[0].tipo !== 'pedestal');
+    if (precisaPapel && papel && (reduzido ? !papelQuadro : ++papelQuadro % 2 === 1)) {
+      ondas.papel(papel, ondas.CONFIG.papel, t);
+      if (reduzido) papelQuadro = 1;
     }
-    iniciar() {
-      if (this.gl || this.falhou) return !!this.gl;
-      let gl = null;
-      const op = { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power' };
-      try { gl = this.canvas.getContext('webgl', op) || this.canvas.getContext('experimental-webgl', op); } catch (e) { gl = null; }
-      if (!gl) { this.falhou = true; return false; }
-      const sombreador = (tipo, src) => {
-        const s = gl.createShader(tipo);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-      };
-      const vs = sombreador(gl.VERTEX_SHADER, VERTICE);
-      const fs = sombreador(gl.FRAGMENT_SHADER, FRAGMENTO);
-      if (!vs || !fs) { this.falhou = true; return false; }
-      const prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { this.falhou = true; return false; }
-      gl.useProgram(prog);
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, 'p');
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      this.u = {};
-      ['ta', 'tb', 'tm', 'mist', 't', 'mas', 'forca', 'amp', 'rec', 'pon', 'asp', 'tam', 'cor', 'ting'].forEach(n => { this.u[n] = gl.getUniformLocation(prog, n); });
-      const tinta = lerTinta();
-      gl.uniform3f(this.u.cor, tinta.cor[0], tinta.cor[1], tinta.cor[2]);
-      gl.uniform1f(this.u.ting, tinta.tingir);
-      gl.uniform1i(this.u.ta, 0);
-      gl.uniform1i(this.u.tb, 1);
-      gl.uniform1i(this.u.tm, 2);
-      this.gl = gl;
-      this.tex = [0, 1, 2].map(u => this.textura(u));
-      this.canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.gl = null; this.falhou = true; this.canvas.classList.remove('ativa'); }, false);
-      return true;
-    }
-    textura(unidade) {
-      const gl = this.gl;
-      const t = gl.createTexture();
-      gl.activeTexture(gl.TEXTURE0 + unidade);
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255]));
-      return t;
-    }
-    enviar(unidade, fonte) {
-      const gl = this.gl;
-      gl.activeTexture(gl.TEXTURE0 + unidade);
-      gl.bindTexture(gl.TEXTURE_2D, this.tex[unidade]);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, fonte);
-    }
-    preparar() {
-      const cfg = this.config();
-      if (!cfg || !this.iniciar()) return;
-      const chave = JSON.stringify(cfg);
-      if (this.fonte === chave) return;
-      this.fonte = chave;
-      this.pronto = false;
-      this.canvas.classList.remove('ativa');
-      const urls = cfg.placas ? cfg.placas.map(n => PASTA + 'fundo-' + n + '.webp') : [PASTA + cfg.imagem + '.webp'];
-      if (cfg.mascara) urls.push(PASTA + 'mascara-ondas-' + cfg.mascara + '.png');
-      Promise.all(urls.map(carregarImagem)).then(imgs => {
-        if (!this.gl || this.fonte !== chave) return;
-        const recortar = img => {
-          if (!cfg.placas) return img;
-          const c = document.createElement('canvas');
-          c.width = img.naturalWidth;
-          c.height = Math.round(img.naturalHeight * (941 - cfg.y0) / 941);
-          c.getContext('2d').drawImage(img, 0, img.naturalHeight - c.height, c.width, c.height, 0, 0, c.width, c.height);
-          return c;
-        };
-        const n = cfg.placas ? cfg.placas.length : 1;
-        const a = recortar(imgs[0]);
-        this.enviar(0, a);
-        this.enviar(1, n > 1 ? recortar(imgs[1]) : a);
-        this.temMascara = !!cfg.mascara;
-        if (cfg.mascara) this.enviar(2, imgs[n]);
-        this.tam = [a.width, a.height];
-        this.pronto = true;
-        this.sujo = true;
-        this.medir();
-        agendar();
-      }).catch(() => { this.falhou = true; });
-    }
-    medir() {
-      const w = this.canvas.clientWidth;
-      const h = this.canvas.clientHeight;
-      if (!w || !h) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, aparelhoFraco ? 1 : 1.5) * this.escala;
-      const W = Math.max(1, Math.round(w * dpr));
-      const H = Math.max(1, Math.round(h * dpr));
-      if (this.canvas.width !== W || this.canvas.height !== H) {
-        this.canvas.width = W;
-        this.canvas.height = H;
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    ponteiro.forca *= Math.pow(0.95, dt / 16);
+    ponteiro.fase += dt * 0.007;
+    const w = window.innerWidth;
+    visiveis.forEach(([c, r]) => {
+      if (c.tipo !== 'ondas') return;
+      const caixa = { x: 0, y: r.top, w, h: r.height };
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.SCISSOR_TEST);
+      if (!motor.recortar(caixa, 0)) return;
+      const cfg = ondas.CONFIG[modo === 'palco' ? c.cfg : 'movel'] || ondas.CONFIG.movel;
+      ondas.faixa(cfg, caixa, t, ponteiro, gov.densidade);
+    });
+    const estado = { t, papel: papel && papel.t, ponteiro: [ponteiro.ax, ponteiro.ay] };
+    visiveis.forEach(([c, r]) => {
+      if (c.tipo === 'ondas') return;
+      const caixa = ret(r);
+      caixa.folga = c.tipo === 'palco' || c.tipo === 'final' ? 420 : c.tipo === 'nucleo' ? 160 : 0;
+      if (c.tipo === 'abertura' || c.tipo === 'desmontagem') {
+        caixa.x += caixa.w * 0.14; caixa.y += caixa.h * 0.08; caixa.w *= 0.8; caixa.h *= 0.8; caixa.folga = 120;
       }
-      const cfg = this.config();
-      if (cfg && !cfg.placas) {
-        const ca = w / h;
-        const ta = this.tam[0] / this.tam[1];
-        this.rec = ca < ta ? [(1 - ca / ta) * 0.5, 0, ca / ta, 1] : [0, 1 - ta / ca, 1, ta / ca];
-        this.amp = 3.2 / h;
-      } else {
-        this.rec = [0, 0, 1, 1];
-        this.amp = 5.5 / (941 - (cfg ? cfg.y0 : 700));
-      }
-      this.asp = w / h;
-      this.sujo = true;
-    }
-    desenhar(t) {
-      const gl = this.gl;
-      if (!gl || !this.pronto) return;
-      gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-      gl.uniform1f(this.u.mist, this.mistura);
-      gl.uniform1f(this.u.t, t);
-      gl.uniform1f(this.u.mas, this.temMascara ? 1 : 0);
-      gl.uniform1f(this.u.forca, this.forca);
-      gl.uniform1f(this.u.amp, this.amp);
-      gl.uniform4f(this.u.rec, this.rec[0], this.rec[1], this.rec[2], this.rec[3]);
-      gl.uniform2f(this.u.pon, this.pon[0], this.pon[1]);
-      gl.uniform2f(this.u.asp, this.asp, 1);
-      gl.uniform2f(this.u.tam, this.tam[0], this.tam[1]);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      if (!this.canvas.classList.contains('ativa')) this.canvas.classList.add('ativa');
-      this.forca *= 0.955;
-      this.sujo = false;
-    }
-    tocar(x, y, intensidade) {
-      const r = this.canvas.getBoundingClientRect();
-      if (!r.width || x < r.left || x > r.right || y < r.top - r.height * 0.6 || y > r.bottom) return;
-      this.pon = [(x - r.left) / r.width, (y - r.top) / r.height];
-      this.forca = Math.max(this.forca, intensidade);
-    }
+      c.foco += ((c.mira || 0) - c.foco) * Math.min(1, dt / 160);
+      estado.foco = c.foco;
+      if (c.tipo === 'palco') { estado.p = palco.p; iphone.palco(caixa, estado); }
+      else if (c.tipo === 'abertura') { estado.p = 0; iphone.palco(caixa, estado); }
+      else if (c.tipo === 'desmontagem') { estado.p = 0.12 + 0.3 * saida(faixa((vh - r.top) / (vh * 0.9), 0.1, 1)); iphone.palco(caixa, estado); }
+      else if (c.tipo === 'final') { estado.e = final.e; iphone.final(caixa, estado); }
+      else if (c.tipo === 'nucleo') { estado.e = nucleo.e; iphone.nucleo(caixa, estado); }
+      else if (c.tipo === 'cartao') iphone.cartao(c.i, caixa, estado);
+      else if (c.tipo === 'pedestal') iphone.pedestal(c.i, caixa, estado);
+    });
+    gl.disable(gl.SCISSOR_TEST);
+    return true;
   }
 
-  const ondas = lista('canvas[data-ondas]').map(c => new Ondas(c, c.getAttribute('data-ondas')));
-  const ondasPalco = ondas.find(o => o.chave === 'palco') || { mistura: 0 };
+  function progressoFinal() {
+    if (!final.el) return 0;
+    if (modo === 'palco') return limitar(1 - final.el.closest('.secao').getBoundingClientRect().top / vh);
+    return faixa((vh - final.el.getBoundingClientRect().top) / (vh * 0.85), 0.05, 1);
+  }
 
-  let pendente = false;
-  let ultimo = 0;
-  let media = 16;
-  let lentidao = 0;
-  let intervalo = aparelhoFraco ? 33 : 0;
-  let ondasParadas = reduzido;
-
+  let pendente = false, ultimo = 0;
   function agendar() {
     if (pendente) return;
     pendente = true;
     requestAnimationFrame(laco);
   }
 
-  function governar(dt) {
-    media = media * 0.94 + dt * 0.06;
-    if (media > 30) lentidao++;
-    else if (lentidao > 0) lentidao--;
-    if (lentidao < 120) return;
-    lentidao = 0;
-    const altas = ondas.filter(o => o.escala > 0.6);
-    if (altas.length) altas.forEach(o => { o.escala = Math.max(0.6, o.escala - 0.2); o.medir(); });
-    else if (intervalo < 33) intervalo = 33;
-    else if (intervalo < 50) intervalo = 50;
-    else ondasParadas = true;
-  }
-
   function laco(agora) {
     pendente = false;
     if (document.hidden) return;
-    const dt = ultimo ? agora - ultimo : 16;
-    if (ultimo && intervalo && dt < intervalo - 3) { agendar(); return; }
+    const dt = ultimo ? Math.min(agora - ultimo, 100) : 16;
+    if (ultimo && gov.intervalo && dt < gov.intervalo - 3) { agendar(); return; }
     ultimo = agora;
-    tempo = agora;
-    if (dt < 200) governar(dt);
-    const k = reduzido ? 1 : 1 - Math.exp(-Math.min(dt, 64) / 110);
+    if (!reduzido) tempo += dt / 1000;
+    if (dt < 90) governar(dt);
+    const k = reduzido ? 1 : 1 - Math.exp(-dt / 110);
     let mexendo = false;
+    const aproximar = (o, alvo) => { o += (alvo - o) * k; if (Math.abs(alvo - o) < 0.0004) return alvo; mexendo = true; return o; };
+
+    ponteiro.ax += (ponteiro.nx - ponteiro.ax) * Math.min(1, dt / 220);
+    ponteiro.ay += (ponteiro.ny - ponteiro.ay) * Math.min(1, dt / 220);
 
     if (modo === 'palco') {
-      const alvo = progressoPalco();
-      palco.p += (alvo - palco.p) * k;
-      if (Math.abs(alvo - palco.p) < 0.0004) palco.p = alvo;
-      else mexendo = true;
-      desenharPalco();
+      palco.p = aproximar(palco.p, progressoPalco());
+      desenharTextosPalco();
       const r = palco.s3 && palco.s3.getBoundingClientRect();
       const emS3 = !!r && r.top < vh * 0.5 && r.bottom > vh * 0.5;
       const noPalco = !!palco.cena && palco.cena.getBoundingClientRect().bottom > vh * 0.5;
       mostrarTrilho(noPalco || emS3);
       marcarTrilho(emS3 ? 2 : palco.p < 0.3 ? 0 : 1);
       compactarCabecalho(!noPalco || palco.p >= 0.3);
-    } else {
-      desenharMoveis();
-      compactarCabecalho(false);
-    }
-    const alvoFinal = progressoFinal();
-    final.e += (alvoFinal - final.e) * k;
-    if (Math.abs(alvoFinal - final.e) < 0.0004) final.e = alvoFinal;
-    else mexendo = true;
-    desenharFinal();
+    } else compactarCabecalho(false);
+    final.e = aproximar(final.e, progressoFinal());
+    if (nucleo.el) nucleo.e = aproximar(nucleo.e, faixa((vh - nucleo.el.getBoundingClientRect().top) / vh, 0, 0.8));
     desenharRevelar();
-
-    let vivas = false;
-    ondas.forEach(o => {
-      if (!o.visivel || o.falhou) return;
-      if (!o.pronto) { o.preparar(); return; }
-      if (ondasParadas) {
-        if (o.sujo) o.desenhar(6);
-        return;
-      }
-      o.desenhar(agora / 1000);
-      vivas = true;
-    });
-
-    if (mexendo || vivas || (!reduzido && celulares().length)) agendar();
+    const vivo = renderizar(tempo, dt);
+    desenharLigacoes();
+    if (mexendo || (vivo && !reduzido)) agendar();
   }
 
   function medir() {
     vh = window.innerHeight;
     const novo = lerModo();
-    if (novo !== modo) {
-      modo = novo;
-      limparRevelar();
-      montarCelulares();
-    }
-    celulares().forEach(c => c.medir());
-    ondas.forEach(o => { if (o.gl) { o.preparar(); o.medir(); } });
+    if (novo !== modo) { modo = novo; limparRevelar(); }
     estilos.clear();
     agendar();
   }
 
+  function ondaCartao() {
+    const css = getComputedStyle(raiz);
+    const cor = css.getPropertyValue('--onda-ouro').trim() || '#e2a462';
+    const brilho = css.getPropertyValue('--onda-brilho').trim() || '#ffd9a0';
+    const linhas = 16, pontos = 84;
+    let corpo = '';
+    for (let j = 0; j < linhas; j++) {
+      const k = j / (linhas - 1), y0 = 34 + 118 * Math.pow(k, 1.45), amp = 9 + 20 * k;
+      let d = '';
+      for (let i = 0; i <= pontos; i++) {
+        const u = i / pontos;
+        const y = y0 - amp * Math.sin(u * 5.2 + 0.9 + k * 1.3) * Math.sin(u * 3.1415) - 5 * Math.sin(u * 13 + j * 0.45) * k;
+        d += 'M' + (u * 400).toFixed(1) + ' ' + y.toFixed(1) + 'h0';
+      }
+      const crista = j === 2 || j === 3;
+      corpo += '<path d="' + d + '" stroke="' + (crista ? brilho : cor) + '" stroke-width="' + (0.9 + 1.7 * k).toFixed(2) + '" opacity="' + (crista ? 0.95 : 0.22 + 0.6 * k).toFixed(2) + '"/>';
+    }
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice"><g fill="none" stroke-linecap="round">' + corpo + '</g></svg>';
+    raiz.style.setProperty('--onda-cartao', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  }
+
   function observar() {
     if (!temObservador) {
-      ondas.forEach(o => { o.visivel = true; });
-      lista('.secao, .cena').forEach(s => s.classList.add('carregar'));
+      lista('.secao').forEach(s => { const r = revelar.find(x => x.el === s); if (r) r.visivel = true; });
       return;
     }
     const io = new IntersectionObserver(es => {
-      es.forEach(en => {
-        const o = ondas.find(x => x.canvas === en.target);
-        if (!o) return;
-        o.visivel = en.isIntersecting;
-        if (o.visivel) { o.preparar(); o.sujo = true; }
-      });
+      es.forEach(en => cenas.forEach(c => { if (c.el === en.target) c.visivel = en.isIntersecting; }));
       agendar();
-    }, { rootMargin: '25% 0px' });
-    ondas.forEach(o => io.observe(o.canvas));
-
+    }, { rootMargin: '30% 0px' });
+    cenas.forEach(c => io.observe(c.el));
     const ioSecao = new IntersectionObserver(es => {
       es.forEach(en => {
         en.target.classList.toggle('fora', !en.isIntersecting);
@@ -651,21 +341,13 @@
       agendar();
     }, { rootMargin: '40px 0px' });
     lista('.secao, .cena').forEach(s => ioSecao.observe(s));
-
-    const ioCarga = new IntersectionObserver(es => {
-      es.forEach(en => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('carregar');
-        ioCarga.unobserve(en.target);
-      });
-    }, { rootMargin: '120% 0px' });
-    lista('.secao, .cena').forEach(s => ioCarga.observe(s));
   }
 
   function prepararInteracao() {
     const tocar = (x, y, f) => {
-      if (ondasParadas) return;
-      ondas.forEach(o => { if (o.visivel && o.pronto) o.tocar(x, y, f); });
+      ponteiro.x = x; ponteiro.y = y; ponteiro.forca = Math.max(ponteiro.forca, f);
+      ponteiro.nx = limitar(x / window.innerWidth * 2 - 1, -1, 1);
+      ponteiro.ny = limitar(y / vh * 2 - 1, -1, 1);
       agendar();
     };
     window.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') tocar(e.clientX, e.clientY, 1); }, { passive: true });
@@ -792,10 +474,12 @@
   }
 
   function iniciar() {
-    const ano = document.querySelector('[data-ano]');
+    const ano = um('[data-ano]');
     if (ano) ano.textContent = new Date().getFullYear();
+    ondaCartao();
+    iniciar3d();
     prepararRevelar();
-    montarCelulares();
+    montarCenas();
     prepararMenu();
     prepararCarrossel();
     prepararFormulario();
@@ -810,4 +494,4 @@
 
   iniciar();
 })();
-/*! RNCWEB · motor visual e interações */
+/*! RNCWEB · orquestra rolagem, 3D e interações */

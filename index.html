@@ -15,6 +15,9 @@
 <link rel="preload" href="fontes/noto-serif-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
+<script src="js/motor.js" defer></script>
+<script src="js/ondas.js" defer></script>
+<script src="js/iphone.js" defer></script>
 <script src="js/principal.js" defer></script>
 </head>
 <body>
@@ -141,15 +144,17 @@
   </div>
 </aside>
 
+<canvas class="tela-3d" aria-hidden="true"></canvas>
+
 <main>
 
   <div class="cena" id="cena">
+    <div class="cena-fundo" aria-hidden="true"></div>
     <div class="cena-palco">
       <div class="cena-quadro">
-        <div class="placa placa-1" aria-hidden="true"></div>
-        <div class="placa placa-2" aria-hidden="true"></div>
-        <canvas class="ondas" data-ondas="palco" aria-hidden="true"></canvas>
+        <div class="ondas" data-ondas="palco" aria-hidden="true"></div>
         <div class="celular celular-palco" data-celular="palco" aria-hidden="true"></div>
+        <svg class="ligacoes" aria-hidden="true"><path/><path/><path/><path/><circle r="3"/><circle r="3"/><circle r="3"/><circle r="3"/></svg>
 
     <section class="secao s1" id="inicio" data-secao="1">
       <div class="quadro">
@@ -176,7 +181,7 @@
         </ul>
         <a class="explore" href="#desmontagem"><span>Explore o processo</span><i></i><i></i><i></i><i></i></a>
       </div>
-      <canvas class="ondas" data-ondas="movel-1" aria-hidden="true"></canvas>
+      <div class="ondas" data-ondas="movel-1" aria-hidden="true"></div>
     </section>
 
     <section class="secao s2" id="desmontagem" data-secao="2">
@@ -203,7 +208,7 @@
           <li class="chamada"><span class="chamada-icone"><svg class="ic"><use href="#i-chip"/></svg></span><div><h3>Placa-mãe</h3><p>Remoção da placa-mãe para <br>análise detalhada, limpeza <br>e reparo de componentes.</p></div></li>
         </ul>
       </div>
-      <canvas class="ondas" data-ondas="movel-2" aria-hidden="true"></canvas>
+      <div class="ondas" data-ondas="movel-2" aria-hidden="true"></div>
     </section>
       </div>
     </div>
@@ -227,7 +232,7 @@
       </div>
 
       <div class="nucleo" aria-hidden="true">
-        <div class="nucleo-pilha"><img class="nucleo-img" src="imagens/nucleo.webp" alt="" width="396" height="569" loading="lazy" decoding="async"><span class="nucleo-brilho"><i></i></span><span class="nucleo-chip"></span><span class="nucleo-faisca"></span></div>
+        <div class="nucleo-pilha" data-nucleo></div>
         <ul class="nucleo-rotulos">
           <li><span><svg class="ic"><use href="#i-barras"/></svg></span><b>Análise <br>em tempo real</b></li>
           <li><span><svg class="ic"><use href="#i-mapa"/></svg></span><b>Mapeamento <br>de componentes</b></li>
@@ -240,12 +245,12 @@
         <p class="sobretitulo">Nossos serviços</p>
         <h3 class="servicos-titulo">Serviços especializados <span>para <em>máxima performance.</em></span></h3>
         <ul class="cartoes">
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Troca de tela</strong><small>Substituição com alta qualidade e nitidez.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Bateria</strong><small>Troca de bateria com mais autonomia e segurança.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Conector</strong><small>Reparo ou substituição do conector de carga e dados.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Câmeras</strong><small>Reparo e substituição de câmeras com foco, estabilidade e definição.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Software</strong><small>Atualização, otimização e reparo de sistema (iOS e Android).</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
-          <li><a class="cartao" href="#contato"><span class="cartao-arte"></span><strong>Micro-solda</strong><small>Reparo em nível de placa-mãe, com precisão e tecnologia avançada.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="0"></span><strong>Troca de tela</strong><small>Substituição com alta qualidade e nitidez.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="1"></span><strong>Bateria</strong><small>Troca de bateria com mais autonomia e segurança.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="2"></span><strong>Conector</strong><small>Reparo ou substituição do conector de carga e dados.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="3"></span><strong>Câmeras</strong><small>Reparo e substituição de câmeras com foco, estabilidade e definição.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="4"></span><strong>Software</strong><small>Atualização, otimização e reparo de sistema (iOS e Android).</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
+          <li><a class="cartao" href="#contato"><span class="cartao-arte" data-cartao="5"></span><strong>Micro-solda</strong><small>Reparo em nível de placa-mãe, com precisão e tecnologia avançada.</small><svg class="ic cartao-seta"><use href="#i-seta"/></svg></a></li>
         </ul>
       </div>
 
@@ -269,7 +274,7 @@
       </div>
       <a class="descer" href="#diferenciais" aria-label="Próxima seção"><svg class="ic"><use href="#i-chevron-baixo"/></svg></a>
     </div>
-    <canvas class="ondas" data-ondas="3" aria-hidden="true"></canvas>
+    <div class="ondas" data-ondas="3" aria-hidden="true"></div>
   </section>
 
   <section class="secao s4" id="diferenciais" data-secao="4">
@@ -284,19 +289,19 @@
       </div>
       <ol class="etapas">
         <li class="etapa">
-          <span class="pedestal" aria-hidden="true"><img src="imagens/pedestal-1.webp" alt="" width="240" height="300" loading="lazy" decoding="async"><i class="pedestal-luz"></i></span>
+          <span class="pedestal" data-pedestal="0" aria-hidden="true"></span>
           <p class="etapa-numero">01 <i></i></p><h3>Diagnóstico</h3><p>Análise técnica completa para identificar a causa do problema com precisão.</p>
         </li>
         <li class="etapa">
-          <span class="pedestal" aria-hidden="true"><img src="imagens/pedestal-2.webp" alt="" width="240" height="300" loading="lazy" decoding="async"><i class="pedestal-luz"></i></span>
+          <span class="pedestal" data-pedestal="1" aria-hidden="true"></span>
           <p class="etapa-numero">02 <i></i></p><h3>Aprovação</h3><p>Você recebe o diagnóstico e o orçamento detalhado para aprovação, sem surpresas.</p>
         </li>
         <li class="etapa">
-          <span class="pedestal" aria-hidden="true"><img src="imagens/pedestal-3.webp" alt="" width="240" height="300" loading="lazy" decoding="async"><i class="pedestal-luz"></i></span>
+          <span class="pedestal" data-pedestal="2" aria-hidden="true"></span>
           <p class="etapa-numero">03 <i></i></p><h3>Reparo</h3><p>Reparo realizado por especialistas, com peças de alta qualidade e padrão técnico rigoroso.</p>
         </li>
         <li class="etapa">
-          <span class="pedestal" aria-hidden="true"><img src="imagens/pedestal-4.webp" alt="" width="240" height="300" loading="lazy" decoding="async"><i class="pedestal-luz"></i></span>
+          <span class="pedestal" data-pedestal="3" aria-hidden="true"></span>
           <p class="etapa-numero">04 <i></i></p><h3>Testes finais</h3><p>Testes de funcionamento, desempenho e segurança para garantir a entrega perfeita.</p>
         </li>
       </ol>
@@ -308,7 +313,7 @@
         <li><span class="hex"><svg class="ic"><use href="#i-raio"/></svg></span><div><strong>Rapidez</strong><small>diagnóstico ágil e serviço com prazo otimizado</small></div></li>
       </ul>
     </div>
-    <canvas class="ondas" data-ondas="4" aria-hidden="true"></canvas>
+    <div class="ondas" data-ondas="4" aria-hidden="true"></div>
   </section>
 
   <section class="secao s5" id="avaliacoes" data-secao="5">
@@ -359,7 +364,7 @@
         <li><svg class="ic"><use href="#i-atualizar"/></svg><div><strong>Garantia real</strong><small>Suporte pós-reparo de confiança</small></div></li>
       </ul>
     </div>
-    <canvas class="ondas" data-ondas="5" aria-hidden="true"></canvas>
+    <div class="ondas" data-ondas="5" aria-hidden="true"></div>
   </section>
 
   <section class="secao s6" id="contato" data-secao="6">
@@ -438,7 +443,7 @@
         <p class="direitos">© <span data-ano>2026</span> RNCWEB. Todos os direitos reservados.</p>
       </footer>
     </div>
-    <canvas class="ondas" data-ondas="6" aria-hidden="true"></canvas>
+    <div class="ondas" data-ondas="6" aria-hidden="true"></div>
   </section>
 
 </main>

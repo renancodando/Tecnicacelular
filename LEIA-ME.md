@@ -1,48 +1,57 @@
 # RNCWEB · Assistência Técnica Especializada
 
-Site estático, sem build: abra `index.html` ou publique a pasta inteira em qualquer hospedagem.
+Site estático, sem build e sem imagens: tudo que aparece (iPhone, peças, placas, ondas, núcleo, pedestais, cards e fundos) é desenhado em código com WebGL, Canvas 2D, SVG e CSS. Abra `index.html` ou publique a pasta inteira em qualquer hospedagem.
 
 ```
-index.html          textos, seções, contatos e links
-css/estilo.css      cores, fontes, layout e animações
-js/principal.js     celular em camadas, ondas animadas, rolagem e WhatsApp
-imagens/            fundos das seções, peças do celular, cards e ondas (WebP)
-fontes/             fontes locais (Noto Serif Display e Outfit)
+index.html        textos, seções, contatos e marcadores onde cada cena 3D aparece
+css/estilo.css    cores (tema), fontes, layout, fundos em gradiente e animações
+js/motor.js       núcleo WebGL: geometria, materiais, iluminação de estúdio e projeção por área
+js/iphone.js      iPhone 13 Pro Max em escala real (mm), todas as peças e cenas (palco, final, núcleo, cards, pedestais)
+js/ondas.js       ondas de partículas 3D (fitas torcidas) do chão e da tela do celular
+js/principal.js   rolagem sincronizada, interação, carrossel, formulário e WhatsApp
+fontes/           Noto Serif Display e Outfit (locais)
 ```
 
-## Trocas rápidas
+## Trocar cores (tema)
 
-| Quero trocar…                          | Onde                                                                 |
-| -------------------------------------- | -------------------------------------------------------------------- |
-| Número do WhatsApp e mensagem inicial  | `js/principal.js` → `CONFIG.whatsapp` e `CONFIG.saudacao`            |
-| Tempo do carrossel de avaliações       | `js/principal.js` → `CONFIG.autoplayAvaliacoes` (milissegundos)      |
-| Cor das ondas do chão                  | `css/estilo.css` → `--onda-cor` e mude `--onda-tingir` de `0` para `1` |
-| Brilho que passa na tela do celular    | `css/estilo.css` → `--tela-onda` (R,G,B)                             |
-| Luz do núcleo e dos pedestais          | `css/estilo.css` → `--brilho-pecas` (R,G,B)                          |
-| Creme, escuro e dourado do site        | `css/estilo.css` → `--creme`, `--escuro`, `--ouro` e variações       |
-| Fontes                                 | `css/estilo.css` → `--fonte-serifa` e `--fonte-sans`                 |
-| Textos, telefone, e-mail, endereço     | `index.html` (procure pelo texto atual, ex.: `Rua Exemplo`)          |
-| Trilho lateral (01–04)                 | `index.html` → bloco `trilho-fase` (uma lista por etapa)             |
-| Redes sociais                          | `index.html` → bloco `Redes sociais` (troque os `href="#"`)          |
+Tudo fica no bloco `:root` do topo do `css/estilo.css`. O JavaScript lê essas variáveis ao carregar, então basta trocar em um lugar só.
 
-Todas as cores ficam no topo do `css/estilo.css`, no bloco `:root`. O JavaScript lê de lá a cor das ondas, então basta trocar em um lugar só. Com `--onda-tingir: 0` as ondas ficam exatamente como na arte original.
+| Variável                                   | O que muda                                                  |
+| ------------------------------------------ | ----------------------------------------------------------- |
+| `--onda-ouro`, `--onda-brilho`             | Ondas do lado escuro (cor base e crista brilhante)          |
+| `--onda-clara`, `--onda-clara-brilho`      | Ondas do lado creme (cor base e reflexo)                    |
+| `--tela-fundo`                             | Fundo da tela do iPhone                                     |
+| `--iphone-metal`, `--iphone-traseira`      | Moldura de aço e vidro traseiro do iPhone                   |
+| `--iphone-luz`                             | Brilho das trilhas da placa, chip, bordas de vidro e ícones |
+| `--iphone-bateria`, `--iphone-placa`       | Cor da bateria e da placa-mãe                               |
+| `--creme…`, `--escuro…`, `--ouro…`         | Fundos, textos, botões e linhas do site                     |
+| `--fonte-serifa`, `--fonte-sans`           | Fontes                                                      |
+
+## Trocar conteúdo
+
+| Quero trocar…                         | Onde                                                          |
+| ------------------------------------- | ------------------------------------------------------------- |
+| Número do WhatsApp e mensagem inicial | `js/principal.js` → `CONFIG.whatsapp` e `CONFIG.saudacao`     |
+| Tempo do carrossel de avaliações      | `js/principal.js` → `CONFIG.autoplayAvaliacoes` (ms)          |
+| Textos, telefone, e-mail, endereço    | `index.html` (procure o texto atual, ex.: `Rua Exemplo`)      |
+| Trilho lateral (01–04)                | `index.html` → blocos `trilho-fase`                           |
+| Redes sociais                         | `index.html` → bloco `Redes sociais` (troque os `href="#"`)   |
+| Avaliações                            | `index.html` → cada `<article class="depoimento">`; para foto, coloque um `<img>` em `.depoimento-foto` |
+| Números (`Xx`)                        | `index.html` → troque pelo valor real (ex.: `+5.000`, `24 h`)  |
 
 ## Como o visual funciona
 
-- **Desktop (a partir de 1100 px):** cada seção usa a arte original como fundo (`imagens/fundo-N.webp`), sem textos. Os textos, botões e cards ficam por cima em HTML, nas mesmas posições da arte, e escalam juntos com a tela. Telas mais largas ou mais altas ganham laterais espelhadas para não sobrar faixa vazia.
-- **Celular explodido:** as duas primeiras seções ficam presas enquanto a rolagem desmonta e remonta o aparelho peça por peça (`peca-*.webp`). Na última seção a tela desce e encaixa no corpo (`celular-corpo.webp` + `celular-tela.webp`). Posições e escalas ficam em `PECAS` e `FINAL` no topo do `js/principal.js`.
-- **Ondas do chão:** WebGL deforma a própria faixa de ondas da arte, com brilho, partículas e ondulação onde o mouse ou o dedo passa. A área animada de cada seção está em `ONDAS`.
-- **Celular e tablet:** layout empilhado próprio, com as mesmas peças, cards e ondas (`ondas-movel.webp`).
-
-## Avaliações e números
-
-- Cada avaliação é um `<article class="depoimento">` em `index.html`. Troque o nome, a profissão e o texto; para usar foto, coloque um `<img>` dentro de `.depoimento-foto`.
-- Os números estão como `Xx`. Troque pelo valor real quando tiver (ex.: `+5.000`, `24 h`, `98,7%`).
+- **Um único canvas:** fica fixo atrás do conteúdo. Cada cena 3D é desenhada dentro da área de um marcador do HTML (`data-celular`, `data-nucleo`, `data-cartao`, `data-pedestal`, `data-ondas`). Mover ou redimensionar o marcador no CSS move a cena junto.
+- **iPhone 13 Pro Max:** medidas reais (160,8 × 78,1 × 7,65 mm, cantos de 11,6 mm, notch, botões, gaveta do chip). Tela, vidros, bateria, placa-mãe com SoC e trilhas, módulo de câmeras com LiDAR, MagSafe e carcaça são malhas próprias com texturas pintadas em Canvas.
+- **Rolagem sincronizada:** nas duas primeiras seções o palco fica preso enquanto a rolagem leva o aparelho de "apresentação" para "desmontagem" e depois remonta tudo. As poses ficam em `EXPLOSAO` no topo do `js/iphone.js`. Na última seção a tela desce, encaixa e acende.
+- **Ondas:** milhares de pontos formam fitas torcidas que se movem no tempo e ondulam onde o mouse ou o dedo passa. A mesma onda vira o papel de parede da tela do iPhone e o holograma do núcleo. Formas e posições ficam em `ondas.CONFIG` (`js/ondas.js`).
+- **Celular e tablet:** layout empilhado próprio, com as mesmas cenas 3D enquadradas para a tela menor.
 
 ## Desempenho
 
-- Total de imagens abaixo de 1 MB; cada fundo só baixa quando a seção se aproxima da tela.
-- Aparelhos fracos (até 3 GB de RAM ou até 4 núcleos) entram no modo leve automaticamente: resolução 1x, 30 fps e menos efeitos.
-- Se o aparelho continuar lento, o site reduz sozinho a resolução e a taxa de quadros das ondas, e desliga a animação se for preciso.
-- Quem usa "reduzir movimento" no sistema recebe a versão sem animações.
-- Animações fora da tela ficam pausadas.
+- Sem nenhuma imagem para baixar: só HTML, CSS, JS e duas fontes.
+- Aparelhos fracos (até 3 GB de RAM ou até 4 núcleos) entram no modo leve: resolução 1x, texturas menores, menos pontos nas ondas e 30 fps.
+- Se ainda assim ficar lento, o site reduz sozinho a resolução, depois a densidade das ondas e por fim a taxa de quadros.
+- Cenas fora da tela não são desenhadas; com a aba oculta tudo para.
+- Sem WebGL, o site continua completo, com fundos e textos em CSS.
+- Quem usa "reduzir movimento" no sistema recebe as cenas paradas.
