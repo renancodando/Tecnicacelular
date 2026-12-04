@@ -1,0 +1,286 @@
+<!doctype html>
+<!-- RNCWEB -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel 01 · Tela quebrou?</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="comum.js"></script>
+<script>
+(() => {
+  const { c, COR, faixa, suave, saida, voltar, mix, semente, rgba, ret, fonte, fundo, granular, linha, celular, papelParede, chip, marca, check } = V;
+  const DURACAO = 15;
+  const CEL = { w: 500, h: 1024 };
+  const IMPACTO = { x: 0.64, y: 0.36, t: 0.75 };
+
+  const rachaduras = (() => {
+    const r = semente(31), segs = [];
+    const galho = (x, y, ang, d, comp, peso) => {
+      let s = 0;
+      while (s < comp) {
+        const l = 22 + r() * 46;
+        ang += (r() - 0.5) * 0.55;
+        const nx = x + Math.cos(ang) * l, ny = y + Math.sin(ang) * l;
+        segs.push([x, y, nx, ny, d + s, d + s + l, peso * (1 - s / comp * 0.7)]);
+        if (r() < 0.16 && peso > 0.5) galho(nx, ny, ang + (r() < 0.5 ? 1 : -1) * (0.5 + r() * 0.7), d + s + l, 90 + r() * 170, peso * 0.55);
+        x = nx; y = ny; s += l;
+      }
+    };
+    const n = 14;
+    for (let i = 0; i < n; i++) galho(0, 0, (i / n) * Math.PI * 2 + (r() - 0.5) * 0.35, 0, 520 + r() * 520, 1);
+    [52, 118, 215].forEach((R, k) => {
+      let ant = null;
+      for (let i = 0; i <= n; i++) {
+        const a = (i / n) * Math.PI * 2 + 0.2, rr = R * (0.82 + r() * 0.36);
+        const p = [Math.cos(a) * rr, Math.sin(a) * rr];
+        if (ant && r() > 0.22) segs.push([ant[0], ant[1], p[0], p[1], R * 1.05, R * 1.05 + 30, 0.7 - k * 0.15]);
+        ant = p;
+      }
+    });
+    return segs;
+  })();
+
+  function desenharRachaduras(ix, iy, p) {
+    c.save();
+    c.lineCap = 'round';
+    const alcance = p * 1100;
+    [['rgba(0,0,0,.55)', 4.6, 1.4], ['rgba(255,255,255,.88)', 2.2, 0]].forEach(([cor, base, des]) => {
+      c.strokeStyle = cor;
+      rachaduras.forEach(s => {
+        if (s[4] >= alcance) return;
+        const k = Math.min(1, (alcance - s[4]) / (s[5] - s[4]));
+        c.lineWidth = base * (0.45 + s[6] * 0.75);
+        c.beginPath();
+        c.moveTo(ix + s[0] + des, iy + s[1] + des);
+        c.lineTo(ix + mix(s[0], s[2], k) + des, iy + mix(s[1], s[3], k) + des);
+        c.stroke();
+      });
+    });
+    const g = c.createRadialGradient(ix, iy, 0, ix, iy, 70);
+    g.addColorStop(0, 'rgba(255,255,255,.75)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.globalAlpha = Math.min(1, p * 3);
+    c.fillStyle = g;
+    c.fillRect(ix - 70, iy - 70, 140, 140);
+    c.restore();
+  }
+
+  function danos(sx, sy, sw, sh, t) {
+    const d = faixa(t, IMPACTO.t, IMPACTO.t + 0.8);
+    if (d <= 0) return;
+    const ix = sx + sw * IMPACTO.x, iy = sy + sh * IMPACTO.y;
+    const mancha = c.createRadialGradient(ix, iy, 0, ix, iy, 150 + 260 * saida(faixa(t, 0.9, 3)));
+    mancha.addColorStop(0, 'rgba(0,0,0,.96)');
+    mancha.addColorStop(0.55, 'rgba(10,0,20,.7)');
+    mancha.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = mancha;
+    c.fillRect(sx, sy, sw, sh);
+
+    // tela trincada nunca falha "bonito", então o glitch muda de lugar várias vezes por segundo
+    const q = semente(1 + Math.floor(t * 14));
+    for (let i = 0; i < 7; i++) {
+      const y = sy + q() * sh, h = 4 + q() * 26;
+      c.fillStyle = ['rgba(255,0,180,.32)', 'rgba(0,255,170,.26)', 'rgba(255,255,255,.18)', 'rgba(0,120,255,.3)'][i % 4];
+      c.fillRect(sx, y, sw, h);
+    }
+    c.fillStyle = 'rgba(0,255,140,.5)';
+    c.fillRect(sx + sw * 0.21, sy, 3, sh);
+    c.fillStyle = 'rgba(255,40,200,.45)';
+    c.fillRect(sx + sw * 0.83, sy, 2, sh);
+    desenharRachaduras(ix, iy, saida(d));
+  }
+
+  function conteudoTela(t) {
+    return (sx, sy, sw, sh) => {
+      papelParede(sx, sy, sw, sh, t);
+      const varre = suave(faixa(t, 4.6, 6.4));
+      const ly = sy + sh * varre;
+      c.save();
+      c.beginPath();
+      c.rect(sx, ly, sw, sh);
+      c.clip();
+      danos(sx, sy, sw, sh, t);
+      c.restore();
+
+      if (varre > 0 && varre < 1) {
+        const g = c.createLinearGradient(0, ly - 120, 0, ly + 30);
+        g.addColorStop(0, rgba(COR.laranja, 0));
+        g.addColorStop(0.8, rgba(COR.laranja, 0.45));
+        g.addColorStop(1, rgba(COR.laranja, 0));
+        c.fillStyle = g;
+        c.fillRect(sx, ly - 120, sw, 150);
+        c.fillStyle = '#fff3e8';
+        c.shadowColor = COR.laranja;
+        c.shadowBlur = 30;
+        c.fillRect(sx, ly - 3, sw, 6);
+        c.shadowBlur = 0;
+        const f = semente(3 + Math.floor(t * 30));
+        for (let i = 0; i < 22; i++) {
+          const fx = sx + f() * sw, fy = ly + (f() - 0.3) * 50, r = 1.5 + f() * 3.5;
+          c.fillStyle = i % 3 ? '#ffd2b0' : '#ffffff';
+          c.beginPath(); c.arc(fx, fy, r, 0, 7); c.fill();
+        }
+      }
+
+      const brilho = faixa(t, 6.45, 7.25);
+      if (brilho > 0 && brilho < 1) {
+        const bx = sx - sw + brilho * sw * 3;
+        const g = c.createLinearGradient(bx - 160, sy, bx + 160, sy + 300);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.5, 'rgba(255,255,255,.35)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = g;
+        c.fillRect(sx, sy, sw, sh);
+      }
+
+      const flash = 1 - faixa(t, IMPACTO.t, IMPACTO.t + 0.25);
+      if (t >= IMPACTO.t && flash > 0) {
+        c.fillStyle = 'rgba(255,255,255,' + (flash * 0.85).toFixed(3) + ')';
+        c.fillRect(sx, sy, sw, sh);
+      }
+    };
+  }
+
+  function etiqueta(t, y) {
+    const e = saida(faixa(t, 1.3, 1.8)) * (1 - suave(faixa(t, 8.4, 8.8)));
+    if (e <= 0) return;
+    const depois = t > 6.45;
+    const pop = depois ? voltar(faixa(t, 6.45, 6.95)) : 1;
+    c.save();
+    c.globalAlpha = e;
+    c.translate(540, y);
+    c.scale(pop, pop);
+    if (depois) {
+      chip('DEPOIS', 0, 0, { mono: true, tam: 34, peso: 700, espaco: 6, fundo: '#0f2a1d', borda: rgba(COR.verde, 0.6), cor: COR.verde, icone: (x, y) => check(x, y, 30, COR.verde, faixa(t, 6.55, 7)) });
+    } else {
+      chip('ANTES', 0, 0, { mono: true, tam: 34, peso: 700, espaco: 6, fundo: '#2a1012', borda: rgba(COR.vermelho, 0.55), cor: '#ff7a7a', icone: (x, y) => { c.fillStyle = COR.vermelho; c.globalAlpha *= 0.6 + 0.4 * Math.abs(Math.sin(t * 5)); c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); } });
+    }
+    c.restore();
+  }
+
+  const SERVICOS = ['Bateria', 'Conector de carga', 'Câmeras', 'Software', 'Placa-mãe', 'Micro-solda'];
+
+  function servicos(t) {
+    const fim = 11.9;
+    linha('Também resolvemos', 540, 930, t, 8.95, fim, { tam: 58, peso: 600, cor: COR.pessego, espaco: 0 });
+    SERVICOS.forEach((s, i) => {
+      const ini = 9.2 + i * 0.13;
+      const e = voltar(faixa(t, ini, ini + 0.5)), f = suave(faixa(t, fim + i * 0.03, fim + 0.3 + i * 0.03));
+      if (e <= 0 || f >= 1) return;
+      const col = i % 2, lin = (i / 2) | 0;
+      const x = col ? 556 : 94, y = 1010 + lin * 140, w = 430, h = 114;
+      c.save();
+      c.globalAlpha = Math.min(1, e) * (1 - f);
+      c.translate(x + w / 2, y + h / 2 + (1 - Math.min(1, e)) * 60);
+      c.scale(0.9 + 0.1 * e, 0.9 + 0.1 * e);
+      ret(-w / 2, -h / 2, w, h, 30);
+      c.fillStyle = 'rgba(255,255,255,.06)';
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = 'rgba(255,255,255,.12)';
+      c.stroke();
+      c.fillStyle = COR.laranja;
+      c.beginPath(); c.arc(-w / 2 + 50, 0, 10, 0, 7); c.fill();
+      c.fillStyle = COR.texto;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      fonte({ tam: 42, peso: 600, espaco: -0.5 });
+      c.fillText(s, -w / 2 + 84, 2);
+      c.restore();
+    });
+  }
+
+  function aviao(t) {
+    const e = saida(faixa(t, 12.3, 13.1));
+    if (e <= 0) return;
+    const px = mix(-160, 540, e), py = mix(700, 470, e) - Math.sin(e * Math.PI) * 120 + Math.sin(t * 2.4) * 10 * e;
+    c.save();
+    c.setLineDash([14, 18]);
+    c.lineDashOffset = -t * 60;
+    c.lineWidth = 4;
+    c.lineCap = 'round';
+    c.strokeStyle = rgba(COR.pessego, 0.45 * e);
+    c.beginPath();
+    for (let i = 0; i <= 30; i++) {
+      const k = (i / 30) * e;
+      const x = mix(-160, 540, k), y = mix(700, 470, k) - Math.sin(k * Math.PI) * 120;
+      i ? c.lineTo(x - 70, y + 10) : c.moveTo(x - 70, y + 10);
+    }
+    c.stroke();
+    c.setLineDash([]);
+    c.translate(px, py);
+    c.rotate(-0.28 + (1 - e) * -0.4 + Math.sin(t * 2.4) * 0.04);
+    c.scale(1.25, 1.25);
+    c.fillStyle = COR.laranja;
+    c.beginPath(); c.moveTo(80, 0); c.lineTo(-70, -52); c.lineTo(-24, 4); c.closePath(); c.fill();
+    c.fillStyle = COR.laranjaEscuro;
+    c.beginPath(); c.moveTo(80, 0); c.lineTo(-24, 4); c.lineTo(-44, 50); c.closePath(); c.fill();
+    c.fillStyle = '#ffa97f';
+    c.beginPath(); c.moveTo(80, 0); c.lineTo(-24, 4); c.lineTo(-8, 24); c.closePath(); c.fill();
+    c.restore();
+  }
+
+  function cta(t) {
+    aviao(t);
+    linha('Me manda', 540, 760, t, 12.55, null, { tam: 118 });
+    linha('o modelo do', 540, 888, t, 12.67, null, { tam: 118 });
+    linha('seu celular', 540, 1016, t, 12.79, null, { tam: 118, cor: COR.laranja, brilho: COR.laranja });
+    linha('no direct.', 540, 1144, t, 12.91, null, { tam: 118 });
+    const e = voltar(faixa(t, 13.3, 13.8));
+    if (e > 0) {
+      c.save();
+      c.globalAlpha = Math.min(1, e);
+      c.translate(540, 1290);
+      const pulso = 1 + Math.sin(t * 5) * 0.02;
+      c.scale(e * pulso, e * pulso);
+      chip('Orçamento sem compromisso', 0, 0, { tam: 40, peso: 600, fundo: COR.laranja, borda: 'rgba(255,255,255,.25)', cor: '#1a0b03', espaco: -0.4 });
+      c.restore();
+    }
+    marca(540, 1460, saida(faixa(t, 13.6, 14.2)));
+  }
+
+  window.quadro = t => {
+    fundo(t);
+
+    linha('Tela', 540, 360, t, 0.12, 2.35, { tam: 150 });
+    linha('quebrou?', 540, 500, t, 0.3, 2.42, { tam: 150, cor: COR.laranja, brilho: COR.laranja });
+    linha('Calma.', 540, 440, t, 2.75, 4.05, { tam: 160 });
+    linha('A gente troca', 540, 360, t, 4.2, 6.45, { tam: 118 });
+    linha('a sua tela.', 540, 482, t, 4.33, 6.5, { tam: 118, cor: COR.laranja, brilho: COR.laranja });
+    linha('Tela nova.', 540, 380, t, 6.75, 8.45, { tam: 140 });
+    linha('nitidez e toque de volta', 540, 478, t, 6.9, 8.5, { tam: 52, peso: 500, cor: COR.apagado, espaco: 0 });
+
+    const entra = saida(faixa(t, 0, 0.6));
+    const encolhe = suave(faixa(t, 8.5, 9.3));
+    const sai = suave(faixa(t, 11.85, 12.35));
+    if (sai < 1) {
+      const tremor = t > IMPACTO.t ? Math.exp(-(t - IMPACTO.t) * 9) * 26 : 0;
+      const pulo = 1 + Math.sin(faixa(t, 6.45, 6.95) * Math.PI) * 0.035;
+      const esc = mix(0.88, 1, entra) * mix(1, 0.44, encolhe) * pulo * (1 - sai * 0.3);
+      c.save();
+      c.globalAlpha = entra * (1 - sai);
+      c.translate(540 + Math.sin(t * 90) * tremor, mix(1080, 590, encolhe) + Math.cos(t * 77) * tremor + Math.sin(t * 1.4) * 8 - sai * 80);
+      c.rotate(Math.sin(t * 0.9) * 0.025 * (1 - encolhe));
+      c.scale(esc, esc);
+      const halo = c.createRadialGradient(0, 0, 100, 0, 0, 760);
+      halo.addColorStop(0, rgba(COR.laranja, 0.16 + 0.2 * Math.sin(faixa(t, 6.45, 7.6) * Math.PI)));
+      halo.addColorStop(1, rgba(COR.laranja, 0));
+      c.fillStyle = halo;
+      c.fillRect(-800, -800, 1600, 1600);
+      celular(CEL.w, CEL.h, conteudoTela(t));
+      c.restore();
+    }
+
+    etiqueta(t, 690);
+    servicos(t);
+    cta(t);
+    granular(t);
+  };
+  window.DURACAO = DURACAO;
+})();
+</script>
+</body>
+</html>
