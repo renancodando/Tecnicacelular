@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel 05 · Assista um site nascer em 10s</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="comum.js"></script>
+<script src="efeitos.js"></script>
+<script>
+(() => {
+  const { c, COR, faixa, suave, saida, voltar, mix, rgba, ret, fonte, fundo, granular, chip, marca, camera, flash, bater, particulas, rolar, barraProgresso, falha } = V;
+  const DURACAO = 15;
+  const CY = 1080;
+
+  const FASES = [[0, 'ESTRUTURA', 0], [2.0, 'WIREFRAME', 0.22], [3.7, 'DESIGN', 0.42], [5.0, 'ANIMAÇÕES 3D', 0.6], [7.7, 'VERSÃO CELULAR', 0.82], [9.0, 'PRONTO', 1]];
+
+  function progresso(t) {
+    let i = 0;
+    while (i < FASES.length - 1 && t >= FASES[i + 1][0]) i++;
+    const atual = FASES[i], prox = FASES[i + 1];
+    if (!prox) return [1, atual[1]];
+    return [mix(atual[2], prox[2], saida(faixa(t, atual[0] + 0.15, prox[0]))), atual[1]];
+  }
+
+  const barra = (x, y, w, h, cor) => { ret(x, y, w, h, h / 2); c.fillStyle = cor; c.fill(); };
+  const escrever = (s, x, y, tam, peso, cor) => { c.fillStyle = cor; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; fonte({ tam, peso, espaco: -tam * 0.02 }); c.fillText(s, x, y); };
+
+  function esfera(r, t) {
+    const g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.05, 0, 0, r);
+    g.addColorStop(0, '#ffe2cc'); g.addColorStop(0.35, COR.laranja); g.addColorStop(1, '#3a0f05');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,201,163,.75)';
+    c.lineWidth = 3;
+    for (let k = 0; k < 2; k++) {
+      c.save(); c.rotate(t * (k ? -0.8 : 0.6) + k); c.scale(1, 0.28);
+      c.beginPath(); c.arc(0, 0, r * (1.45 + k * 0.25), 0, 7); c.stroke();
+      c.restore();
+    }
+  }
+
+  const CAMADAS = [
+    { z: 0, caixas: [[-450, -300, 900, 600, 28]], cor: () => {
+      ret(-450, -300, 900, 600, 28);
+      const g = c.createLinearGradient(0, -300, 0, 300);
+      g.addColorStop(0, '#141219'); g.addColorStop(1, '#1d120d');
+      c.fillStyle = g; c.fill();
+    } },
+    { z: 1, caixas: [[-450, -300, 900, 70, 0]], cor: () => {
+      escrever('SUA EMPRESA', -410, -255, 24, 800, COR.texto);
+      [0, 1, 2].forEach(i => barra(110 + i * 70, -270, 50, 9, 'rgba(255,255,255,.3)'));
+      barra(340, -282, 70, 32, COR.laranja);
+    } },
+    { z: 1.6, caixas: [[-410, 90, 255, 170, 20], [-127, 90, 255, 170, 20], [156, 90, 255, 170, 20]], cor: () => {
+      [0, 1, 2].forEach(i => {
+        const x = -410 + i * 283;
+        ret(x, 90, 255, 170, 20); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill();
+        c.fillStyle = COR.laranja; c.beginPath(); c.arc(x + 40, 130, 15, 0, 7); c.fill();
+        barra(x + 26, 175, 180, 12, 'rgba(255,255,255,.3)');
+        barra(x + 26, 200, 120, 12, 'rgba(255,255,255,.15)');
+      });
+    } },
+    { z: 2.2, caixas: [[-410, -200, 400, 170, 12]], cor: () => {
+      escrever('Seu negócio,', -410, -150, 48, 800, COR.texto);
+      escrever('em outro nível.', -410, -96, 48, 800, COR.laranja);
+      barra(-410, -70, 330, 12, 'rgba(255,255,255,.22)');
+      barra(-410, -46, 250, 12, 'rgba(255,255,255,.22)');
+    } },
+    { z: 2.7, caixas: [[20, -205, 400, 265, 24]], cor: t => {
+      ret(20, -205, 400, 265, 24);
+      const g = c.createLinearGradient(0, -205, 0, 60);
+      g.addColorStop(0, '#221839'); g.addColorStop(1, '#4a1a0c');
+      c.fillStyle = g; c.fill();
+      c.save(); c.translate(220, -72 + Math.sin(t * 1.7) * 9); esfera(66, t); c.restore();
+    } },
+    { z: 3.4, caixas: [[-410, -10, 200, 56, 28]], cor: () => {
+      ret(-410, -10, 200, 56, 28); c.fillStyle = COR.laranja;
+      c.shadowColor = COR.laranja; c.shadowBlur = 30; c.fill(); c.shadowBlur = 0;
+      escrever('Fale conosco', -378, 26, 24, 700, '#1a0b03');
+    } }
+  ];
+
+  function contorno(caixas, k) {
+    c.strokeStyle = rgba(COR.laranja, 0.9);
+    c.lineWidth = 3;
+    caixas.forEach(([x, y, w, h, r]) => {
+      const per = 2 * (w + h);
+      c.setLineDash([per * k, per]);
+      ret(x, y, w, h, r);
+      c.stroke();
+    });
+    c.setLineDash([]);
+  }
+
+  function arame(caixas, e) {
+    caixas.forEach(([x, y, w, h, r]) => {
+      c.save();
+      c.translate(x + w / 2, y + h / 2);
+      c.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e);
+      ret(-w / 2, -h / 2, w, h, r);
+      c.fillStyle = 'rgba(255,255,255,.07)';
+      c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.28)';
+      c.lineWidth = 2;
+      c.stroke();
+      c.beginPath(); c.moveTo(-w / 2, -h / 2); c.lineTo(w / 2, h / 2); c.moveTo(w / 2, -h / 2); c.lineTo(-w / 2, h / 2);
+      c.strokeStyle = 'rgba(255,255,255,.07)';
+      c.stroke();
+      c.restore();
+    });
+  }
+
+  function grade(k) {
+    c.save();
+    c.strokeStyle = rgba(COR.laranja, 0.16);
+    c.lineWidth = 1.5;
+    for (let x = -450; x <= 450; x += 50) { c.beginPath(); c.moveTo(x, -300); c.lineTo(x, -300 + 600 * k); c.stroke(); }
+    for (let y = -300; y <= 300; y += 50) { c.beginPath(); c.moveTo(-450, y); c.lineTo(-450 + 900 * k, y); c.stroke(); }
+    c.restore();
+  }
+
+  const TRACO = CAMADAS.map((_, i) => 0.45 + i * 0.22);
+  const ARAME = CAMADAS.map((_, i) => 2.0 + i * 0.24);
+
+  function placa(t) {
+    const explode = suave(faixa(t, 5.0, 5.8)) * (1 - suave(faixa(t, 7.35, 7.85)));
+    const th = 0.62 + Math.sin(t * 1.1) * 0.1 * explode, s = 0.62;
+    const M = [mix(1, Math.cos(th), explode), mix(0, s * Math.sin(th), explode), mix(0, -Math.sin(th), explode), mix(1, s * Math.cos(th), explode)];
+    const escala = mix(1, 0.78, explode);
+    const raio = 1300 * saida(faixa(t, 3.7, 4.8));
+
+    CAMADAS.forEach((cam, i) => {
+      c.save();
+      c.translate(540, CY + 40 * explode - cam.z * 78 * explode);
+      c.transform(M[0] * escala, M[1] * escala, M[2] * escala, M[3] * escala, 0, 0);
+      if (explode > 0.02) {
+        c.globalAlpha = explode * 0.8;
+        c.strokeStyle = rgba(COR.pessego, 0.35);
+        c.lineWidth = 2;
+        c.setLineDash([10, 10]);
+        ret(-450, -300, 900, 600, 28);
+        c.stroke();
+        c.setLineDash([]);
+        c.globalAlpha = 1;
+      }
+      if (i === 0 && t < 3.7) grade(saida(faixa(t, 0.25, 1.2)));
+      const kTraco = saida(faixa(t, TRACO[i], TRACO[i] + 0.4));
+      const eArame = voltar(faixa(t, ARAME[i], ARAME[i] + 0.3));
+      if (raio < 1300) {
+        if (eArame > 0) arame(cam.caixas, eArame);
+        else if (kTraco > 0) contorno(cam.caixas, kTraco);
+      }
+      if (raio > 0) {
+        c.save();
+        if (raio < 1300) { c.beginPath(); c.arc(0, 0, raio, 0, 7); c.clip(); }
+        cam.cor(t);
+        c.restore();
+      }
+      c.restore();
+    });
+    if (raio > 0 && raio < 1300) {
+      c.save();
+      c.translate(540, CY);
+      c.strokeStyle = rgba(COR.pessego, 0.9);
+      c.lineWidth = 6;
+      c.shadowColor = COR.laranja; c.shadowBlur = 40;
+      c.beginPath(); c.arc(0, 0, raio, 0, 7); c.stroke();
+      c.restore();
+    }
+  }
+
+  function siteCelular(t) {
+    escrever('SUA EMPRESA', 28, 92, 22, 800, COR.texto);
+    [0, 1, 2].forEach(i => barra(336, 74 + i * 10, 34, 5, 'rgba(255,255,255,.55)'));
+    ret(24, 124, 352, 250, 26);
+    const g = c.createLinearGradient(0, 124, 0, 374);
+    g.addColorStop(0, '#221839'); g.addColorStop(1, '#4a1a0c');
+    c.fillStyle = g; c.fill();
+    c.save(); c.translate(200, 249 + Math.sin(t * 1.7) * 8); esfera(66, t); c.restore();
+    escrever('Seu negócio,', 28, 446, 44, 800, COR.texto);
+    escrever('em outro nível.', 28, 496, 44, 800, COR.laranja);
+    barra(28, 526, 300, 11, 'rgba(255,255,255,.22)');
+    barra(28, 548, 220, 11, 'rgba(255,255,255,.22)');
+    ret(28, 586, 344, 58, 29); c.fillStyle = COR.laranja; c.fill();
+    escrever('Fale conosco', 128, 624, 24, 700, '#1a0b03');
+    [0, 1].forEach(i => {
+      ret(28, 672 + i * 104, 344, 88, 18); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill();
+      c.fillStyle = COR.laranja; c.beginPath(); c.arc(66, 716 + i * 104, 14, 0, 7); c.fill();
+      barra(96, 704 + i * 104, 200, 11, 'rgba(255,255,255,.3)');
+      barra(96, 724 + i * 104, 130, 11, 'rgba(255,255,255,.15)');
+    });
+  }
+
+  function celular(t) {
+    const e = voltar(faixa(t, 7.95, 8.5)), sai = faixa(t, 10.1, 10.12);
+    if (e <= 0 || sai > 0) return;
+    const giro = (1 - saida(faixa(t, 7.95, 8.9))) * Math.PI * 2;
+    const sx = Math.cos(giro), frente = sx >= 0;
+    const w = 430, h = 880;
+    c.save();
+    c.translate(540, CY + Math.sin(t * 1.4) * 10);
+    c.scale(e * Math.max(0.02, Math.abs(sx)), e);
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 90; c.shadowOffsetY = 40;
+    ret(-w / 2, -h / 2, w, h, 66);
+    c.fillStyle = frente ? '#101114' : '#1a1b20';
+    c.fill();
+    c.restore();
+    c.lineWidth = 10;
+    const aro = c.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+    aro.addColorStop(0, '#45464d'); aro.addColorStop(0.3, '#b5b6be'); aro.addColorStop(0.6, '#2c2d33'); aro.addColorStop(1, '#8d8e96');
+    c.strokeStyle = aro;
+    ret(-w / 2 + 5, -h / 2 + 5, w - 10, h - 10, 62);
+    c.stroke();
+    if (frente) {
+      c.save();
+      ret(-w / 2 + 16, -h / 2 + 16, w - 32, h - 32, 52);
+      c.clip();
+      c.fillStyle = '#0f0e13';
+      c.fillRect(-w / 2, -h / 2, w, h);
+      c.translate(-w / 2 + 16, -h / 2 + 16);
+      c.scale((w - 32) / 400, (h - 32) / 868);
+      siteCelular(t);
+      c.restore();
+      ret(-62, -h / 2 + 30, 124, 34, 17); c.fillStyle = '#000'; c.fill();
+    } else {
+      c.fillStyle = '#26272d';
+      ret(-w / 2 + 34, -h / 2 + 34, 170, 170, 40); c.fill();
+      [[-w / 2 + 80, -h / 2 + 80], [-w / 2 + 158, -h / 2 + 80], [-w / 2 + 80, -h / 2 + 158]].forEach(([x, y]) => {
+        c.fillStyle = '#0b0b0d'; c.beginPath(); c.arc(x, y, 30, 0, 7); c.fill();
+        c.fillStyle = 'rgba(120,140,255,.35)'; c.beginPath(); c.arc(x - 8, y - 8, 8, 0, 7); c.fill();
+      });
+      c.textAlign = 'center';
+      fonte({ tam: 54, peso: 800, espaco: 8 });
+      c.fillStyle = 'rgba(255,255,255,.55)';
+      c.fillText('RNCWEB', 0, 60);
+    }
+    c.restore();
+  }
+
+  function oferta(t) {
+    bater(['Esse', 'pode', 'ser'], 540, 420, t, 10.2, { tam: 124 });
+    bater([['o', COR.texto], ['seu.', COR.laranja]], 540, 566, t, 10.55, { tam: 160, brilho: true });
+    const de = faixa(t, 11.0, 11.25);
+    if (de > 0) {
+      c.save();
+      c.globalAlpha = de;
+      c.textAlign = 'center';
+      fonte({ tam: 70, peso: 600, espaco: 0 });
+      c.fillStyle = COR.apagado;
+      c.fillText('De R$ 968', 540, 720);
+      const w = c.measureText('De R$ 968').width + 30, k = saida(faixa(t, 11.3, 11.55));
+      c.strokeStyle = COR.vermelho; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(540 - w / 2, 702); c.lineTo(540 - w / 2 + w * k, 692); c.stroke();
+      c.restore();
+    }
+    if (t > 11.4) {
+      const w = rolar(968, 600, 580, 880, t, 11.4, { tam: 230, dur: 0.8 });
+      c.save();
+      c.globalAlpha = faixa(t, 11.4, 11.6);
+      c.fillStyle = COR.laranja;
+      c.textAlign = 'right';
+      fonte({ tam: 86, peso: 700, espaco: -1 });
+      c.fillText('R$', 580 - w / 2 - 18, 830);
+      c.restore();
+    }
+    [['à vista no Pix', 330], ['ou em até 12x', 760]].forEach(([s, x], i) => {
+      const k = voltar(faixa(t, 12.35 + i * 0.12, 12.8 + i * 0.12));
+      if (k <= 0) return;
+      c.save(); c.globalAlpha = Math.min(1, k); c.translate(x, 1070); c.scale(k, k);
+      chip(s, 0, 0, { tam: 40, peso: 600 });
+      c.restore();
+    });
+    const u = voltar(faixa(t, 12.8, 13.2));
+    if (u > 0) {
+      const pulso = 1 + Math.sin(t * 9) * 0.03;
+      c.save(); c.globalAlpha = Math.min(1, u); c.translate(540, 1195); c.scale(u * pulso, u * pulso);
+      chip('SÓ ATÉ 20/12', 0, 0, { tam: 40, peso: 700, mono: true, espaco: 5, fundo: COR.laranja, borda: 'rgba(255,255,255,.35)', cor: '#1a0b03' });
+      c.restore();
+    }
+    bater(['Chama', 'no', ['direct', COR.laranja]], 540, 1345, t, 13.25, { tam: 96, gap: 0.1 });
+    marca(540, 1450, saida(faixa(t, 13.7, 14.2)), 'SUA EMPRESA EM OUTRO NÍVEL');
+  }
+
+  const BATIDAS = [0, 0.12, 0.6, 0.72, ...TRACO.map(x => x + 0.4), ...ARAME, 3.7, 5.0, 9.0, 10.2, 10.32, 10.44, 10.55, 10.67, 11.4, 12.2, 12.8, 13.25, 13.35, 13.45];
+  const ZOOMS = [3.7, 5.0, 7.95, 9.0, 12.2];
+
+  window.quadro = t => {
+    fundo(t);
+    camera(t, BATIDAS, ZOOMS, () => {
+      if (t < 10.1) {
+        bater(['Assista', 'um', 'site'], 540, 300, t, -0.5, { tam: 120, fim: 8.9 });
+        bater(['nascer', 'em', ['10s', COR.laranja]], 540, 430, t, 0.2, { tam: 120, fim: 8.95, brilho: true });
+        if (t < 8.9) {
+          const [p, rot] = progresso(t);
+          c.save(); c.globalAlpha = 1 - faixa(t, 8.6, 8.9);
+          barraProgresso(110, 560, 860, p, rot);
+          c.restore();
+        }
+        if (t < 8.4) { c.save(); c.globalAlpha = 1 - faixa(t, 7.9, 8.2); c.translate(540, CY); c.scale(1 - 0.6 * suave(faixa(t, 7.85, 8.2)), 1 - 0.6 * suave(faixa(t, 7.85, 8.2))); c.translate(-540, -CY); placa(t); c.restore(); }
+        celular(t);
+        bater([['Pronto.', COR.laranja]], 540, 440, t, 9.0, { tam: 180, brilho: true, fim: 9.95 });
+        particulas(t, 9.0, 540, CY - 100, { n: 90, vel: 1300, semente: 11 });
+        particulas(t, 3.7, 540, CY, { n: 40, vel: 900, semente: 4, gravidade: 0.4, vida: 0.9 });
+      } else {
+        oferta(t);
+      }
+    });
+    flash(t, [3.7, 9.0], '#ffffff', 0.55);
+    flash(t, [5.0, 10.2], COR.laranja, 0.35);
+    granular(t);
+    falha(t, 10.0, 0.25);
+    falha(t, 14.75, 0.25);
+  };
+  window.DURACAO = DURACAO;
+})();
+/*! RNCWEB */
+</script>
+</body>
+</html>

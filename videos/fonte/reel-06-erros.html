@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<!-- RNCWEB -->
+<head>
+<meta charset="utf-8">
+<title>Reel 06 · 3 erros que mandam seu cliente pro concorrente</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="comum.js"></script>
+<script src="efeitos.js"></script>
+<script>
+(() => {
+  const { c, COR, faixa, suave, saida, voltar, mix, semente, rgba, ret, fonte, fundo, granular, chip, marca, check, camera, flash, bater, particulas, rolar, falha } = V;
+  const DURACAO = 16;
+  const S = [2.4, 6.1, 9.8], PASSO = 3.7;
+
+  const cena = (t, i) => {
+    const ini = S[i], fim = ini + PASSO;
+    return { lt: t - ini, a: saida(faixa(t, ini, ini + 0.3)) * (1 - suave(faixa(t, fim - 0.25, fim))), vivo: t >= ini && t < fim };
+  };
+
+  function carimbo(txt, x, y, t, t0, ang = -0.2) {
+    const k = faixa(t, t0, t0 + 0.18);
+    if (k <= 0) return;
+    const esc = mix(2.6, 1, saida(k));
+    c.save();
+    c.translate(x, y);
+    c.rotate(ang);
+    c.scale(esc, esc);
+    c.globalAlpha = Math.min(1, k * 2);
+    fonte({ tam: 96, peso: 800, mono: true, espaco: 4 });
+    const w = c.measureText(txt).width + 70;
+    ret(-w / 2, -72, w, 144, 18);
+    c.fillStyle = 'rgba(40,6,8,.82)';
+    c.fill();
+    c.lineWidth = 9;
+    c.strokeStyle = COR.vermelho;
+    c.stroke();
+    c.fillStyle = COR.vermelho;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(txt, 0, 6);
+    c.restore();
+  }
+
+  function predio(x, y, cor, rotulo) {
+    c.save();
+    c.strokeStyle = cor;
+    c.lineWidth = 6;
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(x - 90, y + 80); c.lineTo(x - 90, y - 40); c.lineTo(x, y - 100); c.lineTo(x + 90, y - 40); c.lineTo(x + 90, y + 80); c.closePath();
+    c.stroke();
+    ret(x - 28, y + 10, 56, 70, 8); c.stroke();
+    fonte({ tam: 28, peso: 700, mono: true, espaco: 4 });
+    c.fillStyle = cor;
+    c.textAlign = 'center';
+    c.fillText(rotulo, x, y + 140);
+    c.restore();
+  }
+
+  function gancho(t) {
+    bater(['3', 'erros', 'que'], 540, 470, t, -0.5, { tam: 132, fim: 2.25 });
+    bater(['mandam', 'seu', 'cliente'], 540, 610, t, -0.42, { tam: 100, fim: 2.28 });
+    bater([['pro', COR.texto], ['concorrente', COR.vermelho]], 540, 760, t, 0.35, { tam: 120, fim: 2.3, brilho: true });
+    const a = faixa(t, 0.5, 0.8) * (1 - faixa(t, 2.15, 2.35));
+    if (a <= 0) return;
+    c.save();
+    c.globalAlpha = a;
+    predio(250, 1180, 'rgba(245,243,239,.7)', 'VOCÊ');
+    predio(830, 1180, COR.vermelho, 'CONCORRENTE');
+    const k = suave(faixa(t, 0.8, 1.9)), px = mix(330, 750, k), py = 1170 - Math.sin(k * Math.PI) * 160;
+    c.setLineDash([6, 16]);
+    c.lineWidth = 5;
+    c.lineCap = 'round';
+    c.strokeStyle = rgba(COR.pessego, 0.5);
+    c.beginPath();
+    for (let i = 0; i <= 24; i++) { const q = (i / 24) * k; const x = mix(330, 750, q), y = 1170 - Math.sin(q * Math.PI) * 160; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = COR.pessego;
+    c.shadowColor = COR.laranja; c.shadowBlur = 30;
+    c.beginPath(); c.arc(px, py - 36, 20, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(px, py + 14, 30, 34, 0, Math.PI, 0); c.fill();
+    c.restore();
+    fonte({ tam: 32, peso: 700, mono: true, espaco: 5 });
+    c.save();
+    c.globalAlpha = faixa(t, 1.2, 1.4) * (1 - faixa(t, 2.1, 2.3));
+    c.fillStyle = COR.laranja;
+    c.textAlign = 'center';
+    c.fillText('O 3º É O MAIS COMUM', 540, 900);
+    c.restore();
+  }
+
+  function trilha(t) {
+    const a = faixa(t, 2.4, 2.7) * (1 - faixa(t, 13.25, 13.5));
+    if (a <= 0) return;
+    const atual = t < S[1] ? 0 : t < S[2] ? 1 : 2;
+    c.save();
+    c.globalAlpha = a;
+    fonte({ tam: 30, peso: 700, mono: true, espaco: 6 });
+    c.textAlign = 'left';
+    c.fillStyle = COR.apagado;
+    c.fillText('ERRO ' + (atual + 1) + ' DE 3', 110, 300);
+    for (let i = 0; i < 3; i++) {
+      const p = i < atual ? 1 : i === atual ? faixa(t, S[i], S[i] + PASSO) : 0;
+      ret(110 + i * 300, 330, 270, 8, 4); c.fillStyle = 'rgba(255,255,255,.12)'; c.fill();
+      if (p > 0) { ret(110 + i * 300, 330, 270 * p, 8, 4); c.fillStyle = COR.vermelho; c.fill(); }
+    }
+    c.restore();
+  }
+
+  function titulo(t, i, l1, l2) {
+    const fim = S[i] + PASSO - 0.28;
+    bater([['0' + (i + 1), COR.vermelho]], 200, 560, t, S[i] + 0.02, { tam: 170, mono: true, peso: 700, fim, brilho: true });
+    bater(l1.split(' '), 650, 520, t, S[i] + 0.12, { tam: 76, fim, gap: 0.07 });
+    if (l2) bater(l2.split(' ').map(p => [p, COR.pessego]), 650, 610, t, S[i] + 0.3, { tam: 76, fim, gap: 0.07 });
+  }
+
+  function erro1(t) {
+    const s = cena(t, 0);
+    if (!s.vivo) return;
+    titulo(t, 0, 'Não ter', 'site.');
+    const lt = s.lt;
+    c.save();
+    c.globalAlpha = s.a;
+    ret(90, 760, 900, 116, 58);
+    c.fillStyle = 'rgba(255,255,255,.08)'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2; c.stroke();
+    c.strokeStyle = COR.apagado; c.lineWidth = 6;
+    c.beginPath(); c.arc(160, 812, 20, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(174, 826); c.lineTo(190, 842); c.stroke();
+    const busca = 'nome da sua empresa', n = Math.round(busca.length * faixa(lt, 0.35, 1.0));
+    c.fillStyle = COR.texto; c.textAlign = 'left'; c.textBaseline = 'middle';
+    fonte({ tam: 44, peso: 500, espaco: -0.5 });
+    c.fillText(busca.slice(0, n), 222, 820);
+    if (lt > 1.05 && lt < 1.45) {
+      c.save(); c.translate(540, 1080); c.rotate(lt * 12);
+      c.strokeStyle = COR.pessego; c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.arc(0, 0, 44, 0, 4.4); c.stroke();
+      c.restore();
+    }
+    if (lt > 1.45) {
+      const q = semente(2 + Math.floor(t * 20));
+      const dx = lt < 1.9 ? (q() - 0.5) * 30 : 0;
+      c.setLineDash([16, 14]);
+      c.strokeStyle = rgba(COR.vermelho, 0.5 * (1 - faixa(lt, 2.2, 2.7)));
+      c.lineWidth = 3;
+      ret(90, 960, 900, 220, 30); c.stroke();
+      c.setLineDash([]);
+      c.textAlign = 'center';
+      fonte({ tam: 52, peso: 700, espaco: -0.5 });
+      if (dx) {
+        c.globalCompositeOperation = 'lighter';
+        c.fillStyle = 'rgba(255,40,60,.7)'; c.fillText('Nenhum resultado encontrado', 540 + dx - 8, 1070);
+        c.fillStyle = 'rgba(40,220,255,.5)'; c.fillText('Nenhum resultado encontrado', 540 + dx + 8, 1070);
+        c.globalCompositeOperation = 'source-over';
+      }
+      c.fillStyle = '#ff8b8b'; c.fillText('Nenhum resultado encontrado', 540 + dx, 1070);
+    }
+    c.restore();
+    particulas(t, S[0] + 2.2, 540, 1070, { n: 70, vel: 700, cores: [COR.vermelho, '#ff8b8b', '#ffffff'], gravidade: 0.3, semente: 21, vida: 1.1 });
+    const e = faixa(lt, 2.0, 2.3);
+    if (e > 0) {
+      c.save(); c.globalAlpha = e * s.a; c.textAlign = 'center';
+      fonte({ tam: 58, peso: 700, espaco: -0.5 });
+      c.fillStyle = COR.texto; c.fillText('Pra quem te procura,', 540, 1330);
+      c.fillStyle = COR.vermelho; c.fillText('você não existe.', 540, 1405);
+      c.restore();
+    }
+  }
+
+  function erro2(t) {
+    const s = cena(t, 1);
+    if (!s.vivo) return;
+    titulo(t, 1, 'Site', 'lento.');
+    const lt = s.lt, fora = saida(faixa(lt, 2.3, 2.7));
+    c.save();
+    c.globalAlpha = s.a;
+    c.translate(540, 1120 + (1 - saida(faixa(lt, 0, 0.4))) * 200);
+    const w = 380, h = 760;
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 80; c.shadowOffsetY = 30;
+    ret(-w / 2, -h / 2, w, h, 58); c.fillStyle = '#101114'; c.fill();
+    c.restore();
+    c.lineWidth = 9; c.strokeStyle = '#7a7b83'; ret(-w / 2 + 4, -h / 2 + 4, w - 8, h - 8, 55); c.stroke();
+    c.save();
+    ret(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 46); c.clip();
+    c.translate(0, -fora * h);
+    c.fillStyle = '#0b0b0e'; c.fillRect(-w / 2, -h / 2, w, h);
+    const seg = Math.min(9.9, lt * 2.6);
+    c.textAlign = 'center';
+    fonte({ tam: 120, peso: 700, mono: true, espaco: -4 });
+    c.fillStyle = misturar(seg);
+    c.fillText(seg.toFixed(1).replace('.', ',') + 's', 0, -40);
+    c.save(); c.translate(0, 130); c.rotate(lt * 7);
+    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 9; c.lineCap = 'round';
+    c.beginPath(); c.arc(0, 0, 40, 0, 4.5); c.stroke();
+    c.restore();
+    const carga = Math.min(0.97, lt * 0.8) + (lt > 1.2 ? Math.sin(lt * 40) * 0.006 : 0);
+    ret(-130, 230, 260, 12, 6); c.fillStyle = 'rgba(255,255,255,.12)'; c.fill();
+    ret(-130, 230, 260 * carga, 12, 6); c.fillStyle = COR.laranja; c.fill();
+    fonte({ tam: 26, peso: 500, mono: true, espaco: 3 });
+    c.fillStyle = COR.apagado;
+    c.fillText('CARREGANDO ' + Math.round(carga * 100) + '%', 0, 290);
+    c.restore();
+    ret(-60, -h / 2 + 26, 120, 32, 16); c.fillStyle = '#000'; c.fill();
+    c.restore();
+    carimbo('FECHOU.', 540, 1120, t, S[1] + 2.35, -0.18);
+    const e = faixa(lt, 2.6, 2.85);
+    if (e > 0) {
+      c.save(); c.globalAlpha = e * s.a; c.textAlign = 'center';
+      fonte({ tam: 52, peso: 600, espaco: -0.5 });
+      c.fillStyle = COR.pessego; c.fillText('e foi pro concorrente.', 540, 1580);
+      c.restore();
+    }
+  }
+
+  const misturar = seg => seg < 2 ? COR.texto : seg < 4 ? COR.amarelo : COR.vermelho;
+
+  function balao(txt, y, lado, e, cor) {
+    if (e <= 0) return;
+    c.save();
+    c.globalAlpha *= Math.min(1, e);
+    fonte({ tam: 42, peso: 500, espaco: -0.3 });
+    const w = c.measureText(txt).width + 64, x = lado < 0 ? 140 : 940 - w;
+    c.translate(x + (lado < 0 ? 0 : w), y);
+    c.scale(e, e);
+    c.translate(-(lado < 0 ? 0 : w), 0);
+    ret(0, -44, w, 88, 30);
+    c.fillStyle = cor; c.fill();
+    c.fillStyle = COR.texto; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText(txt, 32, 2);
+    c.restore();
+  }
+
+  function erro3(t) {
+    const s = cena(t, 2);
+    if (!s.vivo) return;
+    titulo(t, 2, 'Sem WhatsApp', 'no site.');
+    const lt = s.lt;
+    c.save();
+    c.globalAlpha = s.a;
+    ret(100, 740, 880, 700, 44);
+    c.fillStyle = 'rgba(255,255,255,.04)'; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.18)';
+    c.beginPath(); c.arc(170, 810, 30, 0, 7); c.fill();
+    fonte({ tam: 34, peso: 600, espaco: 0 });
+    c.fillStyle = COR.texto; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('Cliente', 220, 800);
+    fonte({ tam: 24, peso: 500, mono: true, espaco: 2 });
+    c.fillStyle = COR.apagado;
+    c.fillText('procurando um jeito de te chamar…', 220, 836);
+    balao('Oi! Quanto custa?', 950, -1, voltar(faixa(lt, 0.4, 0.75)), 'rgba(255,255,255,.1)');
+    balao('Como eu faço o pedido?', 1060, -1, voltar(faixa(lt, 0.8, 1.15)), 'rgba(255,255,255,.1)');
+    balao('Alguém?', 1170, -1, voltar(faixa(lt, 1.2, 1.55)), 'rgba(255,255,255,.1)');
+    const sr = faixa(lt, 1.6, 1.9);
+    if (sr > 0) {
+      fonte({ tam: 28, peso: 500, mono: true, espaco: 3 });
+      c.globalAlpha = s.a * sr * (0.6 + 0.4 * Math.sin(lt * 8));
+      c.fillStyle = COR.apagado; c.textAlign = 'left';
+      c.fillText('SEM RESPOSTA', 150, 1270);
+    }
+    c.restore();
+    carimbo('CLIENTE PERDIDO', 540, 1110, t, S[2] + 2.0, -0.12);
+  }
+
+  function solucao(t) {
+    bater(['A', ['RNCWEB', COR.laranja], 'resolve'], 540, 400, t, 13.5, { tam: 104, brilho: true });
+    bater([['os', COR.texto], ['3.', COR.laranja]], 540, 540, t, 13.8, { tam: 140, brilho: true });
+    ['Site profissional', 'Rápido no celular', 'Botão de WhatsApp'].forEach((s, i) => {
+      const ini = 14.05 + i * 0.12, e = saida(faixa(t, ini, ini + 0.3));
+      if (e <= 0) return;
+      const y = 660 + i * 84;
+      c.save(); c.globalAlpha = e; c.translate((1 - e) * -60, 0);
+      check(320, y, 32, COR.verde, faixa(t, ini + 0.05, ini + 0.35));
+      fonte({ tam: 46, peso: 600, espaco: -0.4 });
+      c.fillStyle = COR.texto; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText(s, 370, y + 2);
+      c.restore();
+    });
+    const e = faixa(t, 14.4, 14.6);
+    if (e > 0) {
+      c.save(); c.globalAlpha = e; c.textAlign = 'center';
+      fonte({ tam: 44, peso: 600, espaco: 0 }); c.fillStyle = COR.apagado;
+      c.fillText('Fim de ano: de R$ 968 por', 540, 1000);
+      c.restore();
+      const w = rolar(968, 600, 580, 1110, t, 14.45, { tam: 160, dur: 0.6 });
+      c.save(); c.globalAlpha = e; c.fillStyle = COR.laranja; c.textAlign = 'right';
+      fonte({ tam: 64, peso: 700, espaco: -1 }); c.fillText('R$', 580 - w / 2 - 14, 1080);
+      c.restore();
+    }
+    const u = voltar(faixa(t, 14.9, 15.2));
+    if (u > 0) {
+      c.save(); c.globalAlpha = Math.min(1, u); c.translate(540, 1245); c.scale(u, u);
+      chip('PIX OU 12x · SÓ ATÉ 20/12', 0, 0, { tam: 36, peso: 700, mono: true, espaco: 3, fundo: COR.laranja, borda: 'rgba(255,255,255,.35)', cor: '#1a0b03' });
+      c.restore();
+    }
+    bater(['Chama', 'no', ['direct', COR.laranja]], 540, 1385, t, 15.05, { tam: 84, gap: 0.08 });
+    marca(540, 1475, saida(faixa(t, 15.3, 15.6)), 'SUA EMPRESA EM OUTRO NÍVEL');
+  }
+
+  const BATIDAS = [0, 0.35, 0.45, 2.4, 2.5, 6.1, 6.2, 9.8, 9.9, S[0] + 1.45, S[1] + 2.35, S[2] + 2.0, 13.5, 13.62, 13.8, 13.9, 14.45, 14.9, 15.05];
+  const ZOOMS = [2.4, 6.1, 9.8, 13.5];
+
+  window.quadro = t => {
+    fundo(t, t > 2.4 && t < 13.4 ? '#ff3b2c' : COR.laranja);
+    camera(t, BATIDAS, ZOOMS, () => {
+      gancho(t);
+      trilha(t);
+      erro1(t);
+      erro2(t);
+      erro3(t);
+      if (t > 13.4) solucao(t);
+    });
+    flash(t, [S[1] + 2.35, S[2] + 2.0], COR.vermelho, 0.35);
+    flash(t, [13.5], '#ffffff', 0.6);
+    granular(t);
+    [2.3, 6.0, 9.7, 13.35, 15.75].forEach(x => falha(t, x, 0.22));
+  };
+  window.DURACAO = DURACAO;
+})();
+</script>
+</body>
+</html>
