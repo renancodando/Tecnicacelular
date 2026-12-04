@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- RNCWEB -->
+<title>Reel 04 · Seu cliente te procurou no Google</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="comum.js"></script>
+<script>
+(() => {
+  const { c, COR, faixa, suave, saida, voltar, mix, rgba, ret, fonte, fundo, granular, linha, chip, marca } = V;
+  const DURACAO = 15;
+  const BUSCA = 'salão de beleza perto de mim';
+  const VERDE = '#25d366';
+
+  const RESULTADOS = [
+    { dominio: 'concorrente.com.br', titulo: 'Concorrente · Site oficial' },
+    { dominio: 'outroconcorrente.com.br', titulo: 'Agende seu horário online' },
+    { dominio: 'guialocal.com.br', titulo: 'Os melhores da sua região' },
+    { dominio: 'suaempresa.com.br', titulo: 'Sua Empresa · Site oficial', seu: true }
+  ];
+
+  function barraBusca(t) {
+    const e = saida(faixa(t, 0.4, 0.9)), f = suave(faixa(t, 8.6, 9.0));
+    if (e <= 0 || f >= 1) return;
+    c.save();
+    c.globalAlpha = e * (1 - f);
+    c.translate(0, (1 - e) * 40);
+    ret(90, 640, 900, 116, 58);
+    c.fillStyle = 'rgba(255,255,255,.08)';
+    c.fill();
+    c.lineWidth = 2;
+    c.strokeStyle = 'rgba(255,255,255,.18)';
+    c.stroke();
+    c.strokeStyle = COR.apagado;
+    c.lineWidth = 6;
+    c.beginPath(); c.arc(160, 692, 20, 0, 7); c.stroke();
+    c.beginPath(); c.moveTo(174, 706); c.lineTo(190, 722); c.stroke();
+    const n = Math.round(BUSCA.length * faixa(t, 0.9, 2.1));
+    const txt = BUSCA.slice(0, n);
+    c.fillStyle = COR.texto;
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    fonte({ tam: 44, peso: 500, espaco: -0.5 });
+    c.fillText(txt, 222, 700);
+    if (Math.floor(t * 2.6) % 2 === 0 || n < BUSCA.length) c.fillRect(226 + c.measureText(txt).width, 676, 4, 50);
+    c.restore();
+  }
+
+  function cartao(r, y, alfa, destaque, t) {
+    c.save();
+    c.globalAlpha = alfa;
+    ret(90, y, 900, 176, 30);
+    c.fillStyle = r.seu ? '#22140d' : 'rgba(255,255,255,.05)';
+    if (r.seu) { c.shadowColor = rgba(COR.laranja, 0.55 * destaque); c.shadowBlur = 70; }
+    c.fill();
+    c.shadowBlur = 0;
+    c.lineWidth = r.seu ? 3 : 2;
+    c.strokeStyle = r.seu ? rgba(COR.laranja, 0.4 + 0.6 * destaque) : 'rgba(255,255,255,.1)';
+    c.stroke();
+    c.fillStyle = r.seu ? COR.laranja : 'rgba(255,255,255,.18)';
+    c.beginPath(); c.arc(150, y + 50, 20, 0, 7); c.fill();
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    fonte({ tam: 26, peso: 500, mono: true, espaco: 0 });
+    c.fillStyle = COR.apagado;
+    c.fillText(r.dominio, 186, y + 52);
+    fonte({ tam: 44, peso: 700, espaco: -0.5 });
+    c.fillStyle = r.seu ? COR.pessego : '#9db8ff';
+    c.fillText(r.titulo, 130, y + 104);
+    ret(130, y + 136, 560, 12, 6);
+    c.fillStyle = 'rgba(255,255,255,.14)';
+    c.fill();
+    c.restore();
+  }
+
+  function resultados(t) {
+    const sai = suave(faixa(t, 8.6, 9.1));
+    if (t < 2.1 || sai >= 1) return;
+    const sobe = suave(faixa(t, 5.6, 6.6));
+    const slots = [0, 1, 2].map(i => mix(i, i + 1, sobe));
+    RESULTADOS.forEach((r, i) => {
+      const e = saida(faixa(t, 2.1 + i * 0.12, 2.6 + i * 0.12));
+      const slot = r.seu ? mix(3.4, 0, sobe) : slots[i];
+      if (r.seu && sobe <= 0) return;
+      const y = 820 + slot * 200 + (1 - (r.seu ? 1 : e)) * 60;
+      const vis = slot > 2.4 ? 1 - faixa(slot, 2.4, 3.1) : 1;
+      cartao(r, y, (r.seu ? faixa(t, 5.6, 6.0) : e) * vis * (1 - sai), r.seu ? faixa(t, 6.4, 7.0) : 0, t);
+    });
+
+    const clique = faixa(t, 3.9, 4.2), mira = suave(faixa(t, 3.2, 3.9)), fora = suave(faixa(t, 4.6, 5.0));
+    if (mira > 0 && fora < 1) {
+      const cx = mix(900, 640, mira), cy = mix(1500, 920, mira);
+      c.save();
+      c.globalAlpha = 1 - fora;
+      if (clique > 0 && clique < 1) { c.strokeStyle = rgba('#9db8ff', 1 - clique); c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, 12 + clique * 60, 0, 7); c.stroke(); }
+      c.translate(cx, cy);
+      c.scale(1.6, 1.6);
+      c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40); c.lineTo(11, 30); c.lineTo(19, 46); c.lineTo(26, 42); c.lineTo(18, 27); c.lineTo(31, 27); c.closePath(); c.fill(); c.stroke();
+      c.restore();
+    }
+  }
+
+  function notificacao(t) {
+    const e = voltar(faixa(t, 7.2, 7.7)), f = suave(faixa(t, 8.5, 8.9));
+    if (e <= 0 || f >= 1) return;
+    c.save();
+    c.globalAlpha = Math.min(1, e) * (1 - f);
+    c.translate(540, 440 + (1 - Math.min(1, e)) * -120);
+    c.scale(0.9 + 0.1 * e, 0.9 + 0.1 * e);
+    ret(-450, -90, 900, 180, 44);
+    c.fillStyle = '#1b1d22';
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 60; c.shadowOffsetY = 20;
+    c.fill();
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+    c.fillStyle = VERDE;
+    c.beginPath(); c.arc(-360, 0, 46, 0, 7); c.fill();
+    c.fillStyle = '#fff';
+    ret(-384, -22, 48, 36, 10); c.fill();
+    c.beginPath(); c.moveTo(-376, 12); c.lineTo(-384, 28); c.lineTo(-362, 14); c.fill();
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    fonte({ tam: 30, peso: 600, espaco: 0 });
+    c.fillStyle = COR.apagado;
+    c.fillText('Nova mensagem · agora', -286, -36);
+    fonte({ tam: 40, peso: 600, espaco: -0.4 });
+    c.fillStyle = COR.texto;
+    c.fillText('Oi! Vi seu site, quero agendar.', -286, 16);
+    c.restore();
+  }
+
+  function semMensalidade(t) {
+    const fim = 11.75;
+    linha('Seu site', 540, 560, t, 9.1, fim, { tam: 140 });
+    linha('é seu.', 540, 700, t, 9.22, fim, { tam: 140, cor: COR.laranja, brilho: COR.laranja });
+    linha('Sem mensalidade obrigatória.', 540, 820, t, 9.5, fim, { tam: 56, peso: 600, cor: COR.pessego, espaco: 0 });
+    [['1 mês de manutenção grátis', 990], ['Domínio opcional, contratado à parte', 1120]].forEach(([s, y], i) => {
+      const k = voltar(faixa(t, 9.9 + i * 0.15, 10.35 + i * 0.15)), f = suave(faixa(t, fim, fim + 0.3));
+      if (k <= 0 || f >= 1) return;
+      c.save();
+      c.globalAlpha = Math.min(1, k) * (1 - f);
+      c.translate(540, y);
+      c.scale(k, k);
+      chip(s, 0, 0, { tam: 38, peso: 600 });
+      c.restore();
+    });
+  }
+
+  function oferta(t) {
+    linha('Fim de ano: de R$ 968 por', 540, 560, t, 12.0, null, { tam: 56, peso: 600, cor: COR.apagado, espaco: 0 });
+    const p = saida(faixa(t, 12.1, 12.6));
+    if (p > 0) {
+      c.save();
+      c.globalAlpha = p;
+      c.translate(540, 780 + (1 - p) * 40);
+      c.textAlign = 'center';
+      c.shadowColor = rgba(COR.laranja, 0.6);
+      c.shadowBlur = 60;
+      c.fillStyle = COR.laranja;
+      fonte({ tam: 220, peso: 800 });
+      const w = c.measureText('600').width;
+      c.fillText('600', 50, 0);
+      fonte({ tam: 86, peso: 700, espaco: -1 });
+      c.textAlign = 'right';
+      c.fillText('R$', 50 - w / 2 - 16, -96);
+      c.restore();
+    }
+    linha('à vista no Pix · até 20/12', 540, 890, t, 12.45, null, { tam: 56, peso: 600 });
+    const k = voltar(faixa(t, 12.8, 13.25));
+    if (k > 0) {
+      c.save();
+      c.globalAlpha = Math.min(1, k);
+      c.translate(540, 1020);
+      c.scale(k, k);
+      chip('ou em até 12x', 0, 0, { tam: 38, peso: 600 });
+      c.restore();
+    }
+    linha('Chama no direct', 540, 1200, t, 13.2, null, { tam: 92, brilho: COR.laranja });
+    marca(540, 1370, saida(faixa(t, 13.6, 14.2)), 'SUA EMPRESA EM OUTRO NÍVEL');
+  }
+
+  window.quadro = t => {
+    fundo(t);
+    linha('Seu cliente te', 540, 380, t, 0.1, 2.85, { tam: 110 });
+    linha('procurou no Google…', 540, 500, t, 0.22, 2.9, { tam: 96, cor: COR.pessego });
+    linha('…e achou o', 540, 380, t, 3.0, 5.35, { tam: 110 });
+    linha('concorrente.', 540, 500, t, 3.12, 5.4, { tam: 110, cor: COR.vermelho, brilho: COR.vermelho });
+    linha('Com site, você', 540, 380, t, 5.5, 6.95, { tam: 110 });
+    linha('também aparece.', 540, 500, t, 5.62, 7.0, { tam: 110, cor: COR.laranja, brilho: COR.laranja });
+    barraBusca(t);
+    resultados(t);
+    notificacao(t);
+    semMensalidade(t);
+    oferta(t);
+    granular(t);
+  };
+  window.DURACAO = DURACAO;
+})();
+</script>
+</body>
+</html>

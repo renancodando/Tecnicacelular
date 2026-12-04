@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel 03 · RNCWEB oferta de fim de ano</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1080px;height:1920px}</style>
+</head>
+<body>
+<canvas></canvas>
+<script src="comum.js"></script>
+<script>
+(() => {
+  const { c, COR, limitar, faixa, suave, saida, voltar, mix, rgba, ret, fonte, fundo, granular, linha, chip, marca, check } = V;
+  const DURACAO = 16;
+
+  function surge(a, i, n = 9) {
+    const ini = (i / n) * 0.7;
+    return voltar(faixa(a, ini, ini + 0.3));
+  }
+
+  function bloco(e, cx, cy, desenhar) {
+    if (e <= 0) return;
+    c.save();
+    c.globalAlpha *= Math.min(1, e);
+    c.translate(cx, cy + (1 - Math.min(1, e)) * 30);
+    c.scale(0.85 + 0.15 * e, 0.85 + 0.15 * e);
+    desenhar();
+    c.restore();
+  }
+
+  function esfera(r, t) {
+    const g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.05, 0, 0, r);
+    g.addColorStop(0, '#ffe2cc');
+    g.addColorStop(0.35, COR.laranja);
+    g.addColorStop(1, '#3a0f05');
+    c.fillStyle = g;
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,201,163,.7)';
+    c.lineWidth = 3;
+    for (let k = 0; k < 2; k++) {
+      c.save();
+      c.rotate(t * (k ? -0.7 : 0.5) + k);
+      c.scale(1, 0.28);
+      c.beginPath(); c.arc(0, 0, r * (1.45 + k * 0.25), 0, 7); c.stroke();
+      c.restore();
+    }
+  }
+
+  const barra = (x, y, w, h, cor) => { ret(x, y, w, h, h / 2); c.fillStyle = cor; c.fill(); };
+
+  function textoSite(s, x, y, tam, peso, cor) {
+    c.fillStyle = cor;
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    fonte({ tam, peso, espaco: -tam * 0.02 });
+    c.fillText(s, x, y);
+  }
+
+  function siteDesktop(a, t) {
+    bloco(surge(a, 0), 0, 0, () => {
+      textoSite('SUA EMPRESA', 34, 44, 22, 800, COR.texto);
+      [0, 1, 2].forEach(i => barra(560 + i * 90, 32, 66, 10, 'rgba(255,255,255,.25)'));
+      barra(830, 24, 40, 26, COR.laranja);
+    });
+    bloco(surge(a, 1), 0, 0, () => { textoSite('Seu negócio,', 40, 150, 50, 800, COR.texto); textoSite('em outro nível.', 40, 206, 50, 800, COR.laranja); });
+    bloco(surge(a, 2), 0, 0, () => { barra(40, 236, 340, 12, 'rgba(255,255,255,.2)'); barra(40, 260, 260, 12, 'rgba(255,255,255,.2)'); });
+    bloco(surge(a, 3), 135, 318, () => {
+      ret(-95, -26, 190, 52, 26); c.fillStyle = COR.laranja; c.fill();
+      textoSite('Fale conosco', -66, 8, 22, 700, '#1a0b03');
+    });
+    bloco(surge(a, 4), 680, 210, () => {
+      ret(-200, -130, 400, 260, 24);
+      const g = c.createLinearGradient(0, -130, 0, 130);
+      g.addColorStop(0, '#1d1530'); g.addColorStop(1, '#40180d');
+      c.fillStyle = g; c.fill();
+      c.save(); c.translate(0, Math.sin(t * 1.6) * 8); esfera(62, t); c.restore();
+    });
+    [0, 1, 2].forEach(i => bloco(surge(a, 5 + i), 170 + i * 280, 470, () => {
+      ret(-125, -70, 250, 140, 20); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill();
+      c.fillStyle = COR.laranja; c.beginPath(); c.arc(-90, -36, 14, 0, 7); c.fill();
+      barra(-104, 0, 170, 12, 'rgba(255,255,255,.28)');
+      barra(-104, 24, 120, 12, 'rgba(255,255,255,.14)');
+    }));
+  }
+
+  function siteCelular(t) {
+    textoSite('SUA EMPRESA', 28, 92, 22, 800, COR.texto);
+    [0, 1, 2].forEach(i => barra(336, 74 + i * 10, 34, 5, 'rgba(255,255,255,.55)'));
+    ret(24, 124, 352, 250, 26);
+    const g = c.createLinearGradient(0, 124, 0, 374);
+    g.addColorStop(0, '#1d1530'); g.addColorStop(1, '#40180d');
+    c.fillStyle = g; c.fill();
+    c.save(); c.translate(200, 249 + Math.sin(t * 1.6) * 8); esfera(66, t); c.restore();
+    textoSite('Seu negócio,', 28, 446, 44, 800, COR.texto);
+    textoSite('em outro nível.', 28, 496, 44, 800, COR.laranja);
+    barra(28, 526, 300, 11, 'rgba(255,255,255,.2)');
+    barra(28, 548, 220, 11, 'rgba(255,255,255,.2)');
+    ret(28, 586, 344, 58, 29); c.fillStyle = COR.laranja; c.fill();
+    textoSite('Fale conosco', 128, 624, 24, 700, '#1a0b03');
+    [0, 1].forEach(i => {
+      ret(28, 672 + i * 104, 344, 88, 18); c.fillStyle = 'rgba(255,255,255,.06)'; c.fill();
+      c.fillStyle = COR.laranja; c.beginPath(); c.arc(66, 716 + i * 104, 14, 0, 7); c.fill();
+      barra(96, 704 + i * 104, 200, 11, 'rgba(255,255,255,.28)');
+      barra(96, 724 + i * 104, 130, 11, 'rgba(255,255,255,.14)');
+    });
+  }
+
+  function aparelho(t) {
+    const entra = saida(faixa(t, 2.2, 2.8)), sai = suave(faixa(t, 8.1, 8.55));
+    if (entra <= 0 || sai >= 1) return;
+    const m = suave(faixa(t, 6.0, 6.9));
+    const w = mix(920, 430, m), h = mix(640, 880, m), r = mix(26, 64, m), barraTopo = mix(46, 0, m);
+    const monta = faixa(t, 2.6, 5.4);
+    c.save();
+    c.globalAlpha = entra * (1 - sai);
+    c.translate(540, mix(1160, 1120, m) + Math.sin(t * 1.3) * 6);
+    c.scale(mix(0.9, 1, entra) * (1 - sai * 0.2), mix(0.9, 1, entra) * (1 - sai * 0.2));
+    const halo = c.createRadialGradient(0, 0, 100, 0, 0, 800);
+    halo.addColorStop(0, rgba(COR.laranja, 0.2));
+    halo.addColorStop(1, rgba(COR.laranja, 0));
+    c.fillStyle = halo;
+    c.fillRect(-900, -900, 1800, 1800);
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 90; c.shadowOffsetY = 40;
+    ret(-w / 2, -h / 2, w, h, r);
+    c.fillStyle = '#121317';
+    c.fill();
+    c.restore();
+    c.lineWidth = mix(2, 10, m);
+    c.strokeStyle = m > 0.5 ? '#6b6c74' : 'rgba(255,255,255,.14)';
+    ret(-w / 2, -h / 2, w, h, r);
+    c.stroke();
+    if (barraTopo > 2) {
+      c.save();
+      c.globalAlpha *= 1 - m;
+      ['#ff5f57', '#febc2e', '#28c840'].forEach((cor, i) => { c.fillStyle = cor; c.beginPath(); c.arc(-w / 2 + 30 + i * 26, -h / 2 + 23, 8, 0, 7); c.fill(); });
+      barra(-150, -h / 2 + 12, 300, 22, 'rgba(255,255,255,.08)');
+      fonte({ tam: 15, peso: 500, mono: true, espaco: 0 });
+      c.fillStyle = 'rgba(255,255,255,.5)';
+      c.textAlign = 'center';
+      c.fillText('suaempresa.com.br', 0, -h / 2 + 28);
+      c.restore();
+    }
+    c.save();
+    ret(-w / 2 + 6, -h / 2 + barraTopo, w - 12, h - barraTopo - 6, r - 4);
+    c.clip();
+    const cw = w - 12, ch = h - barraTopo - 6, ox = -w / 2 + 6, oy = -h / 2 + barraTopo;
+    if (m < 1) {
+      c.save();
+      c.globalAlpha *= 1 - suave(faixa(m, 0.05, 0.5));
+      c.translate(ox, oy);
+      const k = Math.min(cw / 908, ch / 594);
+      c.scale(k, k);
+      siteDesktop(monta, t);
+      c.restore();
+    }
+    if (m > 0) {
+      c.save();
+      c.globalAlpha *= suave(faixa(m, 0.25, 0.75));
+      c.translate(ox, oy);
+      const k = Math.min(cw / 400, ch / 868);
+      c.scale(k, k);
+      siteCelular(t);
+      c.restore();
+    }
+    c.restore();
+    if (m > 0.75) {
+      c.globalAlpha *= faixa(m, 0.75, 1);
+      ret(-w * 0.15, -h / 2 + 22, w * 0.3, 34, 17);
+      c.fillStyle = '#000';
+      c.fill();
+    }
+    // cursor só no desktop: celular não tem mouse, óbvio
+    if (m < 0.3 && monta > 0.75) {
+      const k = suave(faixa(t, 4.8, 5.5)), cx = mix(260, -300, k), cy = mix(260, 50, k);
+      const clique = faixa(t, 5.55, 5.8);
+      c.globalAlpha = entra * (1 - m / 0.3);
+      if (clique > 0 && clique < 1) { c.strokeStyle = rgba(COR.laranja, 1 - clique); c.lineWidth = 4; c.beginPath(); c.arc(cx, cy, 10 + clique * 40, 0, 7); c.stroke(); }
+      c.fillStyle = '#fff'; c.strokeStyle = '#000'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx, cy + 40); c.lineTo(cx + 11, cy + 30); c.lineTo(cx + 19, cy + 46); c.lineTo(cx + 26, cy + 42); c.lineTo(cx + 18, cy + 27); c.lineTo(cx + 31, cy + 27); c.closePath(); c.fill(); c.stroke();
+    }
+    c.restore();
+  }
+
+  const ITENS = ['Design exclusivo', 'Animações e 3D', 'Catálogo de produtos', 'Integração com WhatsApp', 'Pedidos e agendamentos', 'Otimização para o Google'];
+
+  function lista(t) {
+    const fim = 11.0;
+    linha('O que vem no seu site', 540, 430, t, 8.45, fim, { tam: 64, peso: 600, cor: COR.pessego, espaco: 0 });
+    ITENS.forEach((s, i) => {
+      const ini = 8.7 + i * 0.2, y = 590 + i * 128;
+      const e = saida(faixa(t, ini, ini + 0.4)), f = suave(faixa(t, fim + i * 0.03, fim + 0.3 + i * 0.03));
+      if (e <= 0 || f >= 1) return;
+      c.save();
+      c.globalAlpha = e * (1 - f);
+      c.translate((1 - e) * -80, 0);
+      c.fillStyle = rgba(COR.laranja, 0.18);
+      c.beginPath(); c.arc(160, y, 38, 0, 7); c.fill();
+      check(160, y, 40, COR.laranja, faixa(t, ini + 0.1, ini + 0.45));
+      c.fillStyle = COR.texto;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      fonte({ tam: 56, peso: 700 });
+      c.fillText(s, 230, y + 3);
+      c.restore();
+    });
+  }
+
+  function oferta(t) {
+    const e = voltar(faixa(t, 11.2, 11.7));
+    if (e > 0) {
+      c.save();
+      c.globalAlpha = Math.min(1, e);
+      c.translate(540, 410);
+      c.scale(e, e);
+      chip('OFERTA DE FIM DE ANO', 0, 0, { mono: true, tam: 34, peso: 700, espaco: 6, fundo: rgba(COR.laranja, 0.16), borda: rgba(COR.laranja, 0.6), cor: COR.laranja });
+      c.restore();
+    }
+    linha('De R$ 968', 540, 600, t, 11.4, null, { tam: 84, peso: 600, cor: COR.apagado, espaco: 0 });
+    const risco = saida(faixa(t, 11.9, 12.3));
+    if (risco > 0) {
+      c.save();
+      fonte({ tam: 84, peso: 600, espaco: 0 });
+      const w = c.measureText('De R$ 968').width + 30;
+      c.strokeStyle = COR.vermelho;
+      c.lineWidth = 8;
+      c.lineCap = 'round';
+      c.beginPath(); c.moveTo(540 - w / 2, 578); c.lineTo(540 - w / 2 + w * risco, 568); c.stroke();
+      c.restore();
+    }
+    const p = saida(faixa(t, 12.2, 13.0));
+    if (p > 0) {
+      const valor = Math.round(mix(968, 600, p));
+      const pop = 1 + Math.sin(faixa(t, 13.0, 13.35) * Math.PI) * 0.08;
+      c.save();
+      c.globalAlpha = Math.min(1, p * 3);
+      c.translate(540, 820);
+      c.scale(pop, pop);
+      c.textAlign = 'center';
+      c.textBaseline = 'alphabetic';
+      c.shadowColor = rgba(COR.laranja, 0.6);
+      c.shadowBlur = 60;
+      c.fillStyle = COR.laranja;
+      fonte({ tam: 230, peso: 800 });
+      const wn = c.measureText(String(valor)).width;
+      c.fillText(String(valor), 50, 0);
+      fonte({ tam: 90, peso: 700, espaco: -1 });
+      c.textAlign = 'right';
+      c.fillText('R$', 50 - wn / 2 - 16, -100);
+      c.restore();
+    }
+    linha('à vista no Pix', 540, 930, t, 12.9, null, { tam: 64, peso: 600 });
+    [['ou em até 12x', 345], ['válido até 20/12', 745]].forEach(([s, x], i) => {
+      const k = voltar(faixa(t, 13.3 + i * 0.12, 13.75 + i * 0.12));
+      if (k <= 0) return;
+      c.save();
+      c.globalAlpha = Math.min(1, k);
+      c.translate(x, 1075);
+      c.scale(k, k);
+      chip(s, 0, 0, { tam: 38, peso: 600 });
+      c.restore();
+    });
+    linha('Chama no direct', 540, 1250, t, 13.8, null, { tam: 92, cor: COR.texto, brilho: COR.laranja });
+    marca(540, 1420, saida(faixa(t, 14.2, 14.8)), 'SUA EMPRESA EM OUTRO NÍVEL');
+  }
+
+  window.quadro = t => {
+    fundo(t);
+    linha('Sua empresa', 540, 520, t, 0.1, 2.2, { tam: 130 });
+    linha('ainda não tem', 540, 652, t, 0.22, 2.25, { tam: 130 });
+    linha('site?', 540, 830, t, 0.34, 2.3, { tam: 190, cor: COR.laranja, brilho: COR.laranja });
+    const piscar = t > 0.9 && t < 2.2 && Math.floor(t * 2.5) % 2 === 0;
+    if (piscar) { c.fillStyle = COR.laranja; c.fillRect(780, 680, 12, 170); }
+    linha('A gente cria.', 540, 380, t, 2.4, 5.85, { tam: 118 });
+    linha('do zero, sob medida', 540, 470, t, 2.55, 5.9, { tam: 54, peso: 500, cor: COR.apagado, espaco: 0 });
+    linha('No celular', 540, 360, t, 6.05, 8.05, { tam: 112 });
+    linha('e no computador.', 540, 478, t, 6.17, 8.1, { tam: 112, cor: COR.laranja, brilho: COR.laranja });
+    aparelho(t);
+    lista(t);
+    oferta(t);
+    granular(t);
+  };
+  window.DURACAO = DURACAO;
+})();
+/*! RNCWEB */
+</script>
+</body>
+</html>

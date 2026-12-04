@@ -216,7 +216,7 @@
     return w;
   }
 
-  function marca(cx, y, alfa = 1) {
+  function marca(cx, y, alfa = 1, sub = 'ASSISTÊNCIA TÉCNICA') {
     c.save();
     c.globalAlpha = alfa;
     c.textAlign = 'center';
@@ -230,7 +230,7 @@
     c.fill();
     fonte({ tam: 26, peso: 500, mono: true, espaco: 7 });
     c.fillStyle = COR.apagado;
-    c.fillText('ASSISTÊNCIA TÉCNICA', cx + 3, y + 52);
+    c.fillText(sub, cx + 3, y + 52);
     c.restore();
   }
 

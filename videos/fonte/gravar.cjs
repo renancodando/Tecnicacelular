@@ -5,7 +5,7 @@ const path = require('path');
 const fs = require('fs');
 
 const FPS = 30;
-const REELS = ['reel-01-tela', 'reel-02-bateria'];
+const REELS = ['reel-01-tela', 'reel-02-bateria', 'reel-03-oferta', 'reel-04-google'];
 const saida = path.resolve(__dirname, '..');
 
 const [, , modo, ...filtro] = process.argv;
