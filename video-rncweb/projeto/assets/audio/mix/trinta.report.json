@@ -1,0 +1,27 @@
+{
+  "out": "/tmp/claude-0/s/049456375140/scratchpad/producao/rncweb-reels/assets/audio/mix/trinta.wav",
+  "duration": 30.0,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -1.03,
+  "lra": 1.9,
+  "normalization": "linear",
+  "master_gain_db": 1.72,
+  "stems_lufs": {
+    "vo": -15.0,
+    "product": null,
+    "sfx": -28.3,
+    "music": -25.9
+  },
+  "vo_source_lufs": -15.2,
+  "average_duck_under_speech_db": -6.9,
+  "limiter_max_reduction_db": 1.76,
+  "key": "D minor",
+  "sfx_audibility": {
+    "event_cues": 17,
+    "texture_cues": 4,
+    "event_median_db": -10.4,
+    "quiet_events": [],
+    "passed": true
+  },
+  "warnings": []
+}

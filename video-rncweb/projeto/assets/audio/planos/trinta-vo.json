@@ -1,0 +1,154 @@
+{
+ "vo": [
+  {
+   "id": "gancho_a",
+   "file": "assets/audio/voz/gancho_a.wav",
+   "at": 0.1
+  },
+  {
+   "id": "virada",
+   "file": "assets/audio/voz/virada.wav",
+   "at": 4.75
+  },
+  {
+   "id": "demo",
+   "file": "assets/audio/voz/demo.wav",
+   "at": 7.6
+  },
+  {
+   "id": "oferta",
+   "file": "assets/audio/voz/oferta.wav",
+   "at": 17.15
+  },
+  {
+   "id": "cta",
+   "file": "assets/audio/voz/cta.wav",
+   "at": 21.65
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "blip",
+   "at": 0.3,
+   "gain": 0.25,
+   "note": 7
+  },
+  {
+   "kind": "blip",
+   "at": 1.2,
+   "gain": 0.2,
+   "note": 7,
+   "variant": 1
+  },
+  {
+   "kind": "tear",
+   "at": 2.008,
+   "gain": 0.35
+  },
+  {
+   "kind": "thump",
+   "at": 2.459,
+   "gain": 0.4
+  },
+  {
+   "kind": "shimmer",
+   "at": 6.14,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.4
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 8.75,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 10,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 11.25,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-cinematic.mp3",
+   "at": 7.65,
+   "gain": 0.3
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 12.55,
+   "gain": 0.3
+  },
+  {
+   "file": "assets/audio/sfx/notification.mp3",
+   "at": 14.46,
+   "gain": 0.45
+  },
+  {
+   "kind": "thump",
+   "at": 17.35,
+   "gain": 0.45
+  },
+  {
+   "kind": "thump",
+   "at": 19.39,
+   "gain": 0.45,
+   "variant": 1
+  },
+  {
+   "kind": "key",
+   "at": 24.23,
+   "gain": 0.3,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 24.35,
+   "gain": 0.3,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 24.47,
+   "gain": 0.3,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 24.59,
+   "gain": 0.3,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "blip",
+   "at": 24.88,
+   "gain": 0.35,
+   "note": 12
+  },
+  {
+   "kind": "stamp",
+   "at": 25.31,
+   "gain": 0.7
+  },
+  {
+   "kind": "reverse-swoosh",
+   "at": 27.9,
+   "gain": 0.4,
+   "length": 0.7
+  },
+  {
+   "kind": "shimmer",
+   "at": 28.1,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.6
+  }
+ ]
+}

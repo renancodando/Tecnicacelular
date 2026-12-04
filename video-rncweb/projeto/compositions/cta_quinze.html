@@ -1,0 +1,141 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#cta_quinze-l1 { top: 312px; font-size: 70px; line-height: 1.1; }
+#cta_quinze-l1 .italico { color: #f3c995; }
+#cta_quinze-com { left: 110px; top: 640px; width: 860px; border-radius: 30px; background: rgba(24,19,15,.9); border: 1.5px solid rgba(217,160,106,.35); padding: 30px 34px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+#cta_quinze-linha { display: flex; align-items: center; gap: 22px; }
+#cta_quinze-av { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, #6b4c33, #d9a06a); flex: none; }
+#cta_quinze-campo { flex: 1; height: 76px; border-radius: 38px; border: 1.5px solid rgba(244,233,221,.2); display: flex; align-items: center; padding: 0 30px; font: 600 40px "Sans"; color: #fbeee2; position: relative; }
+#cta_quinze-ph { position: absolute; left: 30px; font: 400 32px "Sans"; color: rgba(244,233,221,.4); }
+#cta_quinze-txt span { opacity: 0; }
+#cta_quinze-env { width: 76px; height: 76px; border-radius: 50%; background: #d9a06a; flex: none; position: relative; }
+#cta_quinze-env:after { content: ""; position: absolute; left: 25px; top: 22px; border-left: 30px solid #1d1b19; border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+#cta_quinze-grande { top: 840px; font-size: 92px; line-height: 1; }
+#cta_quinze-site { top: 950px; font: 800 230px/1 "Sans"; letter-spacing: .06em; color: #f3c995; text-shadow: 0 0 60px rgba(255,190,120,.35); }
+#cta_quinze-dm { left: 290px; top: 1180px; }
+#cta_quinze-fim { opacity: 0; }
+#cta_quinze-logo { position: absolute; left: 0; width: 1080px; top: 720px; text-align: center; font: 800 160px/1 "Sans"; letter-spacing: .03em; color: #fbeee2; }
+#cta_quinze-traco { position: absolute; left: 240px; top: 940px; width: 600px; height: 2px; background: linear-gradient(90deg, rgba(217,160,106,0), #d9a06a, rgba(217,160,106,0)); }
+#cta_quinze-slogan { top: 980px; font-size: 64px; line-height: 1.12; }
+#cta_quinze-slogan .italico { color: #f3c995; }
+#cta_quinze-acao { top: 1160px; font-size: 28px; letter-spacing: .16em; }
+</style>
+<div id="root" data-composition-id="cta_quinze" data-width="1080" data-height="1920" data-duration="5.5">
+<div class="full fundo"></div>
+<div class="feixe" id="cta_quinze-f1" style="left:120px;top:-400px;transform:rotate(18deg)"></div>
+<div class="feixe" id="cta_quinze-f2" style="left:640px;top:-500px;transform:rotate(-14deg);opacity:.7"></div>
+<div class="poeira" id="cta_quinze-p0" style="left:764.954px;top:1691.075px;width:4.741px;height:4.741px;opacity:0.376;box-shadow:0 0 9.482px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p1" style="left:454.89px;top:753.199px;width:4.864px;height:4.864px;opacity:0.302;box-shadow:0 0 9.728px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p2" style="left:430.228px;top:1418.73px;width:5.664px;height:5.664px;opacity:0.268;box-shadow:0 0 11.329px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p3" style="left:912.83px;top:1800.537px;width:4.449px;height:4.449px;opacity:0.336;box-shadow:0 0 8.897px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p4" style="left:152.249px;top:1832.323px;width:2.064px;height:2.064px;opacity:0.398;box-shadow:0 0 4.128px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p5" style="left:934.891px;top:384.487px;width:5.6px;height:5.6px;opacity:0.174;box-shadow:0 0 11.201px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p6" style="left:599.025px;top:958.533px;width:5.081px;height:5.081px;opacity:0.157;box-shadow:0 0 10.163px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p7" style="left:60.649px;top:1524.013px;width:4.851px;height:4.851px;opacity:0.21;box-shadow:0 0 9.702px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p8" style="left:779.836px;top:202.038px;width:2.177px;height:2.177px;opacity:0.42;box-shadow:0 0 4.354px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p9" style="left:277.185px;top:1441.573px;width:3.854px;height:3.854px;opacity:0.436;box-shadow:0 0 7.708px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p10" style="left:393.809px;top:589.325px;width:5.702px;height:5.702px;opacity:0.376;box-shadow:0 0 11.404px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p11" style="left:556.657px;top:1854.793px;width:2.015px;height:2.015px;opacity:0.431;box-shadow:0 0 4.03px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p12" style="left:595.868px;top:858.693px;width:5.831px;height:5.831px;opacity:0.193;box-shadow:0 0 11.662px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p13" style="left:269.861px;top:1132.041px;width:3.842px;height:3.842px;opacity:0.408;box-shadow:0 0 7.685px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p14" style="left:945.704px;top:666.9px;width:3.579px;height:3.579px;opacity:0.375;box-shadow:0 0 7.158px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p15" style="left:841.327px;top:307.999px;width:2.954px;height:2.954px;opacity:0.413;box-shadow:0 0 5.909px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p16" style="left:23.068px;top:879.265px;width:5.972px;height:5.972px;opacity:0.222;box-shadow:0 0 11.943px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p17" style="left:472.554px;top:876.136px;width:2.128px;height:2.128px;opacity:0.251;box-shadow:0 0 4.256px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p18" style="left:239.887px;top:687.518px;width:2.927px;height:2.927px;opacity:0.239;box-shadow:0 0 5.854px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p19" style="left:652.378px;top:956.743px;width:6.584px;height:6.584px;opacity:0.157;box-shadow:0 0 13.168px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p20" style="left:839.508px;top:401.979px;width:4.016px;height:4.016px;opacity:0.184;box-shadow:0 0 8.032px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p21" style="left:644.891px;top:1694.553px;width:3.073px;height:3.073px;opacity:0.448;box-shadow:0 0 6.146px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p22" style="left:65.786px;top:1473.557px;width:6.442px;height:6.442px;opacity:0.469;box-shadow:0 0 12.885px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p23" style="left:664.401px;top:346.467px;width:3.605px;height:3.605px;opacity:0.436;box-shadow:0 0 7.21px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p24" style="left:644.65px;top:1829.36px;width:6.824px;height:6.824px;opacity:0.2;box-shadow:0 0 13.649px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p25" style="left:894.034px;top:743.471px;width:3.525px;height:3.525px;opacity:0.438;box-shadow:0 0 7.051px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p26" style="left:958.974px;top:528.182px;width:4.298px;height:4.298px;opacity:0.409;box-shadow:0 0 8.596px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p27" style="left:465.796px;top:1390.177px;width:4.783px;height:4.783px;opacity:0.365;box-shadow:0 0 9.565px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p28" style="left:815.632px;top:527.158px;width:5.06px;height:5.06px;opacity:0.375;box-shadow:0 0 10.12px rgba(255,214,160,.6)"></div><div class="poeira" id="cta_quinze-p29" style="left:1052.686px;top:1079.956px;width:2.336px;height:2.336px;opacity:0.351;box-shadow:0 0 4.672px rgba(255,214,160,.6)"></div>
+<div id="cta_quinze-ato1">
+<div class="bloco serifa" id="cta_quinze-l1"><span class="pal ">Quer</span> <span class="pal ">ver</span> <span class="pal ">como</span> <span class="pal ">ficaria</span><br><span class="pal ">o</span> <span class="pal ">site</span> <span class="pal ">da</span> <span class="italico"><span class="pal ">sua</span> <span class="pal ">empresa?</span></span></div>
+<div class="obj" id="cta_quinze-com"><div id="cta_quinze-linha"><div id="cta_quinze-av"></div><div id="cta_quinze-campo"><span id="cta_quinze-ph">Adicione um comentário…</span><span id="cta_quinze-txt"><span id="cta_quinze-t0">S</span><span id="cta_quinze-t1">I</span><span id="cta_quinze-t2">T</span><span id="cta_quinze-t3">E</span></span></div><div id="cta_quinze-env"></div></div></div>
+<div class="bloco serifa" id="cta_quinze-grande"><span class="pal ">Comente</span></div>
+<div class="bloco" id="cta_quinze-site"><span class="pal ">SITE</span></div>
+<div class="chip" id="cta_quinze-dm"><i></i>ou envie uma mensagem</div>
+</div>
+<div class="full" id="cta_quinze-fim">
+<div id="cta_quinze-logo">RNCWEB</div><div id="cta_quinze-traco"></div>
+<div class="bloco serifa" id="cta_quinze-slogan"><span class="pal ">Sites</span> <span class="pal ">que</span> <span class="pal ">fazem</span> <span class="pal ">as</span> <span class="pal ">pessoas</span><br><span class="italico"><span class="pal ">escolherem</span> <span class="pal ">você.</span></span></div>
+<div class="bloco rotulo" id="cta_quinze-acao">Comente SITE · chame no direct</div>
+</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#cta_quinze-f1",{x:-60,opacity:.5},{x:80,opacity:1,duration:5.5,ease:"sine.inOut"},0);
+tl.fromTo("#cta_quinze-f2",{x:40,opacity:.35},{x:-90,opacity:.8,duration:5.5,ease:"sine.inOut"},0);
+tl.fromTo("#cta_quinze-p0",{x:0,y:0},{x:-54.734,y:-100.123,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p1",{x:0,y:0},{x:34.673,y:-185.464,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p2",{x:0,y:0},{x:42,y:-155.816,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p3",{x:0,y:0},{x:56.067,y:-100.375,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p4",{x:0,y:0},{x:20.564,y:-103.08,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p5",{x:0,y:0},{x:39.894,y:-153.446,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p6",{x:0,y:0},{x:-34.065,y:-214.655,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p7",{x:0,y:0},{x:7.205,y:-223.406,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p8",{x:0,y:0},{x:44.067,y:-257.529,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p9",{x:0,y:0},{x:-39.891,y:-222.51,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p10",{x:0,y:0},{x:52.404,y:-146.648,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p11",{x:0,y:0},{x:-43.507,y:-212.118,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p12",{x:0,y:0},{x:32.955,y:-104.74,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p13",{x:0,y:0},{x:-25.935,y:-132.269,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p14",{x:0,y:0},{x:44.628,y:-85.396,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p15",{x:0,y:0},{x:-33.889,y:-107.428,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p16",{x:0,y:0},{x:-3.314,y:-191.329,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p17",{x:0,y:0},{x:-56.038,y:-120.146,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p18",{x:0,y:0},{x:0.305,y:-254.655,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p19",{x:0,y:0},{x:-25.549,y:-81.57,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p20",{x:0,y:0},{x:-26.205,y:-233.706,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p21",{x:0,y:0},{x:-15.282,y:-155.923,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p22",{x:0,y:0},{x:-59.255,y:-141.012,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p23",{x:0,y:0},{x:-31.568,y:-165.971,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p24",{x:0,y:0},{x:52.227,y:-215.888,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p25",{x:0,y:0},{x:33.805,y:-147.075,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p26",{x:0,y:0},{x:-8.485,y:-187.832,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p27",{x:0,y:0},{x:32.251,y:-213.229,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p28",{x:0,y:0},{x:-58.367,y:-231.008,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-p29",{x:0,y:0},{x:59.633,y:-108.911,duration:5.5,ease:"none"},0);
+tl.fromTo("#cta_quinze-l1 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.05,ease:"power3.out"},0.05);
+
+tl.fromTo("#cta_quinze-com",{opacity:0,y:80,scale:.95},{opacity:1,y:0,scale:1,duration:.7,ease:"expo.out"},0.3);
+tl.fromTo("#cta_quinze-grande,#cta_quinze-site,#cta_quinze-dm",{opacity:0},{opacity:0,duration:.01},0);
+tl.set("#cta_quinze-t0",{opacity:1},0);
+tl.set("#cta_quinze-t1",{opacity:1},0.12);
+tl.set("#cta_quinze-t2",{opacity:1},0.24);
+tl.set("#cta_quinze-t3",{opacity:1},0.36);
+tl.set("#cta_quinze-ph",{opacity:0},0);
+tl.fromTo("#cta_quinze-env",{scale:1},{scale:.82,duration:.12,yoyo:true,repeat:1},0.6);
+tl.set("#cta_quinze-grande,#cta_quinze-site",{opacity:1},0.9);
+tl.fromTo("#cta_quinze-grande .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.45,stagger:0.07,ease:"power3.out"},0.9);
+
+tl.fromTo("#cta_quinze-site .pal",{scale:2.2,opacity:0,filter:"blur(20px)"},{scale:1,opacity:1,filter:"blur(0px)",duration:.5,ease:"expo.out"},1.05);
+tl.to("#cta_quinze-l1",{opacity:.25,duration:.3},0.9);
+tl.to("#cta_quinze-com",{y:-60,opacity:.55,scale:.94,duration:.5,ease:"power2.out"},0.9);
+tl.fromTo("#cta_quinze-dm",{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:"expo.out"},2);
+tl.to("#cta_quinze-ato1",{opacity:0,scale:.92,filter:"blur(14px)",duration:.45,ease:"power3.in"},3.1);
+tl.to("#cta_quinze-fim",{opacity:1,duration:.2},3.4);
+tl.fromTo("#cta_quinze-logo",{opacity:0,y:60,scale:1.12,filter:"blur(16px)"},{opacity:1,y:0,scale:1,filter:"blur(0px)",duration:1.0,ease:"expo.out"},3.4);
+tl.fromTo("#cta_quinze-traco",{scaleX:0},{scaleX:1,duration:.9,ease:"expo.out"},3.7);
+tl.fromTo("#cta_quinze-slogan .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.06,ease:"power3.out"},3.85);
+
+tl.fromTo("#cta_quinze-acao",{opacity:0},{opacity:1,duration:.5},4);
+
+tl.set({}, {}, 5.5);
+window.__timelines["cta_quinze"] = tl;
+})();
+</script>
+</template>

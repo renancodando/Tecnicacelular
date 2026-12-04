@@ -1,0 +1,114 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#virada_trinta-luz { background: radial-gradient(60% 40% at 50% 50%, rgba(255,224,179,.95), rgba(255,224,179,0)); }
+#virada_trinta-l0 { top: 640px; }
+#virada_trinta-logo, #virada_trinta-brilho { position: absolute; left: 0; width: 1080px; top: 800px; text-align: center; font: 800 168px/1 "Sans"; letter-spacing: .03em; color: #fbeee2; }
+#virada_trinta-brilho { background: linear-gradient(100deg, rgba(255,224,179,0) 40%, rgba(255,236,205,.95) 50%, rgba(255,224,179,0) 60%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+#virada_trinta-halo { left: 140px; top: 640px; width: 800px; height: 520px; background: radial-gradient(closest-side, rgba(217,160,106,.28), rgba(217,160,106,0)); }
+#virada_trinta-logo span { display: inline-block; }
+#virada_trinta-linha { position: absolute; left: 160px; top: 1040px; width: 760px; height: 2px; background: linear-gradient(90deg, rgba(217,160,106,0), #d9a06a, rgba(217,160,106,0)); transform-origin: 50% 50%; }
+#virada_trinta-sub { top: 1080px; font-size: 30px; }
+#virada_trinta-anel { left: 140px; top: 560px; width: 800px; height: 800px; border-radius: 50%; border: 1.5px solid rgba(217,160,106,.35); }
+</style>
+<div id="root" data-composition-id="virada_trinta" data-width="1080" data-height="1920" data-duration="3">
+<div class="full fundo"></div>
+<div class="feixe" id="virada_trinta-f1" style="left:120px;top:-400px;transform:rotate(18deg)"></div>
+<div class="feixe" id="virada_trinta-f2" style="left:640px;top:-500px;transform:rotate(-14deg);opacity:.7"></div>
+<div class="poeira" id="virada_trinta-p0" style="left:81.721px;top:1113.909px;width:3.441px;height:3.441px;opacity:0.449;box-shadow:0 0 6.882px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p1" style="left:691.341px;top:1065.234px;width:5.48px;height:5.48px;opacity:0.378;box-shadow:0 0 10.96px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p2" style="left:556.505px;top:1439.464px;width:3.632px;height:3.632px;opacity:0.348;box-shadow:0 0 7.264px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p3" style="left:260.245px;top:585.381px;width:6.987px;height:6.987px;opacity:0.432;box-shadow:0 0 13.975px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p4" style="left:142.486px;top:767.846px;width:3.177px;height:3.177px;opacity:0.139;box-shadow:0 0 6.353px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p5" style="left:183.662px;top:1165.166px;width:3.62px;height:3.62px;opacity:0.337;box-shadow:0 0 7.241px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p6" style="left:265.021px;top:767.242px;width:3.729px;height:3.729px;opacity:0.384;box-shadow:0 0 7.458px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p7" style="left:551.575px;top:287.144px;width:4.87px;height:4.87px;opacity:0.156;box-shadow:0 0 9.74px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p8" style="left:408.294px;top:791.349px;width:2.739px;height:2.739px;opacity:0.419;box-shadow:0 0 5.479px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p9" style="left:242.081px;top:799px;width:3.939px;height:3.939px;opacity:0.141;box-shadow:0 0 7.878px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p10" style="left:643.02px;top:997.67px;width:2.149px;height:2.149px;opacity:0.278;box-shadow:0 0 4.299px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p11" style="left:578.362px;top:1080.54px;width:2.22px;height:2.22px;opacity:0.453;box-shadow:0 0 4.44px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p12" style="left:853.27px;top:554.648px;width:4.995px;height:4.995px;opacity:0.454;box-shadow:0 0 9.991px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p13" style="left:959.046px;top:130.458px;width:2.717px;height:2.717px;opacity:0.209;box-shadow:0 0 5.434px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p14" style="left:327.271px;top:987.894px;width:4.462px;height:4.462px;opacity:0.258;box-shadow:0 0 8.923px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p15" style="left:576.11px;top:1729.482px;width:6.756px;height:6.756px;opacity:0.459;box-shadow:0 0 13.511px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p16" style="left:226.316px;top:1644.218px;width:4.572px;height:4.572px;opacity:0.211;box-shadow:0 0 9.144px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p17" style="left:896.994px;top:980.916px;width:4.977px;height:4.977px;opacity:0.196;box-shadow:0 0 9.953px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p18" style="left:116.323px;top:947.716px;width:6.112px;height:6.112px;opacity:0.25;box-shadow:0 0 12.224px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p19" style="left:360.569px;top:1208.777px;width:3.192px;height:3.192px;opacity:0.267;box-shadow:0 0 6.385px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p20" style="left:632.873px;top:174.717px;width:2.682px;height:2.682px;opacity:0.277;box-shadow:0 0 5.365px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p21" style="left:1041.132px;top:369.262px;width:4.264px;height:4.264px;opacity:0.193;box-shadow:0 0 8.528px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p22" style="left:958.197px;top:70.532px;width:4.396px;height:4.396px;opacity:0.17;box-shadow:0 0 8.791px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p23" style="left:154.899px;top:1249.601px;width:4.422px;height:4.422px;opacity:0.359;box-shadow:0 0 8.844px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p24" style="left:1.416px;top:1255.07px;width:2.352px;height:2.352px;opacity:0.254;box-shadow:0 0 4.704px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p25" style="left:116.104px;top:621.871px;width:2.594px;height:2.594px;opacity:0.259;box-shadow:0 0 5.189px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p26" style="left:475.354px;top:880.837px;width:2.433px;height:2.433px;opacity:0.351;box-shadow:0 0 4.867px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p27" style="left:708.796px;top:365.433px;width:4.898px;height:4.898px;opacity:0.434;box-shadow:0 0 9.795px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p28" style="left:348.796px;top:121.587px;width:4.227px;height:4.227px;opacity:0.252;box-shadow:0 0 8.453px rgba(255,214,160,.6)"></div><div class="poeira" id="virada_trinta-p29" style="left:893.65px;top:956.788px;width:3.801px;height:3.801px;opacity:0.369;box-shadow:0 0 7.602px rgba(255,214,160,.6)"></div>
+<div class="obj" id="virada_trinta-anel"></div>
+<div class="bloco rotulo" id="virada_trinta-l0"><span class="pal ">E</span> <span class="pal ">é</span> <span class="pal ">aqui</span> <span class="pal ">que</span> <span class="pal ">entra</span> <span class="pal ">a</span></div>
+<div class="obj" id="virada_trinta-halo"></div>
+<div id="virada_trinta-logo"><span id="virada_trinta-g0">R</span><span id="virada_trinta-g1">N</span><span id="virada_trinta-g2">C</span><span id="virada_trinta-g3">W</span><span id="virada_trinta-g4">E</span><span id="virada_trinta-g5">B</span></div>
+<div id="virada_trinta-brilho" data-layout-ignore>RNCWEB</div>
+<div id="virada_trinta-linha"></div>
+<div class="bloco rotulo" id="virada_trinta-sub" style="color:rgba(244,233,221,.72);font-size:28px;letter-spacing:.2em">Sites profissionais e personalizados</div>
+<div class="full" id="virada_trinta-luz"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#virada_trinta-f1",{x:-60,opacity:.5},{x:80,opacity:1,duration:3,ease:"sine.inOut"},0);
+tl.fromTo("#virada_trinta-f2",{x:40,opacity:.35},{x:-90,opacity:.8,duration:3,ease:"sine.inOut"},0);
+tl.fromTo("#virada_trinta-p0",{x:0,y:0},{x:-41.667,y:-62.738,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p1",{x:0,y:0},{x:-56.347,y:-245.614,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p2",{x:0,y:0},{x:3.764,y:-219.61,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p3",{x:0,y:0},{x:-13.471,y:-145.764,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p4",{x:0,y:0},{x:-27.341,y:-119.442,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p5",{x:0,y:0},{x:-26.262,y:-166.225,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p6",{x:0,y:0},{x:-39.494,y:-63.203,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p7",{x:0,y:0},{x:24.804,y:-134.768,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p8",{x:0,y:0},{x:-51.569,y:-208.153,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p9",{x:0,y:0},{x:30.826,y:-60.44,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p10",{x:0,y:0},{x:-9.644,y:-97.397,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p11",{x:0,y:0},{x:30.289,y:-110.733,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p12",{x:0,y:0},{x:-35.576,y:-235.169,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p13",{x:0,y:0},{x:56.077,y:-107.665,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p14",{x:0,y:0},{x:29.727,y:-84.564,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p15",{x:0,y:0},{x:-47.138,y:-154.016,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p16",{x:0,y:0},{x:-53.551,y:-132.304,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p17",{x:0,y:0},{x:-29.931,y:-68.295,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p18",{x:0,y:0},{x:-38.15,y:-201.919,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p19",{x:0,y:0},{x:31.539,y:-132.621,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p20",{x:0,y:0},{x:18.415,y:-77.033,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p21",{x:0,y:0},{x:19.265,y:-237.85,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p22",{x:0,y:0},{x:-47.243,y:-76.066,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p23",{x:0,y:0},{x:31.682,y:-159.388,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p24",{x:0,y:0},{x:-15.797,y:-211.219,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p25",{x:0,y:0},{x:14.374,y:-76.905,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p26",{x:0,y:0},{x:34.021,y:-182.439,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p27",{x:0,y:0},{x:24.86,y:-202.556,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p28",{x:0,y:0},{x:-42.963,y:-130.595,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-p29",{x:0,y:0},{x:52.902,y:-130.881,duration:3,ease:"none"},0);
+tl.fromTo("#virada_trinta-luz",{opacity:1},{opacity:0,duration:.5,ease:"power2.out"},0);
+tl.fromTo("#virada_trinta-l0 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.06,ease:"power3.out"},0.1);
+
+tl.fromTo("#virada_trinta-g0,#virada_trinta-g1,#virada_trinta-g2,#virada_trinta-g3,#virada_trinta-g4,#virada_trinta-g5",{y:90,opacity:0,filter:"blur(18px)",scale:1.2},{y:0,opacity:1,filter:"blur(0px)",scale:1,duration:.7,stagger:.05,ease:"expo.out"},1.27);
+tl.fromTo("#virada_trinta-brilho",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.1,ease:"power2.inOut"},1.74);
+tl.fromTo("#virada_trinta-halo",{opacity:0,scale:.6},{opacity:1,scale:1,duration:1,ease:"expo.out"},1.39);
+tl.fromTo("#virada_trinta-linha",{scaleX:0},{scaleX:1,duration:.9,ease:"expo.out"},1.39);
+tl.fromTo("#virada_trinta-anel",{scale:.4,opacity:0},{scale:1.25,opacity:0,duration:1.6,ease:"expo.out",keyframes:{opacity:[0,.9,0]}},1.39);
+tl.fromTo("#virada_trinta-sub",{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.9,ease:"expo.out"},1.69);
+tl.to("#virada_trinta-l0",{opacity:.0,duration:.3},1.89);
+tl.to("#virada_trinta-logo,#virada_trinta-brilho,#virada_trinta-linha,#virada_trinta-sub,#virada_trinta-halo",{scale:.86,opacity:0,filter:"blur(12px)",duration:.4,ease:"power3.in"},2.6);
+
+tl.set({}, {}, 3);
+window.__timelines["virada_trinta"] = tl;
+})();
+</script>
+</template>

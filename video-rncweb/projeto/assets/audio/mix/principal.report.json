@@ -1,0 +1,27 @@
+{
+  "out": "/tmp/claude-0/s/049456375140/scratchpad/producao/rncweb-reels/assets/audio/mix/principal.wav",
+  "duration": 45.0,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -1.12,
+  "lra": 3.0,
+  "normalization": "linear",
+  "master_gain_db": 1.43,
+  "stems_lufs": {
+    "vo": -15.0,
+    "product": null,
+    "sfx": -28.5,
+    "music": -25.7
+  },
+  "vo_source_lufs": -15.0,
+  "average_duck_under_speech_db": -6.9,
+  "limiter_max_reduction_db": 1.35,
+  "key": "D minor",
+  "sfx_audibility": {
+    "event_cues": 22,
+    "texture_cues": 18,
+    "event_median_db": -10.4,
+    "quiet_events": [],
+    "passed": true
+  },
+  "warnings": []
+}

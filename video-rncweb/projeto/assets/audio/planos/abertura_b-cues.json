@@ -1,0 +1,356 @@
+{
+ "duration": 45,
+ "key": "D minor",
+ "name": "RNCWEB abertura_b",
+ "music": {
+  "file": "/tmp/claude-0/s/049456375140/scratchpad/producao/rncweb-reels/assets/audio/trilha/abertura_b.wav",
+  "at": 0,
+  "gainDb": 0.5
+ },
+ "vo": [
+  {
+   "id": "gancho_b",
+   "file": "assets/audio/voz/gancho_b.wav",
+   "at": 0.05
+  },
+  {
+   "id": "problema",
+   "file": "assets/audio/voz/problema.wav",
+   "at": 4.6
+  },
+  {
+   "id": "virada",
+   "file": "assets/audio/voz/virada.wav",
+   "at": 11.3
+  },
+  {
+   "id": "demo",
+   "file": "assets/audio/voz/demo.wav",
+   "at": 14.1
+  },
+  {
+   "id": "dif1",
+   "file": "assets/audio/voz/dif1.wav",
+   "at": 23.65
+  },
+  {
+   "id": "dif2",
+   "file": "assets/audio/voz/dif2.wav",
+   "at": 27.033
+  },
+  {
+   "id": "oferta",
+   "file": "assets/audio/voz/oferta.wav",
+   "at": 31.15
+  },
+  {
+   "id": "cta",
+   "file": "assets/audio/voz/cta.wav",
+   "at": 35.65
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "key",
+   "at": 0.05,
+   "gain": 0.18,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.14,
+   "gain": 0.18,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.23,
+   "gain": 0.18,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.32,
+   "gain": 0.18,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.41,
+   "gain": 0.18,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.5,
+   "gain": 0.18,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.59,
+   "gain": 0.18,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.68,
+   "gain": 0.18,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.77,
+   "gain": 0.18,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.86,
+   "gain": 0.18,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "stamp",
+   "at": 2.405,
+   "gain": 0.5
+  },
+  {
+   "kind": "key",
+   "at": 4.9,
+   "gain": 0.16,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 4.97,
+   "gain": 0.16,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.04,
+   "gain": 0.16,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.11,
+   "gain": 0.16,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.18,
+   "gain": 0.16,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.25,
+   "gain": 0.16,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.32,
+   "gain": 0.16,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.39,
+   "gain": 0.16,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.46,
+   "gain": 0.16,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.53,
+   "gain": 0.16,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.6,
+   "gain": 0.16,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.67,
+   "gain": 0.16,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.74,
+   "gain": 0.16,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 5.81,
+   "gain": 0.16,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "flip",
+   "at": 6.847,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 10,
+   "gain": 0.5,
+   "note": 12
+  },
+  {
+   "kind": "reverse-swoosh",
+   "at": 11,
+   "gain": 0.55,
+   "length": 0.9
+  },
+  {
+   "kind": "shimmer",
+   "at": 12.69,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.4
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 15.25,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 16.5,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 17.75,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-cinematic.mp3",
+   "at": 14.15,
+   "gain": 0.3
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 19.05,
+   "gain": 0.3
+  },
+  {
+   "file": "assets/audio/sfx/notification.mp3",
+   "at": 20.96,
+   "gain": 0.45
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-cinematic.mp3",
+   "at": 26.883,
+   "gain": 0.45
+  },
+  {
+   "kind": "shimmer",
+   "at": 29.453,
+   "gain": 0.3,
+   "note": 7,
+   "length": 1.2
+  },
+  {
+   "kind": "thump",
+   "at": 31.35,
+   "gain": 0.45
+  },
+  {
+   "kind": "thump",
+   "at": 33.39,
+   "gain": 0.45,
+   "variant": 1
+  },
+  {
+   "kind": "key",
+   "at": 38.23,
+   "gain": 0.3,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 38.35,
+   "gain": 0.3,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 38.47,
+   "gain": 0.3,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 38.59,
+   "gain": 0.3,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "blip",
+   "at": 38.88,
+   "gain": 0.35,
+   "note": 12
+  },
+  {
+   "kind": "stamp",
+   "at": 39.31,
+   "gain": 0.7
+  },
+  {
+   "kind": "reverse-swoosh",
+   "at": 42.063,
+   "gain": 0.4,
+   "length": 0.7
+  },
+  {
+   "kind": "shimmer",
+   "at": 42.263,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.6
+  }
+ ]
+}

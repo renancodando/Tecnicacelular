@@ -1,0 +1,192 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#problema_principal-l1 { top: 316px; }
+#problema_principal-l2 { top: 372px; font-size: 76px; line-height: 1.1; }
+#problema_principal-l3 { top: 330px; font-size: 92px; line-height: 1; opacity: 0; }
+#problema_principal-l4 { top: 432px; font-size: 176px; line-height: 1; opacity: 0; }
+#problema_principal-busca { left: 100px; top: 690px; width: 880px; height: 112px; border-radius: 56px; background: rgba(251,238,226,.96); display: flex; align-items: center; padding: 0 38px; gap: 24px; color: #1d1b19; font: 400 38px "Sans"; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+#problema_principal-lupa { width: 38px; height: 38px; border: 5px solid #9b6c43; border-radius: 50%; position: relative; flex: none; }
+#problema_principal-lupa:after { content: ""; position: absolute; width: 5px; height: 17px; background: #9b6c43; right: -9px; bottom: -13px; transform: rotate(-45deg); border-radius: 3px; }
+#problema_principal-txt { position: relative; flex: 1; height: 50px; }
+#problema_principal-txt > div { position: absolute; left: 0; top: 0; white-space: nowrap; }
+#problema_principal-txt span { opacity: 0; }
+#problema_principal-res { left: 100px; top: 838px; width: 880px; perspective: 1400px; }
+.problema_principal-r { height: 112px; margin-bottom: 20px; border-radius: 24px; background: rgba(28,22,18,.82); border: 1px solid rgba(217,160,106,.22); display: flex; align-items: center; gap: 24px; padding: 0 28px; transform-origin: 50% 0; }
+.problema_principal-r b { width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, rgba(217,160,106,.35), rgba(217,160,106,.1)); display: block; flex: none; }
+.problema_principal-r u { height: 18px; border-radius: 9px; background: rgba(244,233,221,.22); display: block; }
+.problema_principal-r em { display: flex; gap: 6px; margin-top: 14px; }
+.problema_principal-r em i { width: 16px; height: 16px; border-radius: 3px; background: rgba(243,201,149,.65); display: block; transform: rotate(45deg) scale(.75); }
+#problema_principal-toque { left: 700px; top: 1000px; width: 120px; height: 120px; border-radius: 50%; border: 4px solid #f3c995; opacity: 0; }
+#problema_principal-luz { background: radial-gradient(60% 40% at 50% 62%, rgba(255,224,179,.95), rgba(255,224,179,0)); opacity: 0; }
+</style>
+<div id="root" data-composition-id="problema_principal" data-width="1080" data-height="1920" data-duration="6.5">
+<div class="full fundo"></div>
+<div class="feixe" id="problema_principal-f1" style="left:120px;top:-400px;transform:rotate(18deg)"></div>
+<div class="feixe" id="problema_principal-f2" style="left:640px;top:-500px;transform:rotate(-14deg);opacity:.7"></div>
+<div class="poeira" id="problema_principal-p0" style="left:359.69px;top:425.602px;width:6.618px;height:6.618px;opacity:0.149;box-shadow:0 0 13.236px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p1" style="left:1051.771px;top:1194.312px;width:2.387px;height:2.387px;opacity:0.362;box-shadow:0 0 4.774px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p2" style="left:945.945px;top:1015.236px;width:5.662px;height:5.662px;opacity:0.38;box-shadow:0 0 11.325px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p3" style="left:1005.181px;top:1880.717px;width:5.68px;height:5.68px;opacity:0.285;box-shadow:0 0 11.359px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p4" style="left:812.385px;top:1012.939px;width:3.347px;height:3.347px;opacity:0.24;box-shadow:0 0 6.693px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p5" style="left:583.222px;top:1466.53px;width:4.427px;height:4.427px;opacity:0.153;box-shadow:0 0 8.855px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p6" style="left:590.958px;top:116.251px;width:3.649px;height:3.649px;opacity:0.338;box-shadow:0 0 7.298px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p7" style="left:1029.885px;top:1636.943px;width:2.734px;height:2.734px;opacity:0.442;box-shadow:0 0 5.468px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p8" style="left:538.555px;top:129.629px;width:5.293px;height:5.293px;opacity:0.388;box-shadow:0 0 10.587px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p9" style="left:977.457px;top:1321.243px;width:4.408px;height:4.408px;opacity:0.314;box-shadow:0 0 8.817px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p10" style="left:390.749px;top:892.172px;width:5.837px;height:5.837px;opacity:0.365;box-shadow:0 0 11.674px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p11" style="left:850.602px;top:1639.413px;width:4.524px;height:4.524px;opacity:0.145;box-shadow:0 0 9.047px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p12" style="left:662.779px;top:539.266px;width:6.893px;height:6.893px;opacity:0.368;box-shadow:0 0 13.787px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p13" style="left:834.983px;top:347.95px;width:6.776px;height:6.776px;opacity:0.465;box-shadow:0 0 13.551px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p14" style="left:494.574px;top:233.152px;width:6.664px;height:6.664px;opacity:0.149;box-shadow:0 0 13.329px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p15" style="left:126.384px;top:1730.544px;width:5.349px;height:5.349px;opacity:0.448;box-shadow:0 0 10.698px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p16" style="left:723.714px;top:1747.347px;width:3.913px;height:3.913px;opacity:0.207;box-shadow:0 0 7.827px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p17" style="left:932.638px;top:1798.297px;width:5.031px;height:5.031px;opacity:0.369;box-shadow:0 0 10.063px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p18" style="left:162.728px;top:540.934px;width:6.237px;height:6.237px;opacity:0.378;box-shadow:0 0 12.473px rgba(255,214,160,.6)"></div><div class="poeira" id="problema_principal-p19" style="left:32.827px;top:1465.854px;width:6.586px;height:6.586px;opacity:0.262;box-shadow:0 0 13.173px rgba(255,214,160,.6)"></div>
+<div class="bloco rotulo" id="problema_principal-l1"><span class="pal ">Hoje,</span> <span class="pal ">quando</span> <span class="pal ">alguém</span> <span class="pal ">precisa</span></div>
+<div class="bloco serifa" id="problema_principal-l2"><span class="pal ">de</span> <span class="pal ">um</span> <span class="pal ">produto</span> <span class="pal ">ou</span> <span class="pal ">serviço…</span></div>
+<div class="bloco serifa" id="problema_principal-l3"><span class="pal ">a</span> <span class="pal ">primeira</span> <span class="pal ">coisa</span> <span class="pal ">é</span></div>
+<div class="bloco italico ouro" id="problema_principal-l4"><span class="pal ">pesquisar.</span></div>
+<div class="obj" id="problema_principal-busca"><div id="problema_principal-lupa"></div><div id="problema_principal-txt"><div id="problema_principal-q0"><span id="problema_principal-q0c0">a</span><span id="problema_principal-q0c1">s</span><span id="problema_principal-q0c2">s</span><span id="problema_principal-q0c3">i</span><span id="problema_principal-q0c4">s</span><span id="problema_principal-q0c5">t</span><span id="problema_principal-q0c6">ê</span><span id="problema_principal-q0c7">n</span><span id="problema_principal-q0c8">c</span><span id="problema_principal-q0c9">i</span><span id="problema_principal-q0c10">a</span><span id="problema_principal-q0c11">&nbsp;</span><span id="problema_principal-q0c12">t</span><span id="problema_principal-q0c13">é</span><span id="problema_principal-q0c14">c</span><span id="problema_principal-q0c15">n</span><span id="problema_principal-q0c16">i</span><span id="problema_principal-q0c17">c</span><span id="problema_principal-q0c18">a</span><span id="problema_principal-q0c19">&nbsp;</span><span id="problema_principal-q0c20">p</span><span id="problema_principal-q0c21">e</span><span id="problema_principal-q0c22">r</span><span id="problema_principal-q0c23">t</span><span id="problema_principal-q0c24">o</span><span id="problema_principal-q0c25">&nbsp;</span><span id="problema_principal-q0c26">d</span><span id="problema_principal-q0c27">e</span><span id="problema_principal-q0c28">&nbsp;</span><span id="problema_principal-q0c29">m</span><span id="problema_principal-q0c30">i</span><span id="problema_principal-q0c31">m</span></div><div id="problema_principal-q1"><span id="problema_principal-q1c0">c</span><span id="problema_principal-q1c1">l</span><span id="problema_principal-q1c2">í</span><span id="problema_principal-q1c3">n</span><span id="problema_principal-q1c4">i</span><span id="problema_principal-q1c5">c</span><span id="problema_principal-q1c6">a</span><span id="problema_principal-q1c7">&nbsp;</span><span id="problema_principal-q1c8">d</span><span id="problema_principal-q1c9">e</span><span id="problema_principal-q1c10">&nbsp;</span><span id="problema_principal-q1c11">e</span><span id="problema_principal-q1c12">s</span><span id="problema_principal-q1c13">t</span><span id="problema_principal-q1c14">é</span><span id="problema_principal-q1c15">t</span><span id="problema_principal-q1c16">i</span><span id="problema_principal-q1c17">c</span><span id="problema_principal-q1c18">a</span></div><div id="problema_principal-q2"><span id="problema_principal-q2c0">r</span><span id="problema_principal-q2c1">e</span><span id="problema_principal-q2c2">s</span><span id="problema_principal-q2c3">t</span><span id="problema_principal-q2c4">a</span><span id="problema_principal-q2c5">u</span><span id="problema_principal-q2c6">r</span><span id="problema_principal-q2c7">a</span><span id="problema_principal-q2c8">n</span><span id="problema_principal-q2c9">t</span><span id="problema_principal-q2c10">e</span><span id="problema_principal-q2c11">&nbsp;</span><span id="problema_principal-q2c12">a</span><span id="problema_principal-q2c13">b</span><span id="problema_principal-q2c14">e</span><span id="problema_principal-q2c15">r</span><span id="problema_principal-q2c16">t</span><span id="problema_principal-q2c17">o</span><span id="problema_principal-q2c18">&nbsp;</span><span id="problema_principal-q2c19">a</span><span id="problema_principal-q2c20">g</span><span id="problema_principal-q2c21">o</span><span id="problema_principal-q2c22">r</span><span id="problema_principal-q2c23">a</span></div></div></div>
+<div class="obj" id="problema_principal-res"><div class="problema_principal-r" id="problema_principal-r0"><b></b><div style="flex:1"><u style="width:64%"></u><em><i></i><i></i><i></i><i></i><i style="opacity:.35"></i></em></div></div><div class="problema_principal-r" id="problema_principal-r1"><b></b><div style="flex:1"><u style="width:50%"></u><em><i></i><i></i><i></i><i></i><i style="opacity:.35"></i></em></div></div><div class="problema_principal-r" id="problema_principal-r2"><b></b><div style="flex:1"><u style="width:72%"></u><em><i></i><i></i><i></i><i></i><i style="opacity:.35"></i></em></div></div></div>
+<div class="obj" id="problema_principal-toque"></div>
+<div class="full" id="problema_principal-luz"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#problema_principal-f1",{x:-60,opacity:.5},{x:80,opacity:1,duration:6.5,ease:"sine.inOut"},0);
+tl.fromTo("#problema_principal-f2",{x:40,opacity:.35},{x:-90,opacity:.8,duration:6.5,ease:"sine.inOut"},0);
+tl.fromTo("#problema_principal-p0",{x:0,y:0},{x:-31.92,y:-161.699,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p1",{x:0,y:0},{x:32.178,y:-133.83,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p2",{x:0,y:0},{x:-9.39,y:-158.09,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p3",{x:0,y:0},{x:-18.246,y:-217.618,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p4",{x:0,y:0},{x:-5.297,y:-62.175,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p5",{x:0,y:0},{x:36.873,y:-140.843,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p6",{x:0,y:0},{x:-26.604,y:-171.365,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p7",{x:0,y:0},{x:-17.997,y:-97.236,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p8",{x:0,y:0},{x:54.784,y:-60.825,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p9",{x:0,y:0},{x:57.952,y:-117.824,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p10",{x:0,y:0},{x:-59.351,y:-107.917,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p11",{x:0,y:0},{x:-4.739,y:-187.55,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p12",{x:0,y:0},{x:32.387,y:-121.563,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p13",{x:0,y:0},{x:-13.934,y:-255.862,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p14",{x:0,y:0},{x:-58.863,y:-82.787,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p15",{x:0,y:0},{x:21.893,y:-130.12,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p16",{x:0,y:0},{x:15.702,y:-205.999,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p17",{x:0,y:0},{x:-46.859,y:-192.505,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p18",{x:0,y:0},{x:-14.9,y:-259.892,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-p19",{x:0,y:0},{x:48.096,y:-161.878,duration:6.5,ease:"none"},0);
+tl.fromTo("#problema_principal-l1 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.05,ease:"power3.out"},0.05);
+tl.fromTo("#problema_principal-l2 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.06,ease:"power3.out"},0.3);
+tl.fromTo("#problema_principal-busca",{opacity:0,y:50,scale:.94},{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"},0.15);
+tl.set("#problema_principal-q0c0",{opacity:1},0.35);
+tl.set("#problema_principal-q0c1",{opacity:1},0.382);
+tl.set("#problema_principal-q0c2",{opacity:1},0.415);
+tl.set("#problema_principal-q0c3",{opacity:1},0.447);
+tl.set("#problema_principal-q0c4",{opacity:1},0.479);
+tl.set("#problema_principal-q0c5",{opacity:1},0.512);
+tl.set("#problema_principal-q0c6",{opacity:1},0.544);
+tl.set("#problema_principal-q0c7",{opacity:1},0.576);
+tl.set("#problema_principal-q0c8",{opacity:1},0.609);
+tl.set("#problema_principal-q0c9",{opacity:1},0.641);
+tl.set("#problema_principal-q0c10",{opacity:1},0.673);
+tl.set("#problema_principal-q0c11",{opacity:1},0.705);
+tl.set("#problema_principal-q0c12",{opacity:1},0.738);
+tl.set("#problema_principal-q0c13",{opacity:1},0.77);
+tl.set("#problema_principal-q0c14",{opacity:1},0.802);
+tl.set("#problema_principal-q0c15",{opacity:1},0.835);
+tl.set("#problema_principal-q0c16",{opacity:1},0.867);
+tl.set("#problema_principal-q0c17",{opacity:1},0.899);
+tl.set("#problema_principal-q0c18",{opacity:1},0.932);
+tl.set("#problema_principal-q0c19",{opacity:1},0.964);
+tl.set("#problema_principal-q0c20",{opacity:1},0.996);
+tl.set("#problema_principal-q0c21",{opacity:1},1.029);
+tl.set("#problema_principal-q0c22",{opacity:1},1.061);
+tl.set("#problema_principal-q0c23",{opacity:1},1.093);
+tl.set("#problema_principal-q0c24",{opacity:1},1.126);
+tl.set("#problema_principal-q0c25",{opacity:1},1.158);
+tl.set("#problema_principal-q0c26",{opacity:1},1.19);
+tl.set("#problema_principal-q0c27",{opacity:1},1.223);
+tl.set("#problema_principal-q0c28",{opacity:1},1.255);
+tl.set("#problema_principal-q0c29",{opacity:1},1.287);
+tl.set("#problema_principal-q0c30",{opacity:1},1.319);
+tl.set("#problema_principal-q0c31",{opacity:1},1.352);
+tl.to("#problema_principal-q0",{opacity:0,y:-24,duration:.18},1.894);
+tl.set("#problema_principal-q1c0",{opacity:1},2.074);
+tl.set("#problema_principal-q1c1",{opacity:1},2.101);
+tl.set("#problema_principal-q1c2",{opacity:1},2.128);
+tl.set("#problema_principal-q1c3",{opacity:1},2.155);
+tl.set("#problema_principal-q1c4",{opacity:1},2.182);
+tl.set("#problema_principal-q1c5",{opacity:1},2.21);
+tl.set("#problema_principal-q1c6",{opacity:1},2.237);
+tl.set("#problema_principal-q1c7",{opacity:1},2.264);
+tl.set("#problema_principal-q1c8",{opacity:1},2.291);
+tl.set("#problema_principal-q1c9",{opacity:1},2.318);
+tl.set("#problema_principal-q1c10",{opacity:1},2.346);
+tl.set("#problema_principal-q1c11",{opacity:1},2.373);
+tl.set("#problema_principal-q1c12",{opacity:1},2.4);
+tl.set("#problema_principal-q1c13",{opacity:1},2.427);
+tl.set("#problema_principal-q1c14",{opacity:1},2.454);
+tl.set("#problema_principal-q1c15",{opacity:1},2.482);
+tl.set("#problema_principal-q1c16",{opacity:1},2.509);
+tl.set("#problema_principal-q1c17",{opacity:1},2.536);
+tl.set("#problema_principal-q1c18",{opacity:1},2.563);
+tl.to("#problema_principal-q1",{opacity:0,y:-24,duration:.18},2.755);
+tl.set("#problema_principal-q2c0",{opacity:1},2.935);
+tl.set("#problema_principal-q2c1",{opacity:1},2.957);
+tl.set("#problema_principal-q2c2",{opacity:1},2.978);
+tl.set("#problema_principal-q2c3",{opacity:1},3);
+tl.set("#problema_principal-q2c4",{opacity:1},3.021);
+tl.set("#problema_principal-q2c5",{opacity:1},3.043);
+tl.set("#problema_principal-q2c6",{opacity:1},3.065);
+tl.set("#problema_principal-q2c7",{opacity:1},3.086);
+tl.set("#problema_principal-q2c8",{opacity:1},3.108);
+tl.set("#problema_principal-q2c9",{opacity:1},3.129);
+tl.set("#problema_principal-q2c10",{opacity:1},3.151);
+tl.set("#problema_principal-q2c11",{opacity:1},3.172);
+tl.set("#problema_principal-q2c12",{opacity:1},3.194);
+tl.set("#problema_principal-q2c13",{opacity:1},3.215);
+tl.set("#problema_principal-q2c14",{opacity:1},3.237);
+tl.set("#problema_principal-q2c15",{opacity:1},3.258);
+tl.set("#problema_principal-q2c16",{opacity:1},3.28);
+tl.set("#problema_principal-q2c17",{opacity:1},3.301);
+tl.set("#problema_principal-q2c18",{opacity:1},3.323);
+tl.set("#problema_principal-q2c19",{opacity:1},3.345);
+tl.set("#problema_principal-q2c20",{opacity:1},3.366);
+tl.set("#problema_principal-q2c21",{opacity:1},3.388);
+tl.set("#problema_principal-q2c22",{opacity:1},3.409);
+tl.set("#problema_principal-q2c23",{opacity:1},3.431);
+tl.fromTo(".problema_principal-r",{opacity:0,y:70,rotationX:-60},{opacity:1,y:0,rotationX:0,duration:.7,stagger:.13,ease:"power3.out"},2.347);
+tl.to("#problema_principal-l1,#problema_principal-l2",{opacity:0,y:-30,filter:"blur(10px)",duration:.3},2.747);
+tl.set("#problema_principal-l3,#problema_principal-l4",{opacity:1},2.847);
+tl.fromTo("#problema_principal-l3 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.55,stagger:0.05,ease:"power3.out"},2.847);
+tl.fromTo("#problema_principal-l4 .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.7,stagger:0.1,ease:"power3.out"},3.197);
+
+tl.to("#problema_principal-r1",{borderColor:"#d9a06a",boxShadow:"0 0 50px rgba(217,160,106,.5)",scale:1.03,duration:.35},5.35);
+tl.fromTo("#problema_principal-toque",{opacity:.9,scale:.3},{opacity:0,scale:1.6,duration:.6,ease:"power2.out",immediateRender:false},5.5);
+tl.to("#problema_principal-r1",{scale:9,y:-120,opacity:.0,duration:.55,ease:"expo.in"},5.9);
+tl.fromTo("#problema_principal-luz",{opacity:0},{opacity:1,duration:.5,ease:"power2.in",immediateRender:false},6);
+
+tl.set({}, {}, 6.5);
+window.__timelines["problema_principal"] = tl;
+})();
+</script>
+</template>

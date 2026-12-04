@@ -1,0 +1,106 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: transparent; }
+#legendas_quinze-faixa { position: absolute; left: 0; top: 1060px; width: 1080px; height: 240px; background: linear-gradient(rgba(6,5,4,0), rgba(6,5,4,.55) 40%, rgba(6,5,4,.55) 70%, rgba(6,5,4,0)); }
+.legendas_quinze-g { position: absolute; left: 190px; width: 700px; top: 1112px; text-align: center; font: 700 54px/1.18 "Sans"; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.8); opacity: 0; }
+.legendas_quinze-g span { display: inline-block; margin: 0 .07em; }
+</style>
+<div id="root" data-composition-id="legendas_quinze" data-width="1080" data-height="1920" data-duration="15">
+<div id="legendas_quinze-faixa"></div><div class="legendas_quinze-g" id="legendas_quinze-g0"><span id="legendas_quinze-g0-0">Sua</span> <span id="legendas_quinze-g0-1">empresa</span> <span id="legendas_quinze-g0-2">pode</span> <span id="legendas_quinze-g0-3">estar</span></div><div class="legendas_quinze-g" id="legendas_quinze-g1"><span id="legendas_quinze-g1-0">perdendo</span> <span id="legendas_quinze-g1-1">clientes,</span></div><div class="legendas_quinze-g" id="legendas_quinze-g2"><span id="legendas_quinze-g2-0">antes</span> <span id="legendas_quinze-g2-1">mesmo</span> <span id="legendas_quinze-g2-2">de</span> <span id="legendas_quinze-g2-3">receber</span></div><div class="legendas_quinze-g" id="legendas_quinze-g3"><span id="legendas_quinze-g3-0">uma</span> <span id="legendas_quinze-g3-1">mensagem.</span></div><div class="legendas_quinze-g" id="legendas_quinze-g4"><span id="legendas_quinze-g4-0">E</span> <span id="legendas_quinze-g4-1">é</span> <span id="legendas_quinze-g4-2">aqui</span> <span id="legendas_quinze-g4-3">que</span> <span id="legendas_quinze-g4-4">entra</span></div><div class="legendas_quinze-g" id="legendas_quinze-g5"><span id="legendas_quinze-g5-0">a</span> <span id="legendas_quinze-g5-1">RNCWEB.</span></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#legendas_quinze-faixa",{opacity:1},{opacity:1,duration:.01},0);
+tl.fromTo("#legendas_quinze-g0",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},0.06);
+tl.to("#legendas_quinze-g0",{opacity:0,duration:.08},1.1);
+tl.fromTo("#legendas_quinze-g0-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},0.1);
+tl.to("#legendas_quinze-g0-0",{color:"#ffffff",y:0,duration:.12},0.44);
+tl.fromTo("#legendas_quinze-g0-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},0.44);
+tl.to("#legendas_quinze-g0-1",{color:"#ffffff",y:0,duration:.12},0.64);
+tl.fromTo("#legendas_quinze-g0-2",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},0.64);
+tl.to("#legendas_quinze-g0-2",{color:"#ffffff",y:0,duration:.12},0.94);
+tl.fromTo("#legendas_quinze-g0-3",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},0.94);
+tl.to("#legendas_quinze-g0-3",{color:"#ffffff",y:0,duration:.12},1.2);
+tl.fromTo("#legendas_quinze-g1",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},1.16);
+tl.to("#legendas_quinze-g1",{opacity:0,duration:.08},2.2);
+tl.fromTo("#legendas_quinze-g1-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},1.2);
+tl.to("#legendas_quinze-g1-0",{color:"#ffffff",y:0,duration:.12},1.6);
+tl.fromTo("#legendas_quinze-g1-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},1.6);
+tl.to("#legendas_quinze-g1-1",{color:"#ffffff",y:0,duration:.12},2.24);
+tl.fromTo("#legendas_quinze-g2",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},2.26);
+tl.to("#legendas_quinze-g2",{opacity:0,duration:.08},3.1);
+tl.fromTo("#legendas_quinze-g2-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},2.3);
+tl.to("#legendas_quinze-g2-0",{color:"#ffffff",y:0,duration:.12},2.48);
+tl.fromTo("#legendas_quinze-g2-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},2.48);
+tl.to("#legendas_quinze-g2-1",{color:"#ffffff",y:0,duration:.12},2.76);
+tl.fromTo("#legendas_quinze-g2-2",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},2.76);
+tl.to("#legendas_quinze-g2-2",{color:"#ffffff",y:0,duration:.12},2.88);
+tl.fromTo("#legendas_quinze-g2-3",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},2.88);
+tl.to("#legendas_quinze-g2-3",{color:"#ffffff",y:0,duration:.12},3.2);
+tl.fromTo("#legendas_quinze-g3",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},3.16);
+tl.to("#legendas_quinze-g3",{opacity:0,duration:.08},3.98);
+tl.fromTo("#legendas_quinze-g3-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},3.2);
+tl.to("#legendas_quinze-g3-0",{color:"#ffffff",y:0,duration:.12},3.38);
+tl.fromTo("#legendas_quinze-g3-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},3.38);
+tl.to("#legendas_quinze-g3-1",{color:"#ffffff",y:0,duration:.12},3.86);
+tl.fromTo("#legendas_quinze-g4",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},4.61);
+tl.to("#legendas_quinze-g4",{opacity:0,duration:.08},5.57);
+tl.fromTo("#legendas_quinze-g4-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},4.65);
+tl.to("#legendas_quinze-g4-0",{color:"#ffffff",y:0,duration:.12},4.81);
+tl.fromTo("#legendas_quinze-g4-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},4.81);
+tl.to("#legendas_quinze-g4-1",{color:"#ffffff",y:0,duration:.12},4.95);
+tl.fromTo("#legendas_quinze-g4-2",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},4.95);
+tl.to("#legendas_quinze-g4-2",{color:"#ffffff",y:0,duration:.12},5.25);
+tl.fromTo("#legendas_quinze-g4-3",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},5.25);
+tl.to("#legendas_quinze-g4-3",{color:"#ffffff",y:0,duration:.12},5.43);
+tl.fromTo("#legendas_quinze-g4-4",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},5.43);
+tl.to("#legendas_quinze-g4-4",{color:"#ffffff",y:0,duration:.12},5.67);
+tl.fromTo("#legendas_quinze-g5",{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.14,ease:"power2.out"},5.63);
+tl.to("#legendas_quinze-g5",{opacity:0,duration:.08},6.63);
+tl.fromTo("#legendas_quinze-g5-0",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},5.67);
+tl.to("#legendas_quinze-g5-0",{color:"#ffffff",y:0,duration:.12},5.79);
+tl.fromTo("#legendas_quinze-g5-1",{color:"#ffffff",y:0},{color:"#f3c995",y:-4,duration:.08},5.79);
+tl.to("#legendas_quinze-g5-1",{color:"#ffffff",y:0,duration:.12},6.51);
+
+tl.set({}, {}, 15);
+window.__timelines["legendas_quinze"] = tl;
+})();
+</script>
+</template>

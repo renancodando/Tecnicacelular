@@ -1,0 +1,38 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4.5,
+  "cena": "ganchoa_principal"
+ },
+ {
+  "tipo": "revelacao",
+  "inicio": 4.5,
+  "fim": 7.5,
+  "cena": "virada_trinta"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 7.5,
+  "fim": 12.5,
+  "cena": "demo_principal"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 12.5,
+  "fim": 17,
+  "cena": "servicos_principal"
+ },
+ {
+  "tipo": "subida",
+  "inicio": 17,
+  "fim": 21.5,
+  "cena": "oferta_principal"
+ },
+ {
+  "tipo": "final",
+  "inicio": 21.5,
+  "fim": 30,
+  "cena": "cta_trinta"
+ }
+]

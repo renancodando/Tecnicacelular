@@ -1,0 +1,50 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4.5,
+  "cena": "ganchoa_principal"
+ },
+ {
+  "tipo": "tensao",
+  "inicio": 4.5,
+  "fim": 11,
+  "cena": "problema_principal"
+ },
+ {
+  "tipo": "revelacao",
+  "inicio": 11,
+  "fim": 14,
+  "cena": "virada_principal"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 14,
+  "fim": 19,
+  "cena": "demo_principal"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 19,
+  "fim": 23.5,
+  "cena": "servicos_principal"
+ },
+ {
+  "tipo": "respiro",
+  "inicio": 23.5,
+  "fim": 31,
+  "cena": "diferencial_principal"
+ },
+ {
+  "tipo": "subida",
+  "inicio": 31,
+  "fim": 35.5,
+  "cena": "oferta_principal"
+ },
+ {
+  "tipo": "final",
+  "inicio": 35.5,
+  "fim": 45,
+  "cena": "cta_principal"
+ }
+]

@@ -1,0 +1,121 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#ganchoa_principal-l1 { top: 318px; }
+#ganchoa_principal-l2 { top: 376px; font-size: 168px; line-height: 1; }
+#ganchoa_principal-l3 { top: 548px; font-size: 150px; line-height: 1; }
+#ganchoa_principal-cel { left: 330px; top: 800px; }
+#ganchoa_principal-aura { left: 140px; top: 640px; width: 800px; height: 900px; background: radial-gradient(closest-side, rgba(217,160,106,.32), rgba(217,160,106,0)); }
+#ganchoa_principal-chat { position: absolute; inset: 0; background: linear-gradient(#17120d, #0d0b09 60%); }
+#ganchoa_principal-topo { position: absolute; left: 0; right: 0; top: 0; height: 150px; padding: 76px 28px 0; display: flex; gap: 16px; align-items: center; border-bottom: 1px solid rgba(217,160,106,.18); }
+#ganchoa_principal-av { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, #3b2c1f, #8a6240); }
+#ganchoa_principal-nome { font: 600 30px "Sans"; color: #fbeee2; }
+#ganchoa_principal-status { font: 400 28px "Sans"; color: #d9a06a; margin-top: 4px; position: relative; height: 34px; }
+#ganchoa_principal-status span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+#ganchoa_principal-bolha { position: absolute; left: 28px; top: 190px; width: 130px; height: 64px; border-radius: 32px 32px 32px 8px; background: #2a2018; display: flex; gap: 10px; align-items: center; justify-content: center; }
+#ganchoa_principal-bolha i { width: 14px; height: 14px; border-radius: 50%; background: #f3c995; display: block; }
+#ganchoa_principal-vazio { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font: 400 28px "Sans"; color: rgba(244,233,221,.66); letter-spacing: .12em; text-transform: uppercase; }
+#ganchoa_principal-mascara { background: linear-gradient(rgba(11,10,9,0) 1300px, rgba(11,10,9,.96) 1500px); }
+#ganchoa_principal-x { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+</style>
+<div id="root" data-composition-id="ganchoa_principal" data-width="1080" data-height="1920" data-duration="4.5">
+<div class="full fundo"></div>
+<div class="feixe" id="ganchoa_principal-f1" style="left:120px;top:-400px;transform:rotate(18deg)"></div>
+<div class="feixe" id="ganchoa_principal-f2" style="left:640px;top:-500px;transform:rotate(-14deg);opacity:.7"></div>
+<div class="poeira" id="ganchoa_principal-p0" style="left:41.755px;top:875.889px;width:5.601px;height:5.601px;opacity:0.146;box-shadow:0 0 11.202px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p1" style="left:174.745px;top:505.452px;width:4.434px;height:4.434px;opacity:0.313;box-shadow:0 0 8.867px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p2" style="left:514.866px;top:1523.966px;width:5.569px;height:5.569px;opacity:0.428;box-shadow:0 0 11.138px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p3" style="left:725.912px;top:1010.743px;width:3.434px;height:3.434px;opacity:0.411;box-shadow:0 0 6.867px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p4" style="left:335.229px;top:1798.698px;width:6.387px;height:6.387px;opacity:0.389;box-shadow:0 0 12.774px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p5" style="left:397.357px;top:1387.583px;width:2.772px;height:2.772px;opacity:0.121;box-shadow:0 0 5.543px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p6" style="left:651.209px;top:1309.564px;width:6.315px;height:6.315px;opacity:0.395;box-shadow:0 0 12.631px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p7" style="left:402.079px;top:1019.387px;width:2.355px;height:2.355px;opacity:0.413;box-shadow:0 0 4.709px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p8" style="left:616.552px;top:1490.076px;width:4.484px;height:4.484px;opacity:0.419;box-shadow:0 0 8.968px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p9" style="left:755.838px;top:895.285px;width:5.445px;height:5.445px;opacity:0.463;box-shadow:0 0 10.89px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p10" style="left:1028.824px;top:1469.126px;width:5.386px;height:5.386px;opacity:0.14;box-shadow:0 0 10.771px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p11" style="left:372.412px;top:1037.175px;width:6.328px;height:6.328px;opacity:0.221;box-shadow:0 0 12.655px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p12" style="left:422.395px;top:1451.92px;width:4.889px;height:4.889px;opacity:0.181;box-shadow:0 0 9.778px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p13" style="left:831.578px;top:117.336px;width:5.753px;height:5.753px;opacity:0.264;box-shadow:0 0 11.507px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p14" style="left:670.886px;top:1894.341px;width:5.87px;height:5.87px;opacity:0.467;box-shadow:0 0 11.739px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p15" style="left:1026.36px;top:1562.002px;width:6.433px;height:6.433px;opacity:0.231;box-shadow:0 0 12.865px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p16" style="left:646.775px;top:270.403px;width:3.955px;height:3.955px;opacity:0.341;box-shadow:0 0 7.91px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p17" style="left:53.037px;top:1628.574px;width:6.406px;height:6.406px;opacity:0.151;box-shadow:0 0 12.812px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p18" style="left:723.93px;top:198.13px;width:2.145px;height:2.145px;opacity:0.221;box-shadow:0 0 4.29px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p19" style="left:5.571px;top:303.312px;width:2.898px;height:2.898px;opacity:0.347;box-shadow:0 0 5.796px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p20" style="left:872.158px;top:240.954px;width:5.445px;height:5.445px;opacity:0.187;box-shadow:0 0 10.889px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p21" style="left:623.737px;top:1398.118px;width:5.378px;height:5.378px;opacity:0.231;box-shadow:0 0 10.755px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p22" style="left:210.524px;top:735.955px;width:6.823px;height:6.823px;opacity:0.294;box-shadow:0 0 13.647px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p23" style="left:724.756px;top:23.023px;width:3.39px;height:3.39px;opacity:0.282;box-shadow:0 0 6.78px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p24" style="left:398.683px;top:1899.557px;width:4.247px;height:4.247px;opacity:0.148;box-shadow:0 0 8.495px rgba(255,214,160,.6)"></div><div class="poeira" id="ganchoa_principal-p25" style="left:937.234px;top:1480.217px;width:2.633px;height:2.633px;opacity:0.414;box-shadow:0 0 5.267px rgba(255,214,160,.6)"></div>
+<div class="obj" id="ganchoa_principal-aura"></div>
+<div class="palco"><div class="obj" id="ganchoa_principal-cam" style="left:0;top:0;width:1080px;height:1920px">
+<div class="obj celular" id="ganchoa_principal-cel"><div class="tela"><div id="ganchoa_principal-chat"><div id="ganchoa_principal-topo"><div id="ganchoa_principal-av"></div><div><div id="ganchoa_principal-nome">Novo cliente</div><div id="ganchoa_principal-status"><span id="ganchoa_principal-st1">digitando…</span><span id="ganchoa_principal-st2" style="opacity:0">saiu da conversa</span></div></div></div>
+<div id="ganchoa_principal-bolha"><i id="ganchoa_principal-d1"></i><i id="ganchoa_principal-d2"></i><i id="ganchoa_principal-d3"></i></div><div id="ganchoa_principal-vazio">nenhuma mensagem</div></div><div class="ilha"></div></div><div class="reflexo"></div></div>
+</div></div>
+<div class="full" id="ganchoa_principal-mascara" data-layout-ignore></div>
+<div class="bloco rotulo" id="ganchoa_principal-l1"><span class="pal ">Sua</span> <span class="pal ">empresa</span> <span class="pal ">pode</span> <span class="pal ">estar</span></div>
+<div class="bloco italico ouro" id="ganchoa_principal-l2"><span class="pal ">perdendo</span></div>
+<div class="bloco serifa" id="ganchoa_principal-l3"><span class="pal ">clientes.</span></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#ganchoa_principal-f1",{x:-60,opacity:.5},{x:80,opacity:1,duration:4.5,ease:"sine.inOut"},0);
+tl.fromTo("#ganchoa_principal-f2",{x:40,opacity:.35},{x:-90,opacity:.8,duration:4.5,ease:"sine.inOut"},0);
+tl.fromTo("#ganchoa_principal-p0",{x:0,y:0},{x:31.561,y:-156.236,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p1",{x:0,y:0},{x:-36.61,y:-76.719,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p2",{x:0,y:0},{x:-21.165,y:-198.116,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p3",{x:0,y:0},{x:4.794,y:-62.321,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p4",{x:0,y:0},{x:-9.53,y:-202.937,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p5",{x:0,y:0},{x:-58.997,y:-155.662,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p6",{x:0,y:0},{x:10.123,y:-176.354,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p7",{x:0,y:0},{x:-10.442,y:-152.793,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p8",{x:0,y:0},{x:19.752,y:-134.458,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p9",{x:0,y:0},{x:45.69,y:-202.523,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p10",{x:0,y:0},{x:-52.062,y:-167.519,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p11",{x:0,y:0},{x:-4.405,y:-170.395,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p12",{x:0,y:0},{x:54.314,y:-188.615,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p13",{x:0,y:0},{x:-41.441,y:-198.142,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p14",{x:0,y:0},{x:57.637,y:-176.561,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p15",{x:0,y:0},{x:15.086,y:-248.79,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p16",{x:0,y:0},{x:5.68,y:-111.28,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p17",{x:0,y:0},{x:-9.074,y:-237.895,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p18",{x:0,y:0},{x:59.204,y:-164.674,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p19",{x:0,y:0},{x:15.621,y:-225.544,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p20",{x:0,y:0},{x:-44.654,y:-181.841,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p21",{x:0,y:0},{x:54.088,y:-78.867,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p22",{x:0,y:0},{x:-7.516,y:-170.287,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p23",{x:0,y:0},{x:33.519,y:-127.35,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p24",{x:0,y:0},{x:-47.636,y:-96.985,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-p25",{x:0,y:0},{x:-13.722,y:-72.894,duration:4.5,ease:"none"},0);
+tl.fromTo("#ganchoa_principal-l2,#ganchoa_principal-l3",{scale:1.07},{scale:1,duration:1.4,ease:"expo.out"},0);
+tl.fromTo("#ganchoa_principal-l1",{scale:1.12,opacity:.6},{scale:1,opacity:1,duration:1.2,ease:"expo.out"},0);
+tl.fromTo("#ganchoa_principal-cel",{rotationX:16,rotationY:-14,z:40,y:90,scale:1.12},{rotationX:8,rotationY:-4,z:110,y:20,scale:1.12,duration:4.5,ease:"power2.out"},0);
+tl.fromTo("#ganchoa_principal-aura",{opacity:.7,scale:.9},{opacity:1,scale:1.05,duration:2.359,ease:"sine.inOut"},0);
+tl.fromTo("#ganchoa_principal-vazio",{opacity:0},{opacity:0,duration:0.01},0);
+tl.fromTo("#ganchoa_principal-d1",{y:0,opacity:.35},{y:-10,opacity:1,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},0);
+tl.fromTo("#ganchoa_principal-d2",{y:0,opacity:.35},{y:-10,opacity:1,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},0.15);
+tl.fromTo("#ganchoa_principal-d3",{y:0,opacity:.35},{y:-10,opacity:1,duration:.3,yoyo:true,repeat:3,ease:"sine.inOut"},0.3);
+tl.to("#ganchoa_principal-bolha",{scale:.3,opacity:0,filter:"blur(8px)",duration:.45,ease:"power3.in"},1.959);
+tl.to("#ganchoa_principal-st1",{opacity:0,duration:.2},2.159);
+tl.to("#ganchoa_principal-st2",{opacity:1,duration:.3},2.258);
+tl.to("#ganchoa_principal-vazio",{opacity:1,duration:.5},2.459);
+tl.to("#ganchoa_principal-aura",{opacity:.25,duration:.8},2.359);
+tl.to("#ganchoa_principal-l2",{color:"#ffe0b3",textShadow:"0 0 40px rgba(255,190,120,.55)",duration:.4,yoyo:true,repeat:1},1.959);
+
+tl.set({}, {}, 4.5);
+window.__timelines["ganchoa_principal"] = tl;
+})();
+</script>
+</template>

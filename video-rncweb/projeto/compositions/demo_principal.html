@@ -1,0 +1,103 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+.demo_principal-tit { position: absolute; left: 90px; width: 900px; top: 300px; text-align: center; }
+.demo_principal-tit .rotulo { display: block; }
+.demo_principal-tit .serifa { display: block; font-size: 84px; line-height: 1.05; margin-top: 18px; }
+.demo_principal-tit .italico { color: #f3c995; }
+.demo_principal-cena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+#demo_principal-risco { position: absolute; left: -300px; top: 0; width: 260px; height: 1920px; background: linear-gradient(90deg, rgba(255,224,179,0), rgba(255,224,179,.55), rgba(255,224,179,0)); filter: blur(24px); opacity: 0; }#demo_principal-s0-nav { left: 60px; top: 690px; }#demo_principal-s1-nav { left: 60px; top: 690px; }#demo_principal-s1-cel { left: 650px; top: 840px; }#demo_principal-s2-nav { left: 60px; top: 700px; }#demo_principal-s3-c0 { left: 95px; top: 690px; z-index: 1; }#demo_principal-s3-c1 { left: 330px; top: 690px; z-index: 3; }#demo_principal-s3-c2 { left: 565px; top: 690px; z-index: 1; }
+</style>
+<div id="root" data-composition-id="demo_principal" data-width="1080" data-height="1920" data-duration="5">
+<div class="full fundo"></div>
+<div class="feixe" id="demo_principal-f1" style="left:120px;top:-400px;transform:rotate(18deg)"></div>
+<div class="feixe" id="demo_principal-f2" style="left:640px;top:-500px;transform:rotate(-14deg);opacity:.7"></div>
+<div class="poeira" id="demo_principal-p0" style="left:482.791px;top:543.905px;width:4.161px;height:4.161px;opacity:0.254;box-shadow:0 0 8.323px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p1" style="left:373.464px;top:850.261px;width:6.35px;height:6.35px;opacity:0.392;box-shadow:0 0 12.701px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p2" style="left:367.285px;top:186.141px;width:5.066px;height:5.066px;opacity:0.441;box-shadow:0 0 10.133px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p3" style="left:55.63px;top:938.26px;width:6.117px;height:6.117px;opacity:0.201;box-shadow:0 0 12.233px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p4" style="left:722.306px;top:1544.7px;width:2.489px;height:2.489px;opacity:0.434;box-shadow:0 0 4.978px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p5" style="left:359.229px;top:732.926px;width:2.918px;height:2.918px;opacity:0.229;box-shadow:0 0 5.835px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p6" style="left:1001.462px;top:1117.293px;width:3.943px;height:3.943px;opacity:0.384;box-shadow:0 0 7.886px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p7" style="left:858.396px;top:1229.657px;width:6.607px;height:6.607px;opacity:0.165;box-shadow:0 0 13.215px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p8" style="left:782.124px;top:752.76px;width:2.508px;height:2.508px;opacity:0.395;box-shadow:0 0 5.015px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p9" style="left:909.214px;top:67.545px;width:5.294px;height:5.294px;opacity:0.129;box-shadow:0 0 10.588px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p10" style="left:812.016px;top:524.192px;width:5.01px;height:5.01px;opacity:0.46;box-shadow:0 0 10.02px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p11" style="left:275.9px;top:470.927px;width:6.855px;height:6.855px;opacity:0.123;box-shadow:0 0 13.711px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p12" style="left:779.659px;top:788.807px;width:6.107px;height:6.107px;opacity:0.231;box-shadow:0 0 12.214px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p13" style="left:269.612px;top:727.682px;width:5.931px;height:5.931px;opacity:0.177;box-shadow:0 0 11.862px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p14" style="left:601.591px;top:1745.871px;width:2.265px;height:2.265px;opacity:0.246;box-shadow:0 0 4.53px rgba(255,214,160,.6)"></div><div class="poeira" id="demo_principal-p15" style="left:212.714px;top:1338.552px;width:3.682px;height:3.682px;opacity:0.412;box-shadow:0 0 7.364px rgba(255,214,160,.6)"></div><div class="demo_principal-cena" id="demo_principal-s0"><div class="palco"><div class="obj navegador" id="demo_principal-s0-nav"><div class="barra"><i></i><i></i><i></i><b>portflio-renan.vercel.app</b></div><div class="tela"><video id="demo_principal-s0-v" class="clip" src="assets/video/portfolio_desk.mp4" muted playsinline data-start="0" data-duration="1.37" data-media-start="0.6" data-track-index="0"></video></div><div class="reflexo"></div></div></div>
+<div class="demo_principal-tit" id="demo_principal-s0-tit"><span class="rotulo"><span class="pal ">01</span> <span class="pal ">·</span> <span class="pal ">Portfólio</span></span><span class="serifa"><span class="pal ">Experiências</span> <span class="italico"><span class="pal ">imersivas</span></span></span></div></div><div class="demo_principal-cena" id="demo_principal-s1"><div class="palco"><div class="obj navegador" id="demo_principal-s1-nav"><div class="barra"><i></i><i></i><i></i><b>rncweb · assistência técnica</b></div><div class="tela"><video id="demo_principal-s1-v" class="clip" src="assets/video/assist_desk_explode.mp4" muted playsinline data-start="1.25" data-duration="1.37" data-media-start="0.2" data-track-index="0"></video></div><div class="reflexo"></div></div><div class="obj celular" id="demo_principal-s1-cel"><div class="tela"><video id="demo_principal-s1-vc" class="clip" src="assets/video/assist_mob_hero.mp4" muted playsinline data-start="1.25" data-duration="1.37" data-media-start="0.6" data-track-index="0"></video><div class="ilha"></div></div><div class="reflexo"></div></div></div>
+<div class="demo_principal-tit" id="demo_principal-s1-tit"><span class="rotulo"><span class="pal ">02</span> <span class="pal ">·</span> <span class="pal ">Assistência</span> <span class="pal ">técnica</span></span><span class="serifa"><span class="pal ">Animações</span> <span class="italico"><span class="pal ">em</span> <span class="pal ">3D</span></span></span></div></div><div class="demo_principal-cena" id="demo_principal-s2"><div class="palco"><div class="obj navegador" id="demo_principal-s2-nav"><div class="barra"><i></i><i></i><i></i><b>planetarioooo.vercel.app</b></div><div class="tela"><video id="demo_principal-s2-v" class="clip" src="assets/video/planetario_desk.mp4" muted playsinline data-start="2.5" data-duration="1.37" data-media-start="0.4" data-track-index="0"></video></div><div class="reflexo"></div></div></div>
+<div class="demo_principal-tit" id="demo_principal-s2-tit"><span class="rotulo"><span class="pal ">03</span> <span class="pal ">·</span> <span class="pal ">Planetário</span> <span class="pal ">Temporal</span></span><span class="serifa"><span class="pal ">Interação</span> <span class="pal ">em</span> <span class="italico"><span class="pal ">tempo</span> <span class="pal ">real</span></span></span></div></div><div class="demo_principal-cena" id="demo_principal-s3"><div class="palco"><div class="obj celular" id="demo_principal-s3-c0"><div class="tela"><video id="demo_principal-s3-v0" class="clip" src="assets/video/portfolio_mob.mp4" muted playsinline data-start="3.75" data-duration="1.25" data-media-start="1.6" data-track-index="0"></video><div class="ilha"></div></div><div class="reflexo"></div></div><div class="obj celular" id="demo_principal-s3-c1"><div class="tela"><video id="demo_principal-s3-v1" class="clip" src="assets/video/assist_mob_hero.mp4" muted playsinline data-start="3.75" data-duration="1.25" data-media-start="0.2" data-track-index="0"></video><div class="ilha"></div></div><div class="reflexo"></div></div><div class="obj celular" id="demo_principal-s3-c2"><div class="tela"><video id="demo_principal-s3-v2" class="clip" src="assets/video/planetario_mob.mp4" muted playsinline data-start="3.75" data-duration="1.25" data-media-start="0.3" data-track-index="0"></video><div class="ilha"></div></div><div class="reflexo"></div></div></div>
+<div class="demo_principal-tit" id="demo_principal-s3-tit"><span class="rotulo"><span class="pal ">04</span> <span class="pal ">·</span> <span class="pal ">Versão</span> <span class="pal ">mobile</span></span><span class="serifa"><span class="pal ">Perfeito</span> <span class="pal ">em</span> <span class="italico"><span class="pal ">qualquer</span> <span class="pal ">tela</span></span></span></div></div><div id="demo_principal-risco"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#demo_principal-f1",{x:-60,opacity:.5},{x:80,opacity:1,duration:5,ease:"sine.inOut"},0);
+tl.fromTo("#demo_principal-f2",{x:40,opacity:.35},{x:-90,opacity:.8,duration:5,ease:"sine.inOut"},0);
+tl.fromTo("#demo_principal-p0",{x:0,y:0},{x:-2.795,y:-238.398,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p1",{x:0,y:0},{x:-37.337,y:-128.042,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p2",{x:0,y:0},{x:-35.231,y:-170.866,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p3",{x:0,y:0},{x:5.961,y:-153.139,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p4",{x:0,y:0},{x:17.861,y:-177.819,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p5",{x:0,y:0},{x:16.271,y:-145.059,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p6",{x:0,y:0},{x:-22.271,y:-232.952,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p7",{x:0,y:0},{x:-3.429,y:-71.927,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p8",{x:0,y:0},{x:-26.418,y:-102.897,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p9",{x:0,y:0},{x:-45.433,y:-102.123,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p10",{x:0,y:0},{x:-34.277,y:-240.239,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p11",{x:0,y:0},{x:-49.63,y:-211.744,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p12",{x:0,y:0},{x:-33.079,y:-153.96,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p13",{x:0,y:0},{x:6.942,y:-139.285,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p14",{x:0,y:0},{x:-10.165,y:-206.627,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-p15",{x:0,y:0},{x:9.272,y:-247.148,duration:5,ease:"none"},0);
+tl.fromTo("#demo_principal-s0-nav",{rotationY:-24,rotationX:9,z:-220,scale:1.02},{rotationY:-8,rotationX:4,z:40,scale:1.06,duration:1.37,ease:"power2.out"},0);
+tl.fromTo("#demo_principal-s0",{opacity:0},{opacity:1,duration:.14,ease:"none"},0);
+tl.fromTo("#demo_principal-s0-tit .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.5,stagger:0.05,ease:"power3.out"},0.08);
+tl.to("#demo_principal-s0",{opacity:0,x:-140,duration:.16,ease:"power2.in"},1.21);
+tl.fromTo("#demo_principal-risco",{x:0,opacity:1},{x:1680,opacity:0,duration:.32,ease:"power2.inOut",immediateRender:false},1.09);
+tl.fromTo("#demo_principal-s1-nav",{rotationY:24,rotationX:9,z:-220,scale:1.02},{rotationY:8,rotationX:4,z:40,scale:1.06,duration:1.37,ease:"power2.out"},1.25);
+tl.fromTo("#demo_principal-s1-cel",{x:220,rotationY:-28,scale:.56,z:200,opacity:0},{x:0,rotationY:-12,scale:.62,z:260,opacity:1,duration:0.822,ease:"expo.out"},1.4);
+tl.fromTo("#demo_principal-s1",{opacity:0},{opacity:1,duration:.14,ease:"none"},1.25);
+tl.fromTo("#demo_principal-s1-tit .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.5,stagger:0.05,ease:"power3.out"},1.33);
+tl.to("#demo_principal-s1",{opacity:0,x:-140,duration:.16,ease:"power2.in"},2.46);
+tl.fromTo("#demo_principal-risco",{x:0,opacity:1},{x:1680,opacity:0,duration:.32,ease:"power2.inOut",immediateRender:false},2.34);
+tl.fromTo("#demo_principal-s2-nav",{scale:1.0,rotationX:0,z:0},{scale:1.32,z:0,duration:1.37,ease:"power1.inOut"},2.5);
+tl.fromTo("#demo_principal-s2",{opacity:0},{opacity:1,duration:.14,ease:"none"},2.5);
+tl.fromTo("#demo_principal-s2-tit .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.5,stagger:0.05,ease:"power3.out"},2.58);
+tl.to("#demo_principal-s2",{opacity:0,x:-140,duration:.16,ease:"power2.in"},3.71);
+tl.fromTo("#demo_principal-risco",{x:0,opacity:1},{x:1680,opacity:0,duration:.32,ease:"power2.inOut",immediateRender:false},3.59);
+tl.fromTo("#demo_principal-s3-c0",{y:300,rotationY:-41.6,scale:0.68,z:0,opacity:0},{y:0,rotationY:-26,scale:0.68,z:0,opacity:1,duration:.8,ease:"expo.out"},3.75);
+tl.fromTo("#demo_principal-s3-c1",{y:360,rotationY:0,scale:0.78,z:140,opacity:0},{y:0,rotationY:0,scale:0.78,z:140,opacity:1,duration:.8,ease:"expo.out"},3.82);
+tl.fromTo("#demo_principal-s3-c2",{y:420,rotationY:41.6,scale:0.68,z:0,opacity:0},{y:0,rotationY:26,scale:0.68,z:0,opacity:1,duration:.8,ease:"expo.out"},3.89);
+tl.fromTo("#demo_principal-s3",{opacity:0},{opacity:1,duration:.14,ease:"none"},3.75);
+tl.fromTo("#demo_principal-s3-tit .pal",{yPercent:105,opacity:0,filter:"blur(14px)"},{yPercent:0,opacity:1,filter:"blur(0px)",duration:0.5,stagger:0.05,ease:"power3.out"},3.83);
+
+tl.set({}, {}, 5);
+window.__timelines["demo_principal"] = tl;
+})();
+</script>
+</template>

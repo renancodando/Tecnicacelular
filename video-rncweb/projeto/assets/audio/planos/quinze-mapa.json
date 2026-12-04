@@ -1,0 +1,26 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4.5,
+  "cena": "ganchoa_principal"
+ },
+ {
+  "tipo": "revelacao",
+  "inicio": 4.5,
+  "fim": 7,
+  "cena": "virada_quinze"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 7,
+  "fim": 9.5,
+  "cena": "demo_quinze"
+ },
+ {
+  "tipo": "final",
+  "inicio": 9.5,
+  "fim": 15,
+  "cena": "cta_quinze"
+ }
+]

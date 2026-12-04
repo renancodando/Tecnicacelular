@@ -1,0 +1,875 @@
+{
+ "virada": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/virada.wav",
+  "fonte": "voz/falas/virada_s3.wav",
+  "wer": 0.4,
+  "dur": 2.068,
+  "transcricao": "E é aqui que entra a RNC Web.",
+  "palavras": [
+   {
+    "w": "E",
+    "t0": 0.0,
+    "t1": 0.16
+   },
+   {
+    "w": "é",
+    "t0": 0.16,
+    "t1": 0.3
+   },
+   {
+    "w": "aqui",
+    "t0": 0.3,
+    "t1": 0.6
+   },
+   {
+    "w": "que",
+    "t0": 0.6,
+    "t1": 0.78
+   },
+   {
+    "w": "entra",
+    "t0": 0.78,
+    "t1": 1.02
+   },
+   {
+    "w": "a",
+    "t0": 1.02,
+    "t1": 1.14
+   },
+   {
+    "w": "RNC",
+    "t0": 1.14,
+    "t1": 1.7
+   },
+   {
+    "w": "Web.",
+    "t0": 1.7,
+    "t1": 1.86
+   }
+  ]
+ },
+ "gancho_a": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/gancho_a.wav",
+  "fonte": "voz/falas/gancho_a_s3.wav",
+  "wer": 0.0,
+  "dur": 3.917,
+  "transcricao": "Sua empresa pode estar perdendo clientes, antes mesmo de receber uma mensagem.",
+  "palavras": [
+   {
+    "w": "Sua",
+    "t0": 0.0,
+    "t1": 0.34
+   },
+   {
+    "w": "empresa",
+    "t0": 0.34,
+    "t1": 0.54
+   },
+   {
+    "w": "pode",
+    "t0": 0.54,
+    "t1": 0.84
+   },
+   {
+    "w": "estar",
+    "t0": 0.84,
+    "t1": 1.1
+   },
+   {
+    "w": "perdendo",
+    "t0": 1.1,
+    "t1": 1.5
+   },
+   {
+    "w": "clientes,",
+    "t0": 1.5,
+    "t1": 2.14
+   },
+   {
+    "w": "antes",
+    "t0": 2.2,
+    "t1": 2.38
+   },
+   {
+    "w": "mesmo",
+    "t0": 2.38,
+    "t1": 2.66
+   },
+   {
+    "w": "de",
+    "t0": 2.66,
+    "t1": 2.78
+   },
+   {
+    "w": "receber",
+    "t0": 2.78,
+    "t1": 3.1
+   },
+   {
+    "w": "uma",
+    "t0": 3.1,
+    "t1": 3.28
+   },
+   {
+    "w": "mensagem.",
+    "t0": 3.28,
+    "t1": 3.76
+   }
+  ]
+ },
+ "problema": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/problema.wav",
+  "fonte": "voz/falas/problema_s3.wav",
+  "wer": 0.0,
+  "dur": 5.475,
+  "transcricao": "Hoje, quando alguém precisa de um produto ou serviço, a primeira coisa que faz é pesquisar na internet.",
+  "palavras": [
+   {
+    "w": "Hoje,",
+    "t0": 0.0,
+    "t1": 0.38
+   },
+   {
+    "w": "quando",
+    "t0": 0.58,
+    "t1": 0.96
+   },
+   {
+    "w": "alguém",
+    "t0": 0.96,
+    "t1": 1.24
+   },
+   {
+    "w": "precisa",
+    "t0": 1.24,
+    "t1": 1.6
+   },
+   {
+    "w": "de",
+    "t0": 1.6,
+    "t1": 1.82
+   },
+   {
+    "w": "um",
+    "t0": 1.82,
+    "t1": 1.9
+   },
+   {
+    "w": "produto",
+    "t0": 1.9,
+    "t1": 2.2
+   },
+   {
+    "w": "ou",
+    "t0": 2.2,
+    "t1": 2.38
+   },
+   {
+    "w": "serviço,",
+    "t0": 2.38,
+    "t1": 2.94
+   },
+   {
+    "w": "a",
+    "t0": 3.24,
+    "t1": 3.32
+   },
+   {
+    "w": "primeira",
+    "t0": 3.32,
+    "t1": 3.56
+   },
+   {
+    "w": "coisa",
+    "t0": 3.56,
+    "t1": 3.86
+   },
+   {
+    "w": "que",
+    "t0": 3.86,
+    "t1": 4.04
+   },
+   {
+    "w": "faz",
+    "t0": 4.04,
+    "t1": 4.36
+   },
+   {
+    "w": "é",
+    "t0": 4.36,
+    "t1": 4.56
+   },
+   {
+    "w": "pesquisar",
+    "t0": 4.56,
+    "t1": 4.98
+   },
+   {
+    "w": "na",
+    "t0": 4.98,
+    "t1": 5.06
+   },
+   {
+    "w": "internet.",
+    "t0": 5.06,
+    "t1": 5.22
+   }
+  ]
+ },
+ "demo": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/demo.wav",
+  "fonte": "voz/falas/demo_s3.wav",
+  "wer": 0.0,
+  "dur": 9.057,
+  "transcricao": "Desenvolvemos sites profissionais e personalizados que valorizam sua empresa, facilitam o atendimento e ajudam a transformar visitantes em clientes.",
+  "palavras": [
+   {
+    "w": "Desenvolvemos",
+    "t0": 0.0,
+    "t1": 0.8
+   },
+   {
+    "w": "sites",
+    "t0": 0.8,
+    "t1": 1.08
+   },
+   {
+    "w": "profissionais",
+    "t0": 1.08,
+    "t1": 1.88
+   },
+   {
+    "w": "e",
+    "t0": 1.88,
+    "t1": 2.0
+   },
+   {
+    "w": "personalizados",
+    "t0": 2.0,
+    "t1": 2.88
+   },
+   {
+    "w": "que",
+    "t0": 2.88,
+    "t1": 3.38
+   },
+   {
+    "w": "valorizam",
+    "t0": 3.38,
+    "t1": 3.96
+   },
+   {
+    "w": "sua",
+    "t0": 3.96,
+    "t1": 4.1
+   },
+   {
+    "w": "empresa,",
+    "t0": 4.1,
+    "t1": 4.52
+   },
+   {
+    "w": "facilitam",
+    "t0": 4.86,
+    "t1": 5.48
+   },
+   {
+    "w": "o",
+    "t0": 5.48,
+    "t1": 5.56
+   },
+   {
+    "w": "atendimento",
+    "t0": 5.56,
+    "t1": 6.18
+   },
+   {
+    "w": "e",
+    "t0": 6.18,
+    "t1": 6.58
+   },
+   {
+    "w": "ajudam",
+    "t0": 6.58,
+    "t1": 6.98
+   },
+   {
+    "w": "a",
+    "t0": 6.98,
+    "t1": 7.04
+   },
+   {
+    "w": "transformar",
+    "t0": 7.04,
+    "t1": 7.58
+   },
+   {
+    "w": "visitantes",
+    "t0": 7.58,
+    "t1": 8.12
+   },
+   {
+    "w": "em",
+    "t0": 8.12,
+    "t1": 8.28
+   },
+   {
+    "w": "clientes.",
+    "t0": 8.28,
+    "t1": 8.88
+   }
+  ]
+ },
+ "dif1": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/dif1.wav",
+  "fonte": "voz/falas/dif1_s3.wav",
+  "wer": 0.0,
+  "dur": 3.083,
+  "transcricao": "Seu negócio merece mais do que apenas uma página na internet.",
+  "palavras": [
+   {
+    "w": "Seu",
+    "t0": 0.0,
+    "t1": 0.26
+   },
+   {
+    "w": "negócio",
+    "t0": 0.26,
+    "t1": 0.54
+   },
+   {
+    "w": "merece",
+    "t0": 0.54,
+    "t1": 1.1
+   },
+   {
+    "w": "mais",
+    "t0": 1.1,
+    "t1": 1.28
+   },
+   {
+    "w": "do",
+    "t0": 1.28,
+    "t1": 1.46
+   },
+   {
+    "w": "que",
+    "t0": 1.46,
+    "t1": 1.56
+   },
+   {
+    "w": "apenas",
+    "t0": 1.56,
+    "t1": 1.86
+   },
+   {
+    "w": "uma",
+    "t0": 1.86,
+    "t1": 2.06
+   },
+   {
+    "w": "página",
+    "t0": 2.06,
+    "t1": 2.44
+   },
+   {
+    "w": "na",
+    "t0": 2.44,
+    "t1": 2.62
+   },
+   {
+    "w": "internet.",
+    "t0": 2.62,
+    "t1": 2.82
+   }
+  ]
+ },
+ "dif2": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/dif2.wav",
+  "fonte": "voz/falas/dif2_s3.wav",
+  "wer": 0.0,
+  "dur": 3.509,
+  "transcricao": "Merece uma experiência que faça as pessoas escolherem você.",
+  "palavras": [
+   {
+    "w": "Merece",
+    "t0": 0.0,
+    "t1": 0.56
+   },
+   {
+    "w": "uma",
+    "t0": 0.56,
+    "t1": 0.7
+   },
+   {
+    "w": "experiência",
+    "t0": 0.7,
+    "t1": 1.28
+   },
+   {
+    "w": "que",
+    "t0": 1.28,
+    "t1": 1.58
+   },
+   {
+    "w": "faça",
+    "t0": 1.58,
+    "t1": 1.94
+   },
+   {
+    "w": "as",
+    "t0": 1.94,
+    "t1": 2.04
+   },
+   {
+    "w": "pessoas",
+    "t0": 2.04,
+    "t1": 2.42
+   },
+   {
+    "w": "escolherem",
+    "t0": 2.42,
+    "t1": 3.02
+   },
+   {
+    "w": "você.",
+    "t0": 3.02,
+    "t1": 3.34
+   }
+  ]
+ },
+ "oferta": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/oferta.wav",
+  "fonte": "voz/falas/oferta_s3.wav",
+  "wer": 0.0,
+  "dur": 3.835,
+  "transcricao": "sem mensalidade obrigatória e com um mês de manutenção grátis.",
+  "palavras": [
+   {
+    "w": "sem",
+    "t0": 0.0,
+    "t1": 0.28
+   },
+   {
+    "w": "mensalidade",
+    "t0": 0.28,
+    "t1": 0.96
+   },
+   {
+    "w": "obrigatória",
+    "t0": 0.96,
+    "t1": 1.64
+   },
+   {
+    "w": "e",
+    "t0": 1.64,
+    "t1": 1.94
+   },
+   {
+    "w": "com",
+    "t0": 1.94,
+    "t1": 2.12
+   },
+   {
+    "w": "um",
+    "t0": 2.12,
+    "t1": 2.24
+   },
+   {
+    "w": "mês",
+    "t0": 2.24,
+    "t1": 2.46
+   },
+   {
+    "w": "de",
+    "t0": 2.46,
+    "t1": 2.58
+   },
+   {
+    "w": "manutenção",
+    "t0": 2.58,
+    "t1": 3.12
+   },
+   {
+    "w": "grátis.",
+    "t0": 3.12,
+    "t1": 3.7
+   }
+  ]
+ },
+ "cta": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/cta.wav",
+  "fonte": "voz/falas/cta_s13.wav",
+  "wer": 0.067,
+  "dur": 5.963,
+  "transcricao": "quer descobrir como ficaria o site da sua empresa? Comente site ou envia uma mensagem.",
+  "palavras": [
+   {
+    "w": "quer",
+    "t0": 0.0,
+    "t1": 0.38
+   },
+   {
+    "w": "descobrir",
+    "t0": 0.38,
+    "t1": 0.9
+   },
+   {
+    "w": "como",
+    "t0": 0.9,
+    "t1": 1.28
+   },
+   {
+    "w": "ficaria",
+    "t0": 1.28,
+    "t1": 1.9
+   },
+   {
+    "w": "o",
+    "t0": 1.9,
+    "t1": 2.0
+   },
+   {
+    "w": "site",
+    "t0": 2.0,
+    "t1": 2.28
+   },
+   {
+    "w": "da",
+    "t0": 2.28,
+    "t1": 2.52
+   },
+   {
+    "w": "sua",
+    "t0": 2.52,
+    "t1": 2.72
+   },
+   {
+    "w": "empresa?",
+    "t0": 2.72,
+    "t1": 3.16
+   },
+   {
+    "w": "Comente",
+    "t0": 3.48,
+    "t1": 3.8
+   },
+   {
+    "w": "site",
+    "t0": 3.8,
+    "t1": 4.22
+   },
+   {
+    "w": "ou",
+    "t0": 4.22,
+    "t1": 4.8
+   },
+   {
+    "w": "envia",
+    "t0": 4.8,
+    "t1": 5.14
+   },
+   {
+    "w": "uma",
+    "t0": 5.14,
+    "t1": 5.3
+   },
+   {
+    "w": "mensagem.",
+    "t0": 5.3,
+    "t1": 5.82
+   }
+  ]
+ },
+ "gancho_b": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/gancho_b.wav",
+  "fonte": "voz/falas/gancho_b_s3.wav",
+  "wer": 0.0,
+  "dur": 4.373,
+  "transcricao": "Antes de te chamar no WhatsApp, o seu cliente faz uma coisa, ele pesquisa você.",
+  "palavras": [
+   {
+    "w": "Antes",
+    "t0": 0.0,
+    "t1": 0.28
+   },
+   {
+    "w": "de",
+    "t0": 0.28,
+    "t1": 0.48
+   },
+   {
+    "w": "te",
+    "t0": 0.48,
+    "t1": 0.56
+   },
+   {
+    "w": "chamar",
+    "t0": 0.56,
+    "t1": 0.9
+   },
+   {
+    "w": "no",
+    "t0": 0.9,
+    "t1": 1.0
+   },
+   {
+    "w": "WhatsApp,",
+    "t0": 1.0,
+    "t1": 1.48
+   },
+   {
+    "w": "o",
+    "t0": 1.88,
+    "t1": 1.98
+   },
+   {
+    "w": "seu",
+    "t0": 1.98,
+    "t1": 2.04
+   },
+   {
+    "w": "cliente",
+    "t0": 2.04,
+    "t1": 2.44
+   },
+   {
+    "w": "faz",
+    "t0": 2.44,
+    "t1": 2.6
+   },
+   {
+    "w": "uma",
+    "t0": 2.6,
+    "t1": 2.8
+   },
+   {
+    "w": "coisa,",
+    "t0": 2.8,
+    "t1": 3.12
+   },
+   {
+    "w": "ele",
+    "t0": 3.44,
+    "t1": 3.52
+   },
+   {
+    "w": "pesquisa",
+    "t0": 3.52,
+    "t1": 3.96
+   },
+   {
+    "w": "você.",
+    "t0": 3.96,
+    "t1": 4.2
+   }
+  ]
+ },
+ "gancho_c": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/gancho_c.wav",
+  "fonte": "voz/falas/gancho_c_s3.wav",
+  "wer": 0.0,
+  "dur": 3.912,
+  "transcricao": "Esse site foi feito para uma assistência técnica e olha só o que ele faz.",
+  "palavras": [
+   {
+    "w": "Esse",
+    "t0": 0.0,
+    "t1": 0.26
+   },
+   {
+    "w": "site",
+    "t0": 0.26,
+    "t1": 0.54
+   },
+   {
+    "w": "foi",
+    "t0": 0.54,
+    "t1": 0.76
+   },
+   {
+    "w": "feito",
+    "t0": 0.76,
+    "t1": 1.04
+   },
+   {
+    "w": "para",
+    "t0": 1.04,
+    "t1": 1.28
+   },
+   {
+    "w": "uma",
+    "t0": 1.28,
+    "t1": 1.42
+   },
+   {
+    "w": "assistência",
+    "t0": 1.42,
+    "t1": 1.88
+   },
+   {
+    "w": "técnica",
+    "t0": 1.88,
+    "t1": 2.36
+   },
+   {
+    "w": "e",
+    "t0": 2.36,
+    "t1": 2.88
+   },
+   {
+    "w": "olha",
+    "t0": 2.88,
+    "t1": 3.04
+   },
+   {
+    "w": "só",
+    "t0": 3.04,
+    "t1": 3.28
+   },
+   {
+    "w": "o",
+    "t0": 3.28,
+    "t1": 3.34
+   },
+   {
+    "w": "que",
+    "t0": 3.34,
+    "t1": 3.46
+   },
+   {
+    "w": "ele",
+    "t0": 3.46,
+    "t1": 3.54
+   },
+   {
+    "w": "faz.",
+    "t0": 3.54,
+    "t1": 3.74
+   }
+  ]
+ },
+ "curta_meio": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/curta_meio.wav",
+  "fonte": "voz/falas/curta_meio_s3.wav",
+  "wer": 0.385,
+  "dur": 5.232,
+  "transcricao": "A ERN e C -CAB criam sites profissionais, que transformam visitantes em clientes.",
+  "palavras": [
+   {
+    "w": "A",
+    "t0": 0.0,
+    "t1": 0.2
+   },
+   {
+    "w": "ERN",
+    "t0": 0.2,
+    "t1": 0.64
+   },
+   {
+    "w": "e",
+    "t0": 0.64,
+    "t1": 0.78
+   },
+   {
+    "w": "C",
+    "t0": 0.78,
+    "t1": 0.86
+   },
+   {
+    "w": "-CAB",
+    "t0": 0.86,
+    "t1": 1.2
+   },
+   {
+    "w": "criam",
+    "t0": 1.2,
+    "t1": 1.6
+   },
+   {
+    "w": "sites",
+    "t0": 1.6,
+    "t1": 1.82
+   },
+   {
+    "w": "profissionais,",
+    "t0": 1.82,
+    "t1": 2.66
+   },
+   {
+    "w": "que",
+    "t0": 2.9,
+    "t1": 3.14
+   },
+   {
+    "w": "transformam",
+    "t0": 3.14,
+    "t1": 3.76
+   },
+   {
+    "w": "visitantes",
+    "t0": 3.76,
+    "t1": 4.32
+   },
+   {
+    "w": "em",
+    "t0": 4.32,
+    "t1": 4.54
+   },
+   {
+    "w": "clientes.",
+    "t0": 4.54,
+    "t1": 5.08
+   }
+  ]
+ },
+ "curta_cta": {
+  "arquivo": "producao/rncweb-reels/assets/audio/voz/curta_cta.wav",
+  "fonte": "voz/falas/curta_cta_s3.wav",
+  "wer": 0.0,
+  "dur": 2.883,
+  "transcricao": "Comente site e descubra como ficaria o seu.",
+  "palavras": [
+   {
+    "w": "Comente",
+    "t0": 0.0,
+    "t1": 0.38
+   },
+   {
+    "w": "site",
+    "t0": 0.38,
+    "t1": 0.8
+   },
+   {
+    "w": "e",
+    "t0": 0.8,
+    "t1": 1.22
+   },
+   {
+    "w": "descubra",
+    "t0": 1.22,
+    "t1": 1.7
+   },
+   {
+    "w": "como",
+    "t0": 1.7,
+    "t1": 1.9
+   },
+   {
+    "w": "ficaria",
+    "t0": 1.9,
+    "t1": 2.42
+   },
+   {
+    "w": "o",
+    "t0": 2.42,
+    "t1": 2.52
+   },
+   {
+    "w": "seu.",
+    "t0": 2.52,
+    "t1": 2.74
+   }
+  ]
+ }
+}

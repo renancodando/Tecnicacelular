@@ -1,0 +1,27 @@
+{
+  "out": "/tmp/claude-0/s/049456375140/scratchpad/producao/rncweb-reels/assets/audio/mix/quinze.wav",
+  "duration": 15.0,
+  "integrated_lufs": -13.99,
+  "true_peak_dbtp": -1.21,
+  "lra": 4.2,
+  "normalization": "linear",
+  "master_gain_db": 2.09,
+  "stems_lufs": {
+    "vo": -15.0,
+    "product": null,
+    "sfx": -27.5,
+    "music": -23.4
+  },
+  "vo_source_lufs": -15.7,
+  "average_duck_under_speech_db": -6.9,
+  "limiter_max_reduction_db": 2.08,
+  "key": "D minor",
+  "sfx_audibility": {
+    "event_cues": 12,
+    "texture_cues": 4,
+    "event_median_db": -7.8,
+    "quiet_events": [],
+    "passed": true
+  },
+  "warnings": []
+}

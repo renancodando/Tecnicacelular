@@ -1,0 +1,126 @@
+{
+ "duration": 15,
+ "key": "D minor",
+ "name": "RNCWEB quinze",
+ "music": {
+  "file": "/tmp/claude-0/s/049456375140/scratchpad/producao/rncweb-reels/assets/audio/trilha/quinze.wav",
+  "at": 0,
+  "gainDb": 0.5
+ },
+ "vo": [
+  {
+   "id": "gancho_a",
+   "file": "assets/audio/voz/gancho_a.wav",
+   "at": 0.1
+  },
+  {
+   "id": "virada",
+   "file": "assets/audio/voz/virada.wav",
+   "at": 4.65
+  },
+  {
+   "id": "curta_cta",
+   "file": "assets/audio/voz/curta_cta.wav",
+   "at": 10.4
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "blip",
+   "at": 0.3,
+   "gain": 0.25,
+   "note": 7
+  },
+  {
+   "kind": "blip",
+   "at": 1.2,
+   "gain": 0.2,
+   "note": 7,
+   "variant": 1
+  },
+  {
+   "kind": "tear",
+   "at": 2.008,
+   "gain": 0.35
+  },
+  {
+   "kind": "thump",
+   "at": 2.459,
+   "gain": 0.4
+  },
+  {
+   "kind": "shimmer",
+   "at": 6.04,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.4
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 7.833,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 8.667,
+   "gain": 0.32
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-cinematic.mp3",
+   "at": 7.15,
+   "gain": 0.3
+  },
+  {
+   "kind": "key",
+   "at": 9.5,
+   "gain": 0.3,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 9.62,
+   "gain": 0.3,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 9.74,
+   "gain": 0.3,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 9.86,
+   "gain": 0.3,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "blip",
+   "at": 10.15,
+   "gain": 0.35,
+   "note": 12
+  },
+  {
+   "kind": "stamp",
+   "at": 10.58,
+   "gain": 0.7
+  },
+  {
+   "kind": "reverse-swoosh",
+   "at": 12.9,
+   "gain": 0.4,
+   "length": 0.7
+  },
+  {
+   "kind": "shimmer",
+   "at": 13.1,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.6
+  }
+ ]
+}

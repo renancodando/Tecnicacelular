@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- capa do Reels: o miolo 1080×1350 (grade 4:5 do perfil) carrega tudo que importa -->
+<style>
+@font-face { font-family: "Serifa"; src: url("../assets/fonts/noto-serif-display.woff2"); }
+@font-face { font-family: "Serifa"; src: url("../assets/fonts/noto-serif-display-italico.woff2"); font-style: italic; }
+@font-face { font-family: "Sans"; src: url("../assets/fonts/outfit.woff2"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a09; }
+.palco { position: absolute; inset: 0; background: radial-gradient(110% 60% at 50% 55%, #2a1d13 0%, #0d0b09 55%, #060504 100%); perspective: 2200px; }
+.aura { position: absolute; left: 90px; top: 760px; width: 900px; height: 900px; background: radial-gradient(closest-side, rgba(217,160,106,.35), rgba(217,160,106,0)); }
+.nav { position: absolute; width: 860px; border-radius: 20px; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,.7), 0 0 0 1.5px rgba(217,160,106,.4); background: #141210; }
+.nav .barra { height: 46px; background: linear-gradient(#1d1915, #15120f); display: flex; gap: 11px; align-items: center; padding: 0 20px; }
+.nav .barra i { width: 12px; height: 12px; border-radius: 50%; background: rgba(244,233,221,.2); }
+.nav img { display: block; width: 100%; }
+.n1 { left: -40px; top: 860px; transform: rotateY(24deg) rotateX(6deg) scale(.86); opacity: .75; }
+.n2 { left: 260px; top: 980px; transform: rotateY(-20deg) rotateX(6deg) scale(.9); }
+.cel { position: absolute; left: 385px; top: 820px; width: 310px; height: 650px; border-radius: 52px; background: #0e0c0a; padding: 12px; transform: rotateY(-10deg) rotateX(4deg) translateZ(180px);
+  box-shadow: 0 70px 120px rgba(0,0,0,.75), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.5); }
+.cel img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 41px; display: block; }
+.ilha { position: absolute; left: 50%; top: 24px; width: 92px; height: 27px; margin-left: -46px; border-radius: 14px; background: #000; }
+.texto { position: absolute; left: 100px; width: 880px; text-align: center; }
+.rotulo { top: 330px; font: 500 34px "Sans"; letter-spacing: .32em; color: #d9a06a; text-transform: uppercase; }
+.t1 { top: 392px; font: 400 104px/1.02 "Serifa"; color: #f4e9dd; letter-spacing: -.01em; }
+.t2 { top: 500px; font: italic 400 150px/1 "Serifa"; color: #f3c995; text-shadow: 0 0 50px rgba(255,190,120,.3); }
+.t3 { top: 660px; font: 400 56px/1.1 "Serifa"; color: #f4e9dd; }
+.marca { top: 1560px; font: 800 64px "Sans"; letter-spacing: .04em; color: #fbeee2; }
+.linha { position: absolute; left: 340px; top: 1648px; width: 400px; height: 2px; background: linear-gradient(90deg, rgba(217,160,106,0), #d9a06a, rgba(217,160,106,0)); }
+.vinheta { position: absolute; inset: 0; background: radial-gradient(130% 85% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
+</style>
+</head>
+<body>
+<div class="palco">
+  <div class="aura"></div>
+  <div class="nav n1"><div class="barra"><i></i><i></i><i></i></div><img src="../assets/img/portfolio.jpg" alt=""></div>
+  <div class="nav n2"><div class="barra"><i></i><i></i><i></i></div><img src="../assets/img/planetario.jpg" alt=""></div>
+  <div class="cel"><img src="../assets/img/assist_mob.jpg" alt=""><div class="ilha"></div></div>
+  <div class="vinheta"></div>
+  <div class="texto rotulo">Sua empresa pode estar</div>
+  <div class="texto t1">perdendo</div>
+  <div class="texto t2">clientes</div>
+  <div class="texto t3">antes da primeira mensagem.</div>
+  <div class="texto marca">RNCWEB</div>
+  <div class="linha"></div>
+</div>
+</body>
+</html>
