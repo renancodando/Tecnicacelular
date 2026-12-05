@@ -12,10 +12,10 @@ for versao in sys.argv[1:]:
     base = json.load(open(f'{planos}/{versao}-vo.json'))
     musica = os.path.join(RAIZ, f'assets/audio/trilha/{versao}.wav')
     os.makedirs(os.path.dirname(musica), exist_ok=True)
-    subprocess.run([PY, '-I', TRILHA, f'{planos}/{versao}-mapa.json', musica], check=True)
+    subprocess.run([PY, '-I', TRILHA, f'{planos}/{versao}-mapa.json', musica] + (['claro'] if versao.startswith('tiktok') else []), check=True)
     duracao = round(mapa[-1]['fim'], 3)
     cues = {
-        'duration': duracao, 'key': 'D minor', 'name': f'RNCWEB {versao}',
+        'duration': duracao, 'key': 'F' if versao.startswith('tiktok') else 'D minor', 'name': f'RNCWEB {versao}',
         'music': {'file': musica, 'at': 0, 'gainDb': 0.5},
         'vo': base['vo'], 'sfx': base['sfx'],
     }

@@ -206,5 +206,9 @@ def compor(mapa):
 if __name__ == '__main__':
     import soundfile as sf
     mapa = json.load(open(sys.argv[1]))
+    if len(sys.argv) > 3 and sys.argv[3] == 'claro':
+        # série TikTok: Fá maior, I–V–vi–IV, mais pra cima que o Ré menor dos Reels
+        ACORDES[:] = [[53, 57, 60, 65], [48, 52, 55, 60], [50, 53, 57, 62], [46, 50, 53, 58]]
+        RAIZES[:] = [41, 36, 38, 34]
     sf.write(sys.argv[2], compor(mapa).T.astype(np.float32), SR, subtype='PCM_24')
     print('ok', sys.argv[2])

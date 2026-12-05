@@ -1,0 +1,95 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: #f3efe6; color: #141414; }
+#root .tk-fundo { position: absolute; inset: 0; background-color: #f3efe6; background-image: radial-gradient(rgba(20,20,20,.14) 2px, rgba(20,20,20,0) 2.6px); background-size: 40px 40px; }
+#root .tk-h { font-family: "Sans"; font-weight: 900; letter-spacing: -.025em; line-height: .94; }
+#root .tk-tag { font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+#root .tk-ades { position: absolute; display: inline-block; padding: 14px 28px; border: 4px solid #141414; border-radius: 16px; background: #ff5a1f; color: #141414; box-shadow: 7px 7px 0 #141414; font: 800 38px "Sans"; white-space: nowrap; }
+#root .tk-ades.claro { background: #ffffff; }
+#root .tk-quadro { position: absolute; border: 5px solid #141414; border-radius: 26px; box-shadow: 14px 14px 0 #141414; background: #ffffff; overflow: hidden; }
+#root .tk-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; border-bottom: 5px solid #141414; background: #ffffff; display: flex; align-items: center; gap: 10px; padding: 0 20px; z-index: 2; }
+#root .tk-barra i { width: 16px; height: 16px; border: 3px solid #141414; border-radius: 4px; display: block; }
+#root .tk-barra b { margin-left: 12px; flex: 1; height: 32px; border: 3px solid #141414; border-radius: 16px; font: 500 17px ui-monospace, 'DejaVu Sans Mono', monospace; display: flex; align-items: center; padding-left: 16px; color: #141414; }
+#root .tk-conteudo { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#root .tk-cel { position: absolute; width: 380px; height: 780px; border: 6px solid #141414; border-radius: 58px; background: #141414; box-shadow: 14px 14px 0 #141414; padding: 9px; }
+#root .tk-cel .tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #ffffff; }
+#root .tk-cel .ilha { position: absolute; left: 50%; top: 14px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #141414; z-index: 5; }
+#root .tk-mk { position: relative; display: inline-block; padding: 0 .1em; }
+#root .tk-mk > i { position: absolute; left: 0; right: 0; top: .08em; bottom: .02em; background: #ff5a1f; transform-origin: 0 50%; z-index: 0; display: block; }
+#root .tk-mk > span { position: relative; z-index: 1; }
+#root .tk-faixa { position: absolute; left: -60px; width: 1200px; height: 84px; background: #ff5a1f; border-top: 5px solid #141414; border-bottom: 5px solid #141414; overflow: hidden; }
+#root .tk-faixa div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 900 44px "Sans"; letter-spacing: .02em; }
+#root .tk-cortina { position: absolute; inset: 0; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+#root .tk-cortina.preta { background: #141414; }
+#root .tk-ficticio { position: absolute; left: 70px; top: 1250px; font: 600 20px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b665e; }
+#root .lt { opacity: 0; }
+#tksinal_tiktok_sinais2-n { left: 70px; top: 290px; font-size: 44px; padding: 10px 26px; transform: rotate(-4deg); }
+#tksinal_tiktok_sinais2-tit { position: absolute; left: 70px; top: 380px; width: 950px; font-size: 92px; }
+#tksinal_tiktok_sinais2-x { position: absolute; left: 820px; top: 270px; width: 120px; height: 120px; border-radius: 50%; background: #141414; color: #f3efe6; font: 900 74px/120px "Sans"; text-align: center; }#tksinal_tiktok_sinais2-cel { left: 330px; top: 580px; transform: scale(.8); transform-origin: 50% 0; }
+#tksinal_tiktok_sinais2-pg { position: absolute; left: 0; top: 0; width: 760px; }
+#tksinal_tiktok_sinais2-aviso { left: 640px; top: 760px; transform: rotate(5deg); background: #ffffff; }
+</style>
+<div id="root" data-composition-id="tksinal_tiktok_sinais2" data-width="1080" data-height="1920" data-duration="3.5">
+<div class="tk-fundo"></div>
+<div class="tk-ades" id="tksinal_tiktok_sinais2-n">SINAL 2/3</div><div id="tksinal_tiktok_sinais2-x">✕</div>
+<div class="tk-h" id="tksinal_tiktok_sinais2-tit"><span class="pp" style="display:inline-block">No</span> <span class="pp" style="display:inline-block">celular,</span> <span class="pp" style="display:inline-block">fica</span> <span class="tk-mk"><i></i><span><span class="pp" style="display:inline-block">quebrado</span></span></span></div><div class="tk-cel" id="tksinal_tiktok_sinais2-cel"><div class="tela"><div id="tksinal_tiktok_sinais2-pg" style="position:absolute;left:0;top:40px;width:760px;height:900px"><div id="tksinal_tiktok_sinais2-v" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:900px;background:#fff;font-family:'DejaVu Serif',serif;color:#222">
+<div style="background:#3355aa;color:#ff0;font:700 30px 'DejaVu Serif',serif;padding:14px 20px">BEM-VINDO AO NOSSO SITE!!!</div>
+<div style="padding:16px 20px;font-size:17px"><u style="color:#00e">Home</u> | <u style="color:#00e">Empresa</u> | <u style="color:#00e">Produtos</u> | <u style="color:#00e">Fale Conosco</u></div>
+<div style="margin:0 20px;height:220px;background:#c9c9c9;display:flex;align-items:center;justify-content:center;font-size:18px;color:#777">[imagem]</div>
+<div style="padding:18px 20px;font-size:16px;line-height:1.4">Somos uma empresa séria e comprometida com a qualidade, atuando no mercado com excelência e tradição desde muitos anos atrás.</div></div></div><div class="ilha"></div></div></div><div class="tk-ades claro" id="tksinal_tiktok_sinais2-aviso">zoom, arrasta, desiste</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tksinal_tiktok_sinais2-n",{x:-500},{x:0,duration:.4,ease:"expo.out"},0);
+tl.fromTo("#tksinal_tiktok_sinais2-x",{scale:0.3,opacity:0,rotation:-90},{scale:1,opacity:1,rotation:0,duration:0.45,ease:"back.out(2.2)",stagger:0},0.25);
+tl.fromTo("#tksinal_tiktok_sinais2-tit .pp",{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:0.4,stagger:0.05,ease:"expo.out"},0.1);
+tl.fromTo("#tksinal_tiktok_sinais2-tit .tk-mk > i",{scaleX:0},{scaleX:1,duration:.32,ease:"expo.out"},0.55);
+tl.fromTo("#tksinal_tiktok_sinais2-cel",{y:600,rotation:-8},{y:0,rotation:3,duration:.5,ease:"expo.out"},0.15);
+tl.fromTo("#tksinal_tiktok_sinais2-pg",{x:0,scale:1},{x:0,scale:1,duration:2.6,ease:"none",keyframes:{x:[0,-120,-330,-180,-390,-250],scale:[1,1,.8,1.15,1,.9]}},0.6);
+tl.to("#tksinal_tiktok_sinais2-cel",{x:0,duration:.4,keyframes:{x:[0,-14,12,-8,5,0]},ease:"none"},1.75);
+tl.fromTo("#tksinal_tiktok_sinais2-aviso",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:5,duration:0.45,ease:"back.out(2.2)",stagger:0},1.75);
+tl.to("#tksinal_tiktok_sinais2-cel,#tksinal_tiktok_sinais2-aviso",{y:1100,duration:.35,ease:"power3.in"},3.15);
+tl.to("#tksinal_tiktok_sinais2-n,#tksinal_tiktok_sinais2-x,#tksinal_tiktok_sinais2-tit",{x:-1100,duration:.3,ease:"power3.in",stagger:.03},3.18);
+
+tl.set({}, {}, 3.5);
+window.__timelines["tksinal_tiktok_sinais2"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,121 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: #f3efe6; color: #141414; }
+#root .tk-fundo { position: absolute; inset: 0; background-color: #f3efe6; background-image: radial-gradient(rgba(20,20,20,.14) 2px, rgba(20,20,20,0) 2.6px); background-size: 40px 40px; }
+#root .tk-h { font-family: "Sans"; font-weight: 900; letter-spacing: -.025em; line-height: .94; }
+#root .tk-tag { font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+#root .tk-ades { position: absolute; display: inline-block; padding: 14px 28px; border: 4px solid #141414; border-radius: 16px; background: #ff5a1f; color: #141414; box-shadow: 7px 7px 0 #141414; font: 800 38px "Sans"; white-space: nowrap; }
+#root .tk-ades.claro { background: #ffffff; }
+#root .tk-quadro { position: absolute; border: 5px solid #141414; border-radius: 26px; box-shadow: 14px 14px 0 #141414; background: #ffffff; overflow: hidden; }
+#root .tk-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; border-bottom: 5px solid #141414; background: #ffffff; display: flex; align-items: center; gap: 10px; padding: 0 20px; z-index: 2; }
+#root .tk-barra i { width: 16px; height: 16px; border: 3px solid #141414; border-radius: 4px; display: block; }
+#root .tk-barra b { margin-left: 12px; flex: 1; height: 32px; border: 3px solid #141414; border-radius: 16px; font: 500 17px ui-monospace, 'DejaVu Sans Mono', monospace; display: flex; align-items: center; padding-left: 16px; color: #141414; }
+#root .tk-conteudo { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#root .tk-cel { position: absolute; width: 380px; height: 780px; border: 6px solid #141414; border-radius: 58px; background: #141414; box-shadow: 14px 14px 0 #141414; padding: 9px; }
+#root .tk-cel .tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #ffffff; }
+#root .tk-cel .ilha { position: absolute; left: 50%; top: 14px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #141414; z-index: 5; }
+#root .tk-mk { position: relative; display: inline-block; padding: 0 .1em; }
+#root .tk-mk > i { position: absolute; left: 0; right: 0; top: .08em; bottom: .02em; background: #ff5a1f; transform-origin: 0 50%; z-index: 0; display: block; }
+#root .tk-mk > span { position: relative; z-index: 1; }
+#root .tk-faixa { position: absolute; left: -60px; width: 1200px; height: 84px; background: #ff5a1f; border-top: 5px solid #141414; border-bottom: 5px solid #141414; overflow: hidden; }
+#root .tk-faixa div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 900 44px "Sans"; letter-spacing: .02em; }
+#root .tk-cortina { position: absolute; inset: 0; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+#root .tk-cortina.preta { background: #141414; }
+#root .tk-ficticio { position: absolute; left: 70px; top: 1250px; font: 600 20px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b665e; }
+#root .lt { opacity: 0; }
+#tksolucao_tiktok_sinais-t { position: absolute; left: 70px; top: 300px; width: 950px; font-size: 92px; }
+#tksolucao_tiktok_sinais-nav { left: 60px; top: 560px; }
+#tksolucao_tiktok_sinais-cel { left: 610px; top: 520px; transform: scale(.78); transform-origin: 0 0; }
+#tksolucao_tiktok_sinais-ok1 { left: 90px; top: 1060px; transform: rotate(-3deg); }
+#tksolucao_tiktok_sinais-ok2 { left: 520px; top: 1060px; transform: rotate(3deg); background: #ffffff; }
+#tksolucao_tiktok_sinais-zap { position: absolute; left: 120px; top: 640px; width: 560px; border: 5px solid #141414; border-radius: 26px 26px 26px 8px; background: #e7ffdb; box-shadow: 12px 12px 0 #141414; padding: 24px 30px; font: 400 28px/1.4 "Sans"; color: #141414; }
+#tksolucao_tiktok_sinais-zap b { display: block; font: 800 22px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; color: #1f9d55; margin-bottom: 10px; }
+#tksolucao_tiktok_sinais-zap small { display: block; text-align: right; font-size: 20px; opacity: .6; }
+</style>
+<div id="root" data-composition-id="tksolucao_tiktok_sinais" data-width="1080" data-height="1920" data-duration="7.5">
+<div class="tk-fundo"></div>
+<div class="tk-h" id="tksolucao_tiktok_sinais-t"><span class="pp" style="display:inline-block">Agora,</span> <span class="pp" style="display:inline-block">olha</span> <span class="pp" style="display:inline-block">como</span> <span class="tk-mk"><i></i><span><span class="pp" style="display:inline-block">deveria ser.</span></span></span></div>
+<div class="tk-ficticio" id="tksolucao_tiktok_sinais-fic">Exemplo ilustrativo · site fictício</div>
+<div class="tk-quadro" id="tksolucao_tiktok_sinais-nav" style="width:880px;height:600px"><div class="tk-barra"><i></i><i></i><i></i><b>navalhanorte.com.br</b></div><div class="tk-conteudo"><div id="tksolucao_tiktok_sinais-sd" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1100px;background:#15261f;font-family:'Sans'">
+<div style="display:flex;align-items:center;gap:26px;padding:22px 40px;font:500 17px 'Sans';color:#efe6d2"><b style="font:800 24px 'Serifa';margin-right:auto">Navalha Norte</b><span style="opacity:.75">Corte</span><span style="opacity:.75">Barba</span><span style="opacity:.75">Combo</span><span style="padding:10px 20px;border-radius:30px;background:#c8553d;color:#fff;font-weight:700">Agendar horário</span></div>
+<div style="position:absolute;left:40px;top:120px;width:470px"><div style="font:600 15px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#c8553d;margin-bottom:18px">Barbearia desde 2012</div><div style="font:400 54px/1.02 'Serifa', serif;color:#efe6d2;letter-spacing:-.01em">Corte clássico,<br>atitude moderna.</div>
+<div style="margin-top:20px;font:400 18px/1.45 'Sans';color:#efe6d2;opacity:.75">Atendimento rápido, agenda online e pedido direto no WhatsApp.</div>
+<div style="display:flex;gap:14px;margin-top:26px"><span class="tksolucao_tiktok_sinais-sd-bt" style="display:inline-block;padding:16px 28px;border-radius:40px;background:#c8553d;color:#fff;font:700 19px 'Sans'">Agendar horário</span><span style="display:inline-block;padding:16px 24px;border-radius:40px;border:2px solid #efe6d2;color:#efe6d2;font:600 19px 'Sans'">WhatsApp</span></div></div>
+<div class="tksolucao_tiktok_sinais-sd-arte" style="position:absolute;left:540px;top:110px;width:300px;height:300px"><div style="position:absolute;left:40px;top:10px;width:220px;height:220px;border-radius:50%;border:8px solid #efe6d2;background:repeating-linear-gradient(135deg,#c8553d 0 22px,#efe6d2 22px 44px)"></div><div style="position:absolute;left:115px;top:240px;width:70px;height:26px;border-radius:6px;background:#efe6d2"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:560px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:760px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div></div></div></div></div>
+<div class="tk-cel" id="tksolucao_tiktok_sinais-cel"><div class="tela"><div id="tksolucao_tiktok_sinais-sm" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1300px;background:#15261f;font-family:'Sans'">
+<div style="display:flex;align-items:center;padding:54px 24px 14px;color:#efe6d2"><b style="font:800 21px 'Serifa';margin-right:auto">Navalha Norte</b><span style="width:26px;height:3px;background:#efe6d2;box-shadow:0 8px 0 #efe6d2,0 -8px 0 #efe6d2"></span></div>
+<div class="tksolucao_tiktok_sinais-sm-arte" style="position:relative;margin:16px auto 0;width:210px;height:210px"><div style="position:absolute;left:28px;top:7px;width:154px;height:154px;border-radius:50%;border:5.6px solid #efe6d2;background:repeating-linear-gradient(135deg,#c8553d 0 15.4px,#efe6d2 15.4px 30.8px)"></div><div style="position:absolute;left:80.5px;top:168px;width:49px;height:18.2px;border-radius:4.2px;background:#efe6d2"></div></div>
+<div style="padding:18px 24px 0"><div style="font:600 12px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#c8553d;margin-bottom:12px">Barbearia desde 2012</div><div style="font:400 38px/1.02 'Serifa', serif;color:#efe6d2;letter-spacing:-.01em">Corte clássico,<br>atitude moderna.</div>
+<div style="margin-top:14px;font:400 15px/1.45 'Sans';color:#efe6d2;opacity:.75">Agenda online e pedido direto no WhatsApp.</div>
+<div class="tksolucao_tiktok_sinais-sm-bt" style="margin-top:20px;padding:16px;border-radius:40px;background:#c8553d;color:#fff;font:700 17px 'Sans';text-align:center">Agendar horário</div>
+<div style="margin-top:12px;padding:14px;border-radius:40px;border:2px solid #efe6d2;color:#efe6d2;font:600 16px 'Sans';text-align:center">Falar no WhatsApp</div></div>
+<div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#efe6d2;opacity:.08"></div></div><div class="ilha"></div></div></div>
+<div class="tk-ades" id="tksolucao_tiktok_sinais-ok1">abre na hora</div><div class="tk-ades" id="tksolucao_tiktok_sinais-ok2">perfeito no celular</div>
+<div id="tksolucao_tiktok_sinais-zap"><b>WHATSAPP · NOVO CLIENTE</b>Olá! Vi o site e quero agendar um corte pra sábado.<small>agora ✓✓</small></div>
+<div class="tk-cortina" id="tksolucao_tiktok_sinais-cort"></div><div class="tk-cortina preta" id="tksolucao_tiktok_sinais-cortp"></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tksolucao_tiktok_sinais-cort",{scaleX:1,transformOrigin:"100% 50%"},{scaleX:0,duration:.3,ease:"power3.out"},0);
+tl.fromTo("#tksolucao_tiktok_sinais-t .pp",{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:0.4,stagger:0.05,ease:"expo.out"},0.1);
+tl.fromTo("#tksolucao_tiktok_sinais-t .tk-mk > i",{scaleX:0},{scaleX:1,duration:.32,ease:"expo.out"},1.34);
+
+tl.fromTo("#tksolucao_tiktok_sinais-nav",{y:900,rotation:8},{y:0,rotation:-1.5,duration:.55,ease:"expo.out"},1.6);
+tl.fromTo("#tksolucao_tiktok_sinais-sd",{y:0},{y:-380,duration:1.8,ease:"power2.inOut"},2.4);
+tl.fromTo("#tksolucao_tiktok_sinais-ok1",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-3,duration:0.45,ease:"back.out(2.2)",stagger:0},2.2);
+
+tl.fromTo("#tksolucao_tiktok_sinais-cel",{x:600,rotation:12},{x:0,rotation:3,duration:.5,ease:"expo.out"},3.6);
+tl.to("#tksolucao_tiktok_sinais-nav",{x:-60,scale:.94,duration:.5,ease:"power2.out"},3.6);
+tl.fromTo("#tksolucao_tiktok_sinais-sm",{y:0},{y:-280,duration:1.95,ease:"power2.inOut"},3.9);
+tl.fromTo("#tksolucao_tiktok_sinais-ok2",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:3,duration:0.45,ease:"back.out(2.2)",stagger:0},3.8);
+
+tl.to("#tksolucao_tiktok_sinais-sm .tksolucao_tiktok_sinais-sm-bt",{scale:.9,duration:.1,yoyo:true,repeat:1},5.3);
+tl.to("#tksolucao_tiktok_sinais-nav,#tksolucao_tiktok_sinais-cel,#tksolucao_tiktok_sinais-ok1,#tksolucao_tiktok_sinais-ok2",{opacity:.0,y:80,duration:.25,ease:"power2.in"},5.55);
+tl.fromTo("#tksolucao_tiktok_sinais-zap",{scale:.3,opacity:0,y:200,rotation:-10},{scale:1,opacity:1,y:0,rotation:-2,duration:.55,ease:"back.out(1.8)"},5.7);
+tl.fromTo("#tksolucao_tiktok_sinais-cortp",{scaleX:0,transformOrigin:"0% 50%"},{scaleX:1,duration:.22,ease:"power3.in",immediateRender:false},7.28);
+tl.to("#tksolucao_tiktok_sinais-cortp",{scaleX:0,transformOrigin:"100% 50%",duration:.26,ease:"power3.out"},7.5);
+
+tl.set({}, {}, 7.5);
+window.__timelines["tksolucao_tiktok_sinais"] = tl;
+})();
+</script>
+</template>

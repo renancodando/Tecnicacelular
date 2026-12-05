@@ -1,0 +1,114 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: #f3efe6; color: #141414; }
+#root .tk-fundo { position: absolute; inset: 0; background-color: #f3efe6; background-image: radial-gradient(rgba(20,20,20,.14) 2px, rgba(20,20,20,0) 2.6px); background-size: 40px 40px; }
+#root .tk-h { font-family: "Sans"; font-weight: 900; letter-spacing: -.025em; line-height: .94; }
+#root .tk-tag { font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+#root .tk-ades { position: absolute; display: inline-block; padding: 14px 28px; border: 4px solid #141414; border-radius: 16px; background: #ff5a1f; color: #141414; box-shadow: 7px 7px 0 #141414; font: 800 38px "Sans"; white-space: nowrap; }
+#root .tk-ades.claro { background: #ffffff; }
+#root .tk-quadro { position: absolute; border: 5px solid #141414; border-radius: 26px; box-shadow: 14px 14px 0 #141414; background: #ffffff; overflow: hidden; }
+#root .tk-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; border-bottom: 5px solid #141414; background: #ffffff; display: flex; align-items: center; gap: 10px; padding: 0 20px; z-index: 2; }
+#root .tk-barra i { width: 16px; height: 16px; border: 3px solid #141414; border-radius: 4px; display: block; }
+#root .tk-barra b { margin-left: 12px; flex: 1; height: 32px; border: 3px solid #141414; border-radius: 16px; font: 500 17px ui-monospace, 'DejaVu Sans Mono', monospace; display: flex; align-items: center; padding-left: 16px; color: #141414; }
+#root .tk-conteudo { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#root .tk-cel { position: absolute; width: 380px; height: 780px; border: 6px solid #141414; border-radius: 58px; background: #141414; box-shadow: 14px 14px 0 #141414; padding: 9px; }
+#root .tk-cel .tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #ffffff; }
+#root .tk-cel .ilha { position: absolute; left: 50%; top: 14px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #141414; z-index: 5; }
+#root .tk-mk { position: relative; display: inline-block; padding: 0 .1em; }
+#root .tk-mk > i { position: absolute; left: 0; right: 0; top: .08em; bottom: .02em; background: #ff5a1f; transform-origin: 0 50%; z-index: 0; display: block; }
+#root .tk-mk > span { position: relative; z-index: 1; }
+#root .tk-faixa { position: absolute; left: -60px; width: 1200px; height: 84px; background: #ff5a1f; border-top: 5px solid #141414; border-bottom: 5px solid #141414; overflow: hidden; }
+#root .tk-faixa div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 900 44px "Sans"; letter-spacing: .02em; }
+#root .tk-cortina { position: absolute; inset: 0; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+#root .tk-cortina.preta { background: #141414; }
+#root .tk-ficticio { position: absolute; left: 70px; top: 1250px; font: 600 20px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b665e; }
+#root .lt { opacity: 0; }
+#tkcta_tiktok_orcamento-caixa { position: absolute; left: 70px; top: 520px; width: 940px; height: 120px; border: 5px solid #141414; border-radius: 60px; background: #ffffff; box-shadow: 10px 10px 0 #141414; display: flex; align-items: center; padding: 0 30px; gap: 22px; }
+#tkcta_tiktok_orcamento-caixa i { width: 66px; height: 66px; border-radius: 50%; background: #ff5a1f; border: 4px solid #141414; display: block; }
+#tkcta_tiktok_orcamento-txt { position: relative; flex: 1; height: 60px; font: 700 44px/60px "Sans"; }
+#tkcta_tiktok_orcamento-txt > div { position: absolute; left: 0; top: 0; }
+#tkcta_tiktok_orcamento-env { width: 74px; height: 74px; border-radius: 50%; background: #141414; }
+#tkcta_tiktok_orcamento-t1 { position: absolute; left: 70px; top: 300px; width: 950px; font-size: 92px; }
+#tkcta_tiktok_orcamento-grande { position: absolute; left: 0; width: 1080px; top: 720px; white-space: nowrap; text-align: center; font: 900 250px/1 "Sans"; letter-spacing: -.04em; color: #ff5a1f; -webkit-text-stroke: 14px #141414; paint-order: stroke fill; }
+#tkcta_tiktok_orcamento-ou { left: 300px; top: 1010px; transform: rotate(-2deg); background: #ffffff; font-size: 32px; }
+#tkcta_tiktok_orcamento-final { position: absolute; inset: 0; background: #141414; opacity: 0; }
+#tkcta_tiktok_orcamento-logo { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font: 900 170px/1 "Sans"; letter-spacing: -.03em; color: #f3efe6; }
+#tkcta_tiktok_orcamento-barra { position: absolute; left: 290px; top: 830px; width: 500px; height: 22px; background: #ff5a1f; transform-origin: 0 50%; }
+#tkcta_tiktok_orcamento-slogan { position: absolute; left: 90px; width: 900px; top: 900px; text-align: center; font: 700 48px/1.12 "Sans"; color: #f3efe6; }
+#tkcta_tiktok_orcamento-acao { position: absolute; left: 90px; width: 900px; top: 1060px; text-align: center; font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #ff5a1f; }
+</style>
+<div id="root" data-composition-id="tkcta_tiktok_orcamento" data-width="1080" data-height="1920" data-duration="8.5">
+<div class="tk-fundo"></div><div id="tkcta_tiktok_orcamento-cam" style="position:absolute;inset:0">
+<div class="tk-h" id="tkcta_tiktok_orcamento-t1"><span class="pp" style="display:inline-block">Quer</span> <span class="pp" style="display:inline-block">ver</span> <span class="pp" style="display:inline-block">como</span> <span class="pp" style="display:inline-block">ficaria</span> <span class="pp" style="display:inline-block">o</span> <span class="tk-mk"><i></i><span><span class="pp" style="display:inline-block">seu?</span></span></span></div>
+<div id="tkcta_tiktok_orcamento-caixa"><i></i><div id="tkcta_tiktok_orcamento-txt"><div id="tkcta_tiktok_orcamento-d0"><span class="lt">S</span><span class="lt">I</span><span class="lt">T</span><span class="lt">E</span></div></div><div id="tkcta_tiktok_orcamento-env"></div></div>
+<div id="tkcta_tiktok_orcamento-grande">SITE</div>
+<div class="tk-ades" id="tkcta_tiktok_orcamento-ou">ou chama no direct</div></div>
+<div id="tkcta_tiktok_orcamento-final"><div id="tkcta_tiktok_orcamento-logo">RNCWEB</div><div id="tkcta_tiktok_orcamento-barra"></div>
+<div id="tkcta_tiktok_orcamento-slogan">Sites feitos do zero<br>pro seu negócio.</div><div id="tkcta_tiktok_orcamento-acao">Comente SITE · chame no direct</div><div class="tk-faixa" id="tkcta_tiktok_orcamento-fx" style="top:1300px;transform:rotate(-3deg)"><div id="tkcta_tiktok_orcamento-fx-t">COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT  ✦  COMENTE SITE  ✦  CHAME NO DIRECT</div></div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tkcta_tiktok_orcamento-fx-t",{x:-1400},{x:-400,duration:8.5,ease:"none"},0);
+tl.fromTo("#tkcta_tiktok_orcamento-cam",{scale:1},{scale:1.07,duration:6.263,ease:"sine.inOut"},0);
+tl.fromTo("#tkcta_tiktok_orcamento-logo",{scale:1},{scale:1.08,duration:2.237,ease:"sine.out",immediateRender:false},6.863);
+tl.fromTo("#tkcta_tiktok_orcamento-grande",{y:0},{y:-24,duration:.6,yoyo:true,repeat:4,ease:"sine.inOut",immediateRender:false},4.08);
+tl.fromTo("#tkcta_tiktok_orcamento-t1 .pp",{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:0.4,stagger:0.05,ease:"expo.out"},0.05);
+tl.fromTo("#tkcta_tiktok_orcamento-t1 .tk-mk > i",{scaleX:0},{scaleX:1,duration:.32,ease:"expo.out"},0.5);
+
+tl.fromTo("#tkcta_tiktok_orcamento-caixa",{y:500,scale:.7},{y:0,scale:1,duration:.5,ease:"back.out(1.6)"},0.15);
+tl.set("#tkcta_tiktok_orcamento-d0 .lt:nth-child(1)",{opacity:1},2.48);
+tl.set("#tkcta_tiktok_orcamento-d0 .lt:nth-child(2)",{opacity:1},2.54);
+tl.set("#tkcta_tiktok_orcamento-d0 .lt:nth-child(3)",{opacity:1},2.6);
+tl.set("#tkcta_tiktok_orcamento-d0 .lt:nth-child(4)",{opacity:1},2.66);
+tl.to("#tkcta_tiktok_orcamento-env",{backgroundColor:"#ff5a1f",scale:.85,duration:.1,yoyo:true,repeat:1},3.53);
+tl.fromTo("#tkcta_tiktok_orcamento-grande",{scale:3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-3,duration:.45,ease:"expo.out"},3.63);
+tl.fromTo("#tkcta_tiktok_orcamento-ou",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-2,duration:0.45,ease:"back.out(2.2)",stagger:0},4.23);
+
+tl.to("#tkcta_tiktok_orcamento-final",{opacity:1,duration:.01},6.263);
+tl.fromTo("#tkcta_tiktok_orcamento-final",{clipPath:"circle(0% at 50% 45%)"},{clipPath:"circle(130% at 50% 45%)",duration:.6,ease:"expo.out"},6.263);
+tl.fromTo("#tkcta_tiktok_orcamento-logo",{y:120,opacity:0},{y:0,opacity:1,duration:.5,ease:"expo.out"},6.413);
+tl.fromTo("#tkcta_tiktok_orcamento-barra",{scaleX:0},{scaleX:1,duration:.45,ease:"expo.out"},6.613);
+tl.fromTo("#tkcta_tiktok_orcamento-slogan,#tkcta_tiktok_orcamento-acao",{y:40,opacity:0},{y:0,opacity:1,duration:.45,stagger:.12,ease:"expo.out"},6.763);
+
+tl.set({}, {}, 8.5);
+window.__timelines["tkcta_tiktok_orcamento"] = tl;
+})();
+</script>
+</template>

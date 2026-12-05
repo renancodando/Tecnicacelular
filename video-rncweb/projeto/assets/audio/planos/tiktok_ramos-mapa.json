@@ -1,0 +1,26 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4,
+  "cena": "tkramosgancho_tiktok_ramos"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 4,
+  "fim": 9,
+  "cena": "tkramos_tiktok_ramos"
+ },
+ {
+  "tipo": "subida",
+  "inicio": 9,
+  "fim": 13,
+  "cena": "tkgrade_tiktok_ramos"
+ },
+ {
+  "tipo": "final",
+  "inicio": 13,
+  "fim": 21.5,
+  "cena": "tkcta_tiktok_ramos"
+ }
+]

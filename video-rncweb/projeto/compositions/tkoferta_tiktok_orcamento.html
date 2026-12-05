@@ -1,0 +1,87 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: #f3efe6; color: #141414; }
+#root .tk-fundo { position: absolute; inset: 0; background-color: #f3efe6; background-image: radial-gradient(rgba(20,20,20,.14) 2px, rgba(20,20,20,0) 2.6px); background-size: 40px 40px; }
+#root .tk-h { font-family: "Sans"; font-weight: 900; letter-spacing: -.025em; line-height: .94; }
+#root .tk-tag { font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+#root .tk-ades { position: absolute; display: inline-block; padding: 14px 28px; border: 4px solid #141414; border-radius: 16px; background: #ff5a1f; color: #141414; box-shadow: 7px 7px 0 #141414; font: 800 38px "Sans"; white-space: nowrap; }
+#root .tk-ades.claro { background: #ffffff; }
+#root .tk-quadro { position: absolute; border: 5px solid #141414; border-radius: 26px; box-shadow: 14px 14px 0 #141414; background: #ffffff; overflow: hidden; }
+#root .tk-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; border-bottom: 5px solid #141414; background: #ffffff; display: flex; align-items: center; gap: 10px; padding: 0 20px; z-index: 2; }
+#root .tk-barra i { width: 16px; height: 16px; border: 3px solid #141414; border-radius: 4px; display: block; }
+#root .tk-barra b { margin-left: 12px; flex: 1; height: 32px; border: 3px solid #141414; border-radius: 16px; font: 500 17px ui-monospace, 'DejaVu Sans Mono', monospace; display: flex; align-items: center; padding-left: 16px; color: #141414; }
+#root .tk-conteudo { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#root .tk-cel { position: absolute; width: 380px; height: 780px; border: 6px solid #141414; border-radius: 58px; background: #141414; box-shadow: 14px 14px 0 #141414; padding: 9px; }
+#root .tk-cel .tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #ffffff; }
+#root .tk-cel .ilha { position: absolute; left: 50%; top: 14px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #141414; z-index: 5; }
+#root .tk-mk { position: relative; display: inline-block; padding: 0 .1em; }
+#root .tk-mk > i { position: absolute; left: 0; right: 0; top: .08em; bottom: .02em; background: #ff5a1f; transform-origin: 0 50%; z-index: 0; display: block; }
+#root .tk-mk > span { position: relative; z-index: 1; }
+#root .tk-faixa { position: absolute; left: -60px; width: 1200px; height: 84px; background: #ff5a1f; border-top: 5px solid #141414; border-bottom: 5px solid #141414; overflow: hidden; }
+#root .tk-faixa div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 900 44px "Sans"; letter-spacing: .02em; }
+#root .tk-cortina { position: absolute; inset: 0; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+#root .tk-cortina.preta { background: #141414; }
+#root .tk-ficticio { position: absolute; left: 70px; top: 1250px; font: 600 20px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b665e; }
+#root .lt { opacity: 0; }
+.tkoferta_tiktok_orcamento-card { position: absolute; left: 90px; width: 900px; padding: 40px 46px; border: 5px solid #141414; border-radius: 28px; box-shadow: 14px 14px 0 #141414; }
+.tkoferta_tiktok_orcamento-card b { display: block; font: 900 72px/0.98 "Sans"; letter-spacing: -.03em; }
+.tkoferta_tiktok_orcamento-card span { display: block; margin-top: 14px; font: 500 30px "Sans"; }
+#tkoferta_tiktok_orcamento-c1 { top: 330px; background: #ffffff; transform: rotate(-2deg); }
+#tkoferta_tiktok_orcamento-c2 { top: 650px; background: #ff5a1f; transform: rotate(1.5deg); }
+#tkoferta_tiktok_orcamento-nota { position: absolute; left: 90px; width: 900px; top: 1010px; text-align: center; font: 500 24px ui-monospace, 'DejaVu Sans Mono', monospace; color: #6b665e; }
+</style>
+<div id="root" data-composition-id="tkoferta_tiktok_orcamento" data-width="1080" data-height="1920" data-duration="4.5">
+<div class="tk-fundo"></div>
+<div class="tkoferta_tiktok_orcamento-card" id="tkoferta_tiktok_orcamento-c1"><b>Sem mensalidade obrigatória</b><span>no desenvolvimento do seu site</span></div>
+<div class="tkoferta_tiktok_orcamento-card" id="tkoferta_tiktok_orcamento-c2"><b>1 mês de manutenção grátis</b><span>pra começar com tudo funcionando</span></div>
+<div id="tkoferta_tiktok_orcamento-nota">Condições conforme a proposta comercial.</div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#tkoferta_tiktok_orcamento-c1",{x:-1200,rotation:-14},{x:0,rotation:-2,duration:.5,ease:"expo.out"},0.1);
+tl.fromTo("#tkoferta_tiktok_orcamento-c2",{x:1200,rotation:14},{x:0,rotation:1.5,duration:.5,ease:"expo.out"},2.09);
+tl.fromTo("#tkoferta_tiktok_orcamento-nota",{opacity:0},{opacity:1,duration:.4},2.49);
+tl.to("#tkoferta_tiktok_orcamento-c1,#tkoferta_tiktok_orcamento-c2,#tkoferta_tiktok_orcamento-nota",{y:-1500,duration:.35,ease:"power3.in",stagger:.04},4.12);
+
+tl.set({}, {}, 4.5);
+window.__timelines["tkoferta_tiktok_orcamento"] = tl;
+})();
+</script>
+</template>

@@ -1,0 +1,38 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4,
+  "cena": "tksinaisgancho_tiktok_sinais"
+ },
+ {
+  "tipo": "tensao",
+  "inicio": 4,
+  "fim": 8,
+  "cena": "tksinal_tiktok_sinais1"
+ },
+ {
+  "tipo": "tensao",
+  "inicio": 8,
+  "fim": 11.5,
+  "cena": "tksinal_tiktok_sinais2"
+ },
+ {
+  "tipo": "tensao",
+  "inicio": 11.5,
+  "fim": 15.5,
+  "cena": "tksinal_tiktok_sinais3"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 15.5,
+  "fim": 23,
+  "cena": "tksolucao_tiktok_sinais"
+ },
+ {
+  "tipo": "final",
+  "inicio": 23,
+  "fim": 29.5,
+  "cena": "tkcta_tiktok_sinais"
+ }
+]

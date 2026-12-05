@@ -1,0 +1,152 @@
+<template>
+<style>
+
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Serifa"; src: url("assets/fonts/noto-serif-display-italico.woff2") format("woff2"); font-style: italic; font-weight: 100 900; }
+@font-face { font-family: "Sans"; src: url("assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; }
+#root { position: absolute; inset: 0; overflow: hidden; background: #0b0a09; color: #f4e9dd; font-family: "Sans", sans-serif; }
+#root .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#root .fundo { background: radial-gradient(120% 70% at 50% 42%, #1c140d 0%, #0d0b09 55%, #060504 100%); }
+#root .palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 50% 45%; }
+#root .obj { position: absolute; transform-style: preserve-3d; }
+#root .rotulo { font-family: "Sans"; font-weight: 500; font-size: 30px; letter-spacing: .32em; text-transform: uppercase; color: #d9a06a; }
+#root .serifa { font-family: "Serifa", serif; font-weight: 400; letter-spacing: -0.015em; }
+#root .italico { font-family: "Serifa", serif; font-style: italic; font-weight: 400; }
+#root .ouro { color: #f3c995; }
+#root .bloco { position: absolute; left: 130px; width: 820px; text-align: center; }
+#root .pal { display: inline-block; will-change: transform, opacity; }
+#root .navegador { position: absolute; width: 960px; height: 652px; border-radius: 22px; overflow: hidden; background: #141210;
+  box-shadow: 0 60px 120px rgba(0,0,0,.65), 0 0 0 1.5px rgba(217,160,106,.35), inset 0 1px 0 rgba(255,255,255,.06); }
+#root .navegador .barra { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: linear-gradient(#1d1915, #15120f); display: flex; align-items: center; gap: 12px; padding: 0 22px; }
+#root .navegador .barra i { width: 13px; height: 13px; border-radius: 50%; background: rgba(244,233,221,.18); display: block; }
+#root .navegador .barra b { margin-left: 18px; flex: 1; height: 30px; border-radius: 15px; background: rgba(255,255,255,.06); color: rgba(244,233,221,.62); font: 400 17px "Sans"; display: flex; align-items: center; padding-left: 18px; letter-spacing: .02em; }
+#root .navegador .tela { position: absolute; left: 0; top: 52px; width: 960px; height: 600px; overflow: hidden; }
+#root .navegador video, #root .navegador .tela > .v { position: absolute; left: 0; top: 0; width: 960px; height: 600px; object-fit: cover; }
+#root .celular { position: absolute; width: 420px; height: 880px; border-radius: 64px; background: #0e0c0a; padding: 14px;
+  box-shadow: 0 70px 120px rgba(0,0,0,.7), 0 0 0 2px #3a2c1f, 0 0 0 4px rgba(217,160,106,.45), inset 0 0 0 2px #000; }
+#root .celular .tela { position: absolute; left: 14px; top: 14px; width: 392px; height: 852px; border-radius: 51px; overflow: hidden; background: #000; }
+#root .celular video { position: absolute; left: 0; top: 0; width: 392px; height: 852px; object-fit: cover; }
+#root .celular .ilha { position: absolute; left: 50%; top: 26px; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 3; }
+#root .celular .reflexo, #root .navegador .reflexo { position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(255,224,179,.06) 100%); }
+#root .sombra { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); }
+#root .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 40px;
+  background: rgba(20,16,12,.72); border: 1.5px solid rgba(217,160,106,.42); color: #fbeee2; font: 500 30px "Sans"; letter-spacing: .04em; backdrop-filter: blur(6px); }
+#root .chip i { width: 12px; height: 12px; border-radius: 50%; background: #d9a06a; box-shadow: 0 0 18px #d9a06a; display: block; }
+#root .feixe { position: absolute; width: 360px; height: 2600px; background: linear-gradient(90deg, rgba(255,214,160,0), rgba(255,214,160,.10), rgba(255,214,160,0)); filter: blur(30px); }
+#root .poeira { position: absolute; border-radius: 50%; background: #ffe0b3; }
+
+#root { background: #f3efe6; color: #141414; }
+#root .tk-fundo { position: absolute; inset: 0; background-color: #f3efe6; background-image: radial-gradient(rgba(20,20,20,.14) 2px, rgba(20,20,20,0) 2.6px); background-size: 40px 40px; }
+#root .tk-h { font-family: "Sans"; font-weight: 900; letter-spacing: -.025em; line-height: .94; }
+#root .tk-tag { font: 600 26px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+#root .tk-ades { position: absolute; display: inline-block; padding: 14px 28px; border: 4px solid #141414; border-radius: 16px; background: #ff5a1f; color: #141414; box-shadow: 7px 7px 0 #141414; font: 800 38px "Sans"; white-space: nowrap; }
+#root .tk-ades.claro { background: #ffffff; }
+#root .tk-quadro { position: absolute; border: 5px solid #141414; border-radius: 26px; box-shadow: 14px 14px 0 #141414; background: #ffffff; overflow: hidden; }
+#root .tk-barra { position: absolute; left: 0; top: 0; right: 0; height: 56px; border-bottom: 5px solid #141414; background: #ffffff; display: flex; align-items: center; gap: 10px; padding: 0 20px; z-index: 2; }
+#root .tk-barra i { width: 16px; height: 16px; border: 3px solid #141414; border-radius: 4px; display: block; }
+#root .tk-barra b { margin-left: 12px; flex: 1; height: 32px; border: 3px solid #141414; border-radius: 16px; font: 500 17px ui-monospace, 'DejaVu Sans Mono', monospace; display: flex; align-items: center; padding-left: 16px; color: #141414; }
+#root .tk-conteudo { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; overflow: hidden; }
+#root .tk-cel { position: absolute; width: 380px; height: 780px; border: 6px solid #141414; border-radius: 58px; background: #141414; box-shadow: 14px 14px 0 #141414; padding: 9px; }
+#root .tk-cel .tela { position: relative; width: 100%; height: 100%; border-radius: 46px; overflow: hidden; background: #ffffff; }
+#root .tk-cel .ilha { position: absolute; left: 50%; top: 14px; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #141414; z-index: 5; }
+#root .tk-mk { position: relative; display: inline-block; padding: 0 .1em; }
+#root .tk-mk > i { position: absolute; left: 0; right: 0; top: .08em; bottom: .02em; background: #ff5a1f; transform-origin: 0 50%; z-index: 0; display: block; }
+#root .tk-mk > span { position: relative; z-index: 1; }
+#root .tk-faixa { position: absolute; left: -60px; width: 1200px; height: 84px; background: #ff5a1f; border-top: 5px solid #141414; border-bottom: 5px solid #141414; overflow: hidden; }
+#root .tk-faixa div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 900 44px "Sans"; letter-spacing: .02em; }
+#root .tk-cortina { position: absolute; inset: 0; background: #ff5a1f; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; }
+#root .tk-cortina.preta { background: #141414; }
+#root .tk-ficticio { position: absolute; left: 70px; top: 1250px; font: 600 20px ui-monospace, 'DejaVu Sans Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b665e; }
+#root .lt { opacity: 0; }
+.tkramos_tiktok_ramos-q { position: absolute; inset: 0; opacity: 0; }
+.tkramos_tiktok_ramos-rot { left: 70px; top: 290px; font-size: 64px; padding: 14px 32px; }
+.tkramos_tiktok_ramos-nav { left: 60px; top: 470px; }
+.tkramos_tiktok_ramos-cel { left: 330px; top: 420px; transform: scale(.86); transform-origin: 50% 0; }
+</style>
+<div id="root" data-composition-id="tkramos_tiktok_ramos" data-width="1080" data-height="1920" data-duration="5">
+<div class="tk-fundo"></div><div class="tk-ficticio" id="tkramos_tiktok_ramos-fic">Exemplo ilustrativo · site fictício</div><div class="tkramos_tiktok_ramos-q" id="tkramos_tiktok_ramos-q0"><div style="position:absolute;left:0;top:0;width:1080px;height:240px;background:#c8553d;border-bottom:5px solid #141414"></div>
+<div class="tk-ades tkramos_tiktok_ramos-rot" id="tkramos_tiktok_ramos-q0-r" style="background:#c8553d;color:#15261f">Barbearia</div>
+<div class="tkramos_tiktok_ramos-nav" style="position:absolute"><div class="tk-quadro" id="tkramos_tiktok_ramos-q0-a" style="width:960px;height:640px"><div class="tk-barra"><i></i><i></i><i></i><b>navalhanorte.com.br</b></div><div class="tk-conteudo"><div id="tkramos_tiktok_ramos-q0-s" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1100px;background:#15261f;font-family:'Sans'">
+<div style="display:flex;align-items:center;gap:26px;padding:22px 40px;font:500 17px 'Sans';color:#efe6d2"><b style="font:800 24px 'Serifa';margin-right:auto">Navalha Norte</b><span style="opacity:.75">Corte</span><span style="opacity:.75">Barba</span><span style="opacity:.75">Combo</span><span style="padding:10px 20px;border-radius:30px;background:#c8553d;color:#fff;font-weight:700">Agendar horário</span></div>
+<div style="position:absolute;left:40px;top:120px;width:470px"><div style="font:600 15px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#c8553d;margin-bottom:18px">Barbearia desde 2012</div><div style="font:400 54px/1.02 'Serifa', serif;color:#efe6d2;letter-spacing:-.01em">Corte clássico,<br>atitude moderna.</div>
+<div style="margin-top:20px;font:400 18px/1.45 'Sans';color:#efe6d2;opacity:.75">Atendimento rápido, agenda online e pedido direto no WhatsApp.</div>
+<div style="display:flex;gap:14px;margin-top:26px"><span class="tkramos_tiktok_ramos-q0-s-bt" style="display:inline-block;padding:16px 28px;border-radius:40px;background:#c8553d;color:#fff;font:700 19px 'Sans'">Agendar horário</span><span style="display:inline-block;padding:16px 24px;border-radius:40px;border:2px solid #efe6d2;color:#efe6d2;font:600 19px 'Sans'">WhatsApp</span></div></div>
+<div class="tkramos_tiktok_ramos-q0-s-arte" style="position:absolute;left:540px;top:110px;width:300px;height:300px"><div style="position:absolute;left:40px;top:10px;width:220px;height:220px;border-radius:50%;border:8px solid #efe6d2;background:repeating-linear-gradient(135deg,#c8553d 0 22px,#efe6d2 22px 44px)"></div><div style="position:absolute;left:115px;top:240px;width:70px;height:26px;border-radius:6px;background:#efe6d2"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:560px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:760px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#efe6d2;opacity:.08"></div></div></div></div></div></div></div><div class="tkramos_tiktok_ramos-q" id="tkramos_tiktok_ramos-q1"><div style="position:absolute;left:0;top:0;width:1080px;height:240px;background:#e0457b;border-bottom:5px solid #141414"></div>
+<div class="tk-ades tkramos_tiktok_ramos-rot" id="tkramos_tiktok_ramos-q1-r" style="background:#e0457b;color:#fbe3e8">Confeitaria</div>
+<div class="tkramos_tiktok_ramos-cel" style="position:absolute"><div class="tk-cel" id="tkramos_tiktok_ramos-q1-a"><div class="tela"><div id="tkramos_tiktok_ramos-q1-s" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1300px;background:#fbe3e8;font-family:'Sans'">
+<div style="display:flex;align-items:center;padding:54px 24px 14px;color:#4a2c2a"><b style="font:800 21px 'Serifa';margin-right:auto">Ateliê Açúcar</b><span style="width:26px;height:3px;background:#4a2c2a;box-shadow:0 8px 0 #4a2c2a,0 -8px 0 #4a2c2a"></span></div>
+<div class="tkramos_tiktok_ramos-q1-s-arte" style="position:relative;margin:16px auto 0;width:210px;height:210px"><div style="position:absolute;left:14px;top:119px;width:182px;height:56px;border-radius:12.6px 12.6px 7px 7px;background:#fff;border:3.5px solid #4a2c2a"></div><div style="position:absolute;left:35px;top:70px;width:140px;height:51.8px;border-radius:12.6px 12.6px 7px 7px;background:#e0457b;border:3.5px solid #4a2c2a"></div><div style="position:absolute;left:59.5px;top:28px;width:91px;height:44.8px;border-radius:12.6px 12.6px 7px 7px;background:#fff;border:3.5px solid #4a2c2a"></div><div style="position:absolute;left:96.6px;top:4.2px;width:16.8px;height:25.2px;border-radius:50% 50% 40% 40%;background:#e0457b;border:2.8px solid #4a2c2a"></div></div>
+<div style="padding:18px 24px 0"><div style="font:600 12px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#e0457b;margin-bottom:12px">Confeitaria artesanal</div><div style="font:italic 400 38px/1.02 'Serifa', serif;color:#4a2c2a;letter-spacing:-.01em">Bolos que viram<br>lembrança.</div>
+<div style="margin-top:14px;font:400 15px/1.45 'Sans';color:#4a2c2a;opacity:.75">Agenda online e pedido direto no WhatsApp.</div>
+<div class="tkramos_tiktok_ramos-q1-s-bt" style="margin-top:20px;padding:16px;border-radius:40px;background:#e0457b;color:#fff;font:700 17px 'Sans';text-align:center">Encomendar</div>
+<div style="margin-top:12px;padding:14px;border-radius:40px;border:2px solid #4a2c2a;color:#4a2c2a;font:600 16px 'Sans';text-align:center">Falar no WhatsApp</div></div>
+<div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#4a2c2a;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#4a2c2a;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#4a2c2a;opacity:.08"></div></div><div class="ilha"></div></div></div></div></div><div class="tkramos_tiktok_ramos-q" id="tkramos_tiktok_ramos-q2"><div style="position:absolute;left:0;top:0;width:1080px;height:240px;background:#5f8a6a;border-bottom:5px solid #141414"></div>
+<div class="tk-ades tkramos_tiktok_ramos-rot" id="tkramos_tiktok_ramos-q2-r" style="background:#5f8a6a;color:#e9eee6">Clínica de estética</div>
+<div class="tkramos_tiktok_ramos-nav" style="position:absolute"><div class="tk-quadro" id="tkramos_tiktok_ramos-q2-a" style="width:960px;height:640px"><div class="tk-barra"><i></i><i></i><i></i><b>lumeestetica.com.br</b></div><div class="tk-conteudo"><div id="tkramos_tiktok_ramos-q2-s" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1100px;background:#e9eee6;font-family:'Sans'">
+<div style="display:flex;align-items:center;gap:26px;padding:22px 40px;font:500 17px 'Sans';color:#22302a"><b style="font:800 24px 'Sans';margin-right:auto">Lume Estética</b><span style="opacity:.75">Facial</span><span style="opacity:.75">Corporal</span><span style="opacity:.75">Laser</span><span style="padding:10px 20px;border-radius:30px;background:#5f8a6a;color:#fff;font-weight:700">Agendar avaliação</span></div>
+<div style="position:absolute;left:40px;top:120px;width:470px"><div style="font:600 15px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#5f8a6a;margin-bottom:18px">Clínica de estética</div><div style="font:300 54px/1.02 'Sans', sans-serif;color:#22302a;letter-spacing:-.03em">Sua pele no<br>seu melhor tempo.</div>
+<div style="margin-top:20px;font:400 18px/1.45 'Sans';color:#22302a;opacity:.75">Atendimento rápido, agenda online e pedido direto no WhatsApp.</div>
+<div style="display:flex;gap:14px;margin-top:26px"><span class="tkramos_tiktok_ramos-q2-s-bt" style="display:inline-block;padding:16px 28px;border-radius:40px;background:#5f8a6a;color:#fff;font:700 19px 'Sans'">Agendar avaliação</span><span style="display:inline-block;padding:16px 24px;border-radius:40px;border:2px solid #22302a;color:#22302a;font:600 19px 'Sans'">WhatsApp</span></div></div>
+<div class="tkramos_tiktok_ramos-q2-s-arte" style="position:absolute;left:540px;top:110px;width:300px;height:300px"><div style="position:absolute;left:30px;top:10px;width:240px;height:240px;border-radius:50%;border:3px solid #5f8a6a;opacity:1"></div><div style="position:absolute;left:60px;top:40px;width:180px;height:180px;border-radius:50%;border:3px solid #5f8a6a;opacity:0.8"></div><div style="position:absolute;left:90px;top:70px;width:120px;height:120px;border-radius:50%;border:3px solid #5f8a6a;opacity:0.6"></div><div style="position:absolute;left:118px;top:92px;width:64px;height:80px;border-radius:0 70% 0 70%;background:#5f8a6a"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:560px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:760px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#22302a;opacity:.08"></div></div></div></div></div></div></div><div class="tkramos_tiktok_ramos-q" id="tkramos_tiktok_ramos-q3"><div style="position:absolute;left:0;top:0;width:1080px;height:240px;background:#1d3ec2;border-bottom:5px solid #141414"></div>
+<div class="tk-ades tkramos_tiktok_ramos-rot" id="tkramos_tiktok_ramos-q3-r" style="background:#1d3ec2;color:#ffd23f">Pet shop</div>
+<div class="tkramos_tiktok_ramos-cel" style="position:absolute"><div class="tk-cel" id="tkramos_tiktok_ramos-q3-a"><div class="tela"><div id="tkramos_tiktok_ramos-q3-s" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1300px;background:#ffd23f;font-family:'Sans'">
+<div style="display:flex;align-items:center;padding:54px 24px 14px;color:#121212"><b style="font:800 21px 'Sans';margin-right:auto">Patas & Cia</b><span style="width:26px;height:3px;background:#121212;box-shadow:0 8px 0 #121212,0 -8px 0 #121212"></span></div>
+<div class="tkramos_tiktok_ramos-q3-s-arte" style="position:relative;margin:16px auto 0;width:210px;height:210px"><div style="position:absolute;left:56px;top:77px;width:98px;height:84px;border-radius:50%;background:#1d3ec2"></div><div style="position:absolute;left:28px;top:35px;width:35px;height:43.4px;border-radius:50%;background:#1d3ec2"></div><div style="position:absolute;left:66.5px;top:7px;width:35px;height:43.4px;border-radius:50%;background:#1d3ec2"></div><div style="position:absolute;left:115.5px;top:7px;width:35px;height:43.4px;border-radius:50%;background:#1d3ec2"></div><div style="position:absolute;left:154px;top:35px;width:35px;height:43.4px;border-radius:50%;background:#1d3ec2"></div></div>
+<div style="padding:18px 24px 0"><div style="font:600 12px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#1d3ec2;margin-bottom:12px">Pet shop · banho e tosa</div><div style="font:900 38px/1.02 'Sans', sans-serif;color:#121212;letter-spacing:-.03em">Banho, tosa<br>e muito carinho.</div>
+<div style="margin-top:14px;font:400 15px/1.45 'Sans';color:#121212;opacity:.75">Agenda online e pedido direto no WhatsApp.</div>
+<div class="tkramos_tiktok_ramos-q3-s-bt" style="margin-top:20px;padding:16px;border-radius:40px;background:#1d3ec2;color:#fff;font:700 17px 'Sans';text-align:center">Agendar banho</div>
+<div style="margin-top:12px;padding:14px;border-radius:40px;border:2px solid #121212;color:#121212;font:600 16px 'Sans';text-align:center">Falar no WhatsApp</div></div>
+<div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#121212;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#121212;opacity:.08"></div><div style="margin:16px 24px 0;height:120px;border-radius:18px;background:#121212;opacity:.08"></div></div><div class="ilha"></div></div></div></div></div><div class="tkramos_tiktok_ramos-q" id="tkramos_tiktok_ramos-q4"><div style="position:absolute;left:0;top:0;width:1080px;height:240px;background:#e63b2e;border-bottom:5px solid #141414"></div>
+<div class="tk-ades tkramos_tiktok_ramos-rot" id="tkramos_tiktok_ramos-q4-r" style="background:#e63b2e;color:#fff">Academia</div>
+<div class="tkramos_tiktok_ramos-nav" style="position:absolute"><div class="tk-quadro" id="tkramos_tiktok_ramos-q4-a" style="width:960px;height:640px"><div class="tk-barra"><i></i><i></i><i></i><b>ferro24.com.br</b></div><div class="tk-conteudo"><div id="tkramos_tiktok_ramos-q4-s" data-layout-allow-overlap style="position:absolute;left:0;top:0;width:100%;height:1100px;background:#111111;font-family:'Sans'">
+<div style="display:flex;align-items:center;gap:26px;padding:22px 40px;font:500 17px 'Sans';color:#ffffff"><b style="font:800 24px 'Sans';margin-right:auto">Ferro 24</b><span style="opacity:.75">Musculação</span><span style="opacity:.75">Funcional</span><span style="opacity:.75">Lutas</span><span style="padding:10px 20px;border-radius:30px;background:#e63b2e;color:#fff;font-weight:700">Aula experimental</span></div>
+<div style="position:absolute;left:40px;top:120px;width:470px"><div style="font:600 15px ui-monospace, 'DejaVu Sans Mono', monospace;letter-spacing:.1em;text-transform:uppercase;color:#e63b2e;margin-bottom:18px">Academia 24 horas</div><div style="font:900 54px/1.02 'Sans', sans-serif;color:#ffffff;letter-spacing:-.03em">TREINE<br>SEM DESCULPA.</div>
+<div style="margin-top:20px;font:400 18px/1.45 'Sans';color:#ffffff;opacity:.75">Atendimento rápido, agenda online e pedido direto no WhatsApp.</div>
+<div style="display:flex;gap:14px;margin-top:26px"><span class="tkramos_tiktok_ramos-q4-s-bt" style="display:inline-block;padding:16px 28px;border-radius:40px;background:#e63b2e;color:#fff;font:700 19px 'Sans'">Aula experimental</span><span style="display:inline-block;padding:16px 24px;border-radius:40px;border:2px solid #ffffff;color:#ffffff;font:600 19px 'Sans'">WhatsApp</span></div></div>
+<div class="tkramos_tiktok_ramos-q4-s-arte" style="position:absolute;left:540px;top:110px;width:300px;height:300px"><div style="position:absolute;left:30px;top:118px;width:240px;height:24px;background:#ffffff"></div><div style="position:absolute;left:10px;top:70px;width:34px;height:120px;border-radius:6px;background:#e63b2e;border:4px solid #ffffff"></div><div style="position:absolute;left:46px;top:50px;width:34px;height:160px;border-radius:6px;background:#e63b2e;border:4px solid #ffffff"></div><div style="position:absolute;left:200px;top:50px;width:34px;height:160px;border-radius:6px;background:#e63b2e;border:4px solid #ffffff"></div><div style="position:absolute;left:236px;top:70px;width:34px;height:120px;border-radius:6px;background:#e63b2e;border:4px solid #ffffff"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:560px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div></div>
+<div style="position:absolute;left:40px;right:40px;top:760px;display:flex;gap:20px"><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div><div style="flex:1;height:170px;border-radius:18px;background:#ffffff;opacity:.08"></div></div></div></div></div></div></div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({ paused: true });
+tl.set("#tkramos_tiktok_ramos-q0",{opacity:1},0);
+tl.set("#tkramos_tiktok_ramos-q0",{opacity:0},1.04);
+tl.fromTo("#tkramos_tiktok_ramos-q0-a",{x:-1100,rotation:-8},{x:0,rotation:-1.5,duration:.42,ease:"expo.out"},0);
+tl.fromTo("#tkramos_tiktok_ramos-q0-r",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-3,duration:0.45,ease:"back.out(2.2)",stagger:0},0.05);
+tl.fromTo("#tkramos_tiktok_ramos-q0-s",{y:0},{y:-150,duration:0.5,ease:"power2.inOut"},0.6);
+tl.fromTo(".tkramos_tiktok_ramos-q0-s-arte",{rotation:-6,scale:.9},{rotation:4,scale:1.04,duration:1.14,ease:"sine.inOut"},0);
+tl.set("#tkramos_tiktok_ramos-q1",{opacity:1},1.02);
+tl.set("#tkramos_tiktok_ramos-q1",{opacity:0},1.92);
+tl.fromTo("#tkramos_tiktok_ramos-q1-a",{y:1200,rotation:10},{y:0,rotation:2,duration:.42,ease:"expo.out"},1.02);
+tl.fromTo("#tkramos_tiktok_ramos-q1-r",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:3,duration:0.45,ease:"back.out(2.2)",stagger:0},1.07);
+tl.fromTo("#tkramos_tiktok_ramos-q1-s",{y:0},{y:-200,duration:0.5,ease:"power2.inOut"},1.62);
+tl.fromTo(".tkramos_tiktok_ramos-q1-s-arte",{rotation:-6,scale:.9},{rotation:4,scale:1.04,duration:1,ease:"sine.inOut"},1.02);
+tl.set("#tkramos_tiktok_ramos-q2",{opacity:1},1.9);
+tl.set("#tkramos_tiktok_ramos-q2",{opacity:0},3.04);
+tl.fromTo("#tkramos_tiktok_ramos-q2-a",{scale:.4,rotation:-12},{scale:1,rotation:1,duration:.42,ease:"expo.out"},1.9);
+tl.fromTo("#tkramos_tiktok_ramos-q2-r",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-3,duration:0.45,ease:"back.out(2.2)",stagger:0},1.95);
+tl.fromTo("#tkramos_tiktok_ramos-q2-s",{y:0},{y:-150,duration:0.54,ease:"power2.inOut"},2.5);
+tl.fromTo(".tkramos_tiktok_ramos-q2-s-arte",{rotation:-6,scale:.9},{rotation:4,scale:1.04,duration:1.24,ease:"sine.inOut"},1.9);
+tl.set("#tkramos_tiktok_ramos-q3",{opacity:1},3.02);
+tl.set("#tkramos_tiktok_ramos-q3",{opacity:0},3.8);
+tl.fromTo("#tkramos_tiktok_ramos-q3-a",{x:1100,rotation:8},{x:0,rotation:-2,duration:.42,ease:"expo.out"},3.02);
+tl.fromTo("#tkramos_tiktok_ramos-q3-r",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:3,duration:0.45,ease:"back.out(2.2)",stagger:0},3.07);
+tl.fromTo("#tkramos_tiktok_ramos-q3-s",{y:0},{y:-200,duration:0.5,ease:"power2.inOut"},3.62);
+tl.fromTo(".tkramos_tiktok_ramos-q3-s-arte",{rotation:-6,scale:.9},{rotation:4,scale:1.04,duration:0.88,ease:"sine.inOut"},3.02);
+tl.set("#tkramos_tiktok_ramos-q4",{opacity:1},3.78);
+tl.fromTo("#tkramos_tiktok_ramos-q4-a",{y:-1300,rotation:-6},{y:0,rotation:1.5,duration:.42,ease:"expo.out"},3.78);
+tl.fromTo("#tkramos_tiktok_ramos-q4-r",{scale:0.3,opacity:0,rotation:-10},{scale:1,opacity:1,rotation:-3,duration:0.45,ease:"back.out(2.2)",stagger:0},3.83);
+tl.fromTo("#tkramos_tiktok_ramos-q4-s",{y:0},{y:-150,duration:0.52,ease:"power2.inOut"},4.38);
+tl.fromTo(".tkramos_tiktok_ramos-q4-s-arte",{rotation:-6,scale:.9},{rotation:4,scale:1.04,duration:1.22,ease:"sine.inOut"},3.78);
+
+tl.set({}, {}, 5);
+window.__timelines["tkramos_tiktok_ramos"] = tl;
+})();
+</script>
+</template>

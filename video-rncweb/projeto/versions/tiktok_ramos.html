@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a09; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.5" data-width="1080" data-height="1920" data-fps="60">
+<div id="tkramosgancho_tiktok_ramos" data-composition-id="tkramosgancho_tiktok_ramos" data-composition-src="compositions/tkramosgancho_tiktok_ramos.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tkramos_tiktok_ramos" data-composition-id="tkramos_tiktok_ramos" data-composition-src="compositions/tkramos_tiktok_ramos.html" data-start="4" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tkgrade_tiktok_ramos" data-composition-id="tkgrade_tiktok_ramos" data-composition-src="compositions/tkgrade_tiktok_ramos.html" data-start="9" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tkcta_tiktok_ramos" data-composition-id="tkcta_tiktok_ramos" data-composition-src="compositions/tkcta_tiktok_ramos.html" data-start="13" data-duration="8.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="legendas_tiktok_ramos" data-composition-id="legendas_tiktok_ramos" data-composition-src="compositions/legendas_tiktok_ramos.html" data-start="0" data-duration="21.5" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+<audio id="trilha-mix" src="assets/audio/mix/tiktok_ramos.wav" data-start="0" data-duration="21.5" data-track-index="3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

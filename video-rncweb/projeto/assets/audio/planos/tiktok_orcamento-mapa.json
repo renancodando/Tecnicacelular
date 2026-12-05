@@ -1,0 +1,26 @@
+[
+ {
+  "tipo": "gancho",
+  "inicio": 0,
+  "fim": 4,
+  "cena": "tkorcgancho_tiktok_orcamento"
+ },
+ {
+  "tipo": "groove",
+  "inicio": 4,
+  "fim": 9.5,
+  "cena": "tkfluxo_tiktok_orcamento"
+ },
+ {
+  "tipo": "subida",
+  "inicio": 9.5,
+  "fim": 14,
+  "cena": "tkoferta_tiktok_orcamento"
+ },
+ {
+  "tipo": "final",
+  "inicio": 14,
+  "fim": 22.5,
+  "cena": "tkcta_tiktok_orcamento"
+ }
+]

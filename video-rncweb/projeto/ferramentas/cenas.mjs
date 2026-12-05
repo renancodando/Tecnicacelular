@@ -103,20 +103,22 @@ tl.to("#${id}-r1",{borderColor:"${COR.ouro}",boxShadow:"0 0 40px rgba(217,160,10
 }
 
 // ---------- GANCHO C: o site faz isso ----------
-export function ganchoC({ id, dur, frase }) {
+export function ganchoC({ id, dur, frase, virada = frase * 0.62, l1 = ['Esse site foi feito para', 'uma assistência técnica.'], l2 = 'Olha o que ele faz.', url = 'rncweb · assistência técnica', video = 'assist_desk_explode', entrada = 0.2, movel = false }) {
   const a = atmosfera(id, dur, 18, 9);
-  const virada = frase * 0.62;
   const css = `
 #${id}-l1 { top: 312px; font-size: 62px; line-height: 1.12; }
 #${id}-l2 { top: 470px; left: 0; width: 1080px; white-space: nowrap; font-size: 98px; line-height: 1; opacity: 0; }
-#${id}-nav { left: 60px; top: 650px; }`;
+#${id}-nav { left: ${movel ? 330 : 60}px; top: ${movel ? 620 : 650}px; }`;
+  const aparelho = movel ? celular(`${id}-nav`, vid(`${id}-v`, video, 0, dur, entrada)) : navegador(`${id}-nav`, url, vid(`${id}-v`, video, 0, dur, entrada));
   const corpo = `${a.html}
-<div class="palco">${navegador(`${id}-nav`, 'rncweb · assistência técnica', vid(`${id}-v`, 'assist_desk_explode', 0, dur, 0.2))}</div>
-<div class="bloco serifa" id="${id}-l1">${palavras('Esse site foi feito para')}<br>${palavras('uma assistência técnica.')}</div>
-<div class="bloco italico ouro" id="${id}-l2">${palavras('Olha o que ele faz.')}</div>`;
+<div class="palco">${aparelho}</div>
+<div class="bloco serifa" id="${id}-l1">${l1.map(x => palavras(x)).join('<br>')}</div>
+<div class="bloco italico ouro" id="${id}-l2">${palavras(l2)}</div>`;
   let js = a.js;
-  js += `tl.fromTo("#${id}-nav",{rotationY:-22,rotationX:10,z:-120,scale:1.05},{rotationY:-6,rotationX:4,z:60,scale:1.08,duration:${r2(dur)},ease:"power2.out"},0);
-tl.to("#${id}-l1",{opacity:.3,duration:.3},${r2(virada)});
+  js += movel
+    ? `tl.fromTo("#${id}-nav",{rotationY:-20,rotationX:8,y:160,scale:.84},{rotationY:-6,rotationX:3,y:0,scale:.9,duration:${r2(dur)},ease:"power2.out"},0);\n`
+    : `tl.fromTo("#${id}-nav",{rotationY:-22,rotationX:10,z:-120,scale:1.05},{rotationY:-6,rotationX:4,z:60,scale:1.08,duration:${r2(dur)},ease:"power2.out"},0);\n`;
+  js += `${surgir(`#${id}-l1 .pal`, 0.05, { s: 0.05 })}tl.to("#${id}-l1",{opacity:.3,duration:.3},${r2(virada)});
 tl.set("#${id}-l2",{opacity:1},${r2(virada)});
 ${surgir(`#${id}-l2 .pal`, virada, { s: 0.1 })}`;
   return cena(id, css, corpo, js, dur);
@@ -184,7 +186,7 @@ tl.fromTo("#${id}-luz",{opacity:0},{opacity:1,duration:.5,ease:"power2.in",immed
 }
 
 // ---------- VIRADA: revelação da marca ----------
-export function virada({ id, dur, marca }) {
+export function virada({ id, dur, marca, rotulo = 'E é aqui que entra a' }) {
   const letras = [...'RNCWEB'];
   const css = `
 #${id}-luz { background: radial-gradient(60% 40% at 50% 50%, rgba(255,224,179,.95), rgba(255,224,179,0)); }
@@ -199,7 +201,7 @@ export function virada({ id, dur, marca }) {
   const a = atmosfera(id, dur, 30, 12);
   const corpo = `${a.html}
 <div class="obj" id="${id}-anel"></div>
-<div class="bloco rotulo" id="${id}-l0">${palavras('E é aqui que entra a')}</div>
+<div class="bloco rotulo" id="${id}-l0">${palavras(rotulo)}</div>
 <div class="obj" id="${id}-halo"></div>
 <div id="${id}-logo">${letras.map((c, i) => `<span id="${id}-g${i}">${c}</span>`).join('')}</div>
 <div id="${id}-brilho" data-layout-ignore>RNCWEB</div>
@@ -272,9 +274,8 @@ tl.fromTo("#${id}-risco",{x:0,opacity:1},{x:${W + 600},opacity:0,duration:.32,ea
 }
 
 // ---------- SERVIÇOS: formulário vira pedido no WhatsApp ----------
-export function servicos({ id, dur, palavrasTempo }) {
+export function servicos({ id, dur, palavrasTempo, itens = ['Sites institucionais', 'Lojas virtuais', 'Catálogos', 'Agendamentos', 'Pedidos no WhatsApp'], bolha }) {
   const a = atmosfera(id, dur, 16, 31);
-  const itens = ['Sites institucionais', 'Lojas virtuais', 'Catálogos', 'Agendamentos', 'Pedidos no WhatsApp'];
   const tempos = palavrasTempo ?? itens.map((_, i) => 0.2 + i * (dur * 0.8) / itens.length);
   const css = `
 #${id}-lista { position: absolute; left: 90px; width: 900px; top: 296px; text-align: center; }
@@ -302,7 +303,7 @@ tl.to("#${id}-cel",{rotationY:4,duration:${r2(dur - 1.1)},ease:"sine.inOut"},1.1
 tl.to("#${id}-i${i}",{scale:1,color:"${ultimo ? COR.ouroClaro : 'rgba(244,233,221,.78)'}",duration:.4},${r2(t + 0.3)});\n`;
     if (ultimo) js += `tl.to("#${id}-i${i}",{fontStyle:"italic",duration:.01},${r2(t)});\n`;
   });
-  const tb = Math.max(1.4, dur * 0.38);
+  const tb = bolha ?? Math.max(1.4, dur * 0.38);
   js += `tl.fromTo("#${id}-bolha",{opacity:0,scale:.4,x:-160,y:120,rotationZ:-8},{opacity:1,scale:1,x:0,y:0,rotationZ:0,duration:.75,ease:"back.out(1.6)"},${r2(tb)});\n`;
   return cena(id, css, corpo, js, dur);
 }
@@ -432,11 +433,11 @@ tl.fromTo("#${id}-acao",{opacity:0},{opacity:1,duration:.5},${r2(fim + 0.9)});\n
 }
 
 // ---------- LEGENDAS: frase por frase, palavra atual em ouro ----------
-export function legendas({ id, dur, falas, mudo = [] }) {
+export function legendas({ id, dur, falas, mudo = [], estreita = false }) {
   const css = `
 #root { background: transparent; }
 #${id}-faixa { position: absolute; left: 0; top: 1060px; width: ${W}px; height: 240px; background: linear-gradient(rgba(6,5,4,0), rgba(6,5,4,.55) 40%, rgba(6,5,4,.55) 70%, rgba(6,5,4,0)); }
-.${id}-g { position: absolute; left: 190px; width: 700px; top: 1112px; text-align: center; font: 700 54px/1.18 "Sans"; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.8); opacity: 0; }
+.${id}-g { position: absolute; left: ${estreita ? 150 : 190}px; width: ${estreita ? 630 : 700}px; top: 1112px; text-align: center; font: 700 54px/1.18 "Sans"; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.8); opacity: 0; }
 .${id}-g span { display: inline-block; margin: 0 .07em; }`;
   let corpo = `<div id="${id}-faixa"></div>`;
   let js = `tl.fromTo("#${id}-faixa",{opacity:1},{opacity:1,duration:.01},0);\n`;
@@ -465,3 +466,4 @@ tl.to("#${gid}-${j}",{color:"#ffffff",y:0,duration:.12},${r2(Math.max(p.t1, p.t0
   }
   return cena(id, css, corpo, js, dur);
 }
+

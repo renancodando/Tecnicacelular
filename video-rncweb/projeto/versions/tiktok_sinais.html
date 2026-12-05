@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a09; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="29.5" data-width="1080" data-height="1920" data-fps="60">
+<div id="tksinaisgancho_tiktok_sinais" data-composition-id="tksinaisgancho_tiktok_sinais" data-composition-src="compositions/tksinaisgancho_tiktok_sinais.html" data-start="0" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tksinal_tiktok_sinais1" data-composition-id="tksinal_tiktok_sinais1" data-composition-src="compositions/tksinal_tiktok_sinais1.html" data-start="4" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tksinal_tiktok_sinais2" data-composition-id="tksinal_tiktok_sinais2" data-composition-src="compositions/tksinal_tiktok_sinais2.html" data-start="8" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tksinal_tiktok_sinais3" data-composition-id="tksinal_tiktok_sinais3" data-composition-src="compositions/tksinal_tiktok_sinais3.html" data-start="11.5" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tksolucao_tiktok_sinais" data-composition-id="tksolucao_tiktok_sinais" data-composition-src="compositions/tksolucao_tiktok_sinais.html" data-start="15.5" data-duration="7.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="tkcta_tiktok_sinais" data-composition-id="tkcta_tiktok_sinais" data-composition-src="compositions/tkcta_tiktok_sinais.html" data-start="23" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+<div id="legendas_tiktok_sinais" data-composition-id="legendas_tiktok_sinais" data-composition-src="compositions/legendas_tiktok_sinais.html" data-start="0" data-duration="29.5" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+<audio id="trilha-mix" src="assets/audio/mix/tiktok_sinais.wav" data-start="0" data-duration="29.5" data-track-index="3" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true });
+</script>
+</body>
+</html>

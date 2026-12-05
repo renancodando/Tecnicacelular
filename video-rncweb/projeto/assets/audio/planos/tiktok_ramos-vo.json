@@ -1,0 +1,333 @@
+{
+ "vo": [
+  {
+   "id": "r_gancho",
+   "file": "assets/audio/voz/r_gancho.wav",
+   "at": 0.1
+  },
+  {
+   "id": "r_meio",
+   "file": "assets/audio/voz/r_meio.wav",
+   "at": 4.1
+  },
+  {
+   "id": "r_fecho",
+   "file": "assets/audio/voz/r_fecho.wav",
+   "at": 9.15
+  },
+  {
+   "id": "r_cta",
+   "file": "assets/audio/voz/r_cta.wav",
+   "at": 15.4
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "key",
+   "at": 0.35,
+   "gain": 0.14,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.46,
+   "gain": 0.14,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.57,
+   "gain": 0.14,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.68,
+   "gain": 0.14,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.79,
+   "gain": 0.14,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 0.9,
+   "gain": 0.14,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.01,
+   "gain": 0.14,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.12,
+   "gain": 0.14,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.23,
+   "gain": 0.14,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.34,
+   "gain": 0.14,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.45,
+   "gain": 0.14,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.56,
+   "gain": 0.14,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.67,
+   "gain": 0.14,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.78,
+   "gain": 0.14,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 1.89,
+   "gain": 0.14,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 2,
+   "gain": 0.14,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 2.11,
+   "gain": 0.14,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 2.22,
+   "gain": 0.14,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 2.33,
+   "gain": 0.14,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "stamp",
+   "at": 2.38,
+   "gain": 0.55
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 3.96,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 4.15,
+   "gain": 0.35,
+   "note": 0
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 5,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 5.19,
+   "gain": 0.35,
+   "note": 2
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 5.88,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 6.07,
+   "gain": 0.35,
+   "note": 4
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 7,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 7.19,
+   "gain": 0.35,
+   "note": 7
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-short.mp3",
+   "at": 7.76,
+   "gain": 0.3
+  },
+  {
+   "kind": "pop",
+   "at": 7.95,
+   "gain": 0.35,
+   "note": 9
+  },
+  {
+   "file": "assets/audio/sfx/whoosh-cinematic.mp3",
+   "at": 9.15,
+   "gain": 0.35
+  },
+  {
+   "kind": "shimmer",
+   "at": 11.55,
+   "gain": 0.35,
+   "note": 12,
+   "length": 1.2
+  },
+  {
+   "kind": "key",
+   "at": 13.5,
+   "gain": 0.25,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 13.6,
+   "gain": 0.25,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 13.7,
+   "gain": 0.25,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 13.8,
+   "gain": 0.25,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 14.25,
+   "gain": 0.25,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 14.35,
+   "gain": 0.25,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 14.45,
+   "gain": 0.25,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 14.55,
+   "gain": 0.25,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 15,
+   "gain": 0.25,
+   "variant": 0,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 15.1,
+   "gain": 0.25,
+   "variant": 1,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 15.2,
+   "gain": 0.25,
+   "variant": 2,
+   "role": "texture"
+  },
+  {
+   "kind": "key",
+   "at": 15.3,
+   "gain": 0.25,
+   "variant": 3,
+   "role": "texture"
+  },
+  {
+   "kind": "stamp",
+   "at": 15.4,
+   "gain": 0.7
+  },
+  {
+   "kind": "reverse-swoosh",
+   "at": 18.931,
+   "gain": 0.4,
+   "length": 0.5
+  },
+  {
+   "kind": "shimmer",
+   "at": 19.331,
+   "gain": 0.4,
+   "note": 12,
+   "length": 1.6
+  }
+ ]
+}
